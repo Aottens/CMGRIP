@@ -4,6 +4,27 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — Boards follow NADREUN's method, on Opus; the controller board gets a trial layout first
+
+**Decision (owner asked for it, S5-09):** the steps of the owner's NADREUN project become "The board method" in `CLAUDE.md`: fixed
+places from the housing, the rest per block, a trial route for size and price, a 1:1 paper print with the real parts, and
+only then the final route. Simple boards go to Opus. The controller's layout is split: trial now (S5-09), final after the
+bench test (S5-10).
+
+**Alternatives considered:** Fable for the whole layout, as for Rev A and B: this board has 37 small parts, one chip and slow
+signals, against 154 on Rev B. NADREUN's board has 123 and was placed and trial routed on Opus. Scripts that write the board
+anew, as in `hardware/tools/`: NADREUN put its own away, because they overwrite handwork.
+
+**Not taken over:** SMD on the underside (our rule is the top side), and skipping the blind review: that stays before an order,
+on Fable.
+
+**Reasoning:** the trial answers outline, holes and price without waiting for a purchase; what the bench test may change is not
+final yet. NADREUN's board is a trial itself: DRC finds nothing unexpected, but it was never ordered or measured, and its
+critical nets still have to be done by hand. It shows that the method gives a routed board, not that the board works.
+
+**Reversal trigger:** Opus does not get the trial layout free of unconnected nets, or the blind review finds a KRITIEK fault that
+comes from the layout: then the final layout goes to Fable.
+
 ## 2026-12-29 — The controller's outer form: a folded black deck, the screen side a little steeper
 
 **Decision (owner, S5-03):** form A, worked out: one black deck that slopes 6° under the keys and stick and 20° under

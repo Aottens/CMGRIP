@@ -19,8 +19,8 @@ Talk to the owner in **Dutch**; write specs, code, comments and commits in **Eng
      pure logic with no hardware.
 3. **Build third, by a subagent.** The main session writes spec and failing checks; a subagent makes
    the smallest change that turns them green; the main session reviews the diff before it goes to the
-   owner. Firmware and scripts go to a Sonnet subagent (`model: sonnet`). Schematic and layout go to the
-   strongest model available, since board layout depends heavily on the model. Mechanics follow the
+   owner. Firmware and scripts go to a Sonnet subagent (`model: sonnet`). A schematic and
+   its board go to Opus, by "The board method" below; to Fable only for motor power, fast buses or when Opus stalls. Mechanics follow the
    same split: geometry and calculation scripts, checks, renders and a Fusion build on frozen numbers
    go to Sonnet (a stronger model only when it stalls); a layout with open choices and the blind
    review go to the strongest model. A one-run board build
@@ -82,7 +82,8 @@ the spec". The check enforces its headings.
 | Finding and reading, in the repo or on the web | haiku | subagent |
 | Fixed numbers in, result out: geometry scripts (`pan_geom.py`), checks (`check_netlist.py`, tracking), renders, a Fusion build from a `build_*.py`, `make_jlc.py`, firmware with host tests, checklists | sonnet | build session |
 | A module spec with numbered criteria, a datasheet pinout pin by pin, a calculation with its inputs | opus | build session |
-| A layout with open choices: cable route, belt tensioner, camera mount, where parts sit in base or arm, schematic and board placement and routing | fable | build session, which hands fixed-number work to sonnet subagents |
+| A layout with open choices: cable route, belt tensioner, camera mount, where parts sit in base or arm; a board with motor power or fast buses | fable | build session, which hands fixed-number work to sonnet subagents |
+| Any other schematic, placement and routing, by "The board method" | opus | build session |
 | Blind review | fable | a fresh subagent or session with only the functional brief, the files and the datasheets |
 
 - A task with an open choice **and** building is two briefs: the Fable session ends with fixed numbers
@@ -104,6 +105,20 @@ message starts with the same. The director reads only that section, with
 **Always in a brief for mechanics:** the owner's Fusion documents are never saved, closed or changed (a
 build goes into a new document); in a worktree no `cd … &&` chains and no heredocs, git as separate
 commands.
+
+## The board method
+
+From the owner's NADREUN project (2026-12-29). Each step ends in a check and a commit.
+1. **Fixed places first.** What shows through the housing gets its place from the housing's geometry script, and a check
+   compares the board with that script. Done: every such part within 0.05 mm.
+2. **The rest per block,** each decoupling capacitor at its pin. Done: nothing outside the outline, no unexplained DRC report.
+3. **Trial route** with Freerouting, to learn size and price early. It is called a trial in the backlog and never ordered.
+4. **Paper at 1:1.** The owner prints it, checks its ruler and lays the real parts on it. Done: all of them fit.
+5. **Final route:** planes and supply, then the critical nets by hand, then the rest. Done: DRC clean, nothing unconnected.
+6. **3D, then the order package:** heights, plugs, tools; after that the order gate.
+
+From step 1 on the `.kicad_pcb` is the truth: small edits in place, and no script that writes it anew. Edit it only while
+KiCad is closed; ask the owner first.
 
 ## The order gate
 

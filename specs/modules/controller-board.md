@@ -181,7 +181,7 @@ C301 sits at U301. The owner fits the rest; TinyTronics, read on its own pages o
 
 JST-XH and not the PH of Rev B: this set comes with its wires already crimped, and loose PH headers were hard to get for Rev B.
 
-## For the layout (S5-09)
+## For the layout (S5-09 the trial, S5-10 the final one)
 
 - Everything a layout may swap: GPIOs among the 13 clean ones, expander inputs, order of the lights after STOP.
 - Copper-free under the ESP32 board's ceramic antenna, at the end away from USB.
