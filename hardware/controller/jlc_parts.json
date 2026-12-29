@@ -129,6 +129,26 @@
   "price": 0.0046,
   "stock": 6578233
  },
+ "C6186": {
+  "describe": "-40\u2103~+125\u2103 0.003%Vout 1 1.1V@(800mA) 15V 1A 3.3V 5mA 72dB@(120Hz) Fixed Over Current Protection\u3001Short Circuit Protection\u3001Thermal shutdown Positive SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+  "lcsc": "C6186",
+  "library": "Basic",
+  "maker": "Advanced Monolithic Systems",
+  "mpn": "AMS1117-3.3",
+  "package": "SOT-223",
+  "price": 0.201,
+  "stock": 765287
+ },
+ "C7171": {
+  "describe": "-55\u2103~+125\u2103 10uF 16V 3\u03a9@100kHz \u00b110% CASE-A-3216-18(mm) Tantalum Capacitors ROHS",
+  "lcsc": "C7171",
+  "library": "Basic",
+  "maker": "--",
+  "mpn": "TAJA106K016RNJ",
+  "package": "CASE-A-3216-18(mm)",
+  "price": 0.168,
+  "stock": 704439
+ },
  "C81598": {
   "describe": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
   "lcsc": "C81598",

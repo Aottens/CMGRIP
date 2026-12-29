@@ -70,9 +70,9 @@ Heads have letters and presets have numbers, so "B, 3" cannot be misread.
 - **CBX-04 Printable.** No part is over 220 × 220 mm on the bed. A shell may be split and joined where that prints
   or builds better (owner, 2026-12-29); a seam in sight follows an edge or the fold. Roofs lean at 45° instead of bridging, and no visible
   face rests on supports. *Geometry; owner's print.*
-- **CBX-05 At the back.** USB-C and the Ethernet jack come out at the rear, where the ESP32 board has both at one end,
-  on opposite faces: USB-C above, Ethernet below (turned over in S5-09, because the jack would stand in the knobs), in one recess with a 45° roof. Room for each mating plug and for a finger on the Ethernet clip is a numbered minimum in the
-  housing's spec. *Geometry.*
+- **CBX-05 At the back.** USB-C and the Ethernet jack come out at the rear, level and side by side (owner, 2026-12-29), from a small
+  board of their own, in one recess with a 45° roof. Room for each mating plug and for a finger on the Ethernet clip is a
+  numbered minimum in the housing's spec. *Geometry.*
 - **CBX-06 It stays put.** Full force on the stick (260 gf, joystick's sheet) neither tips nor slides the panel on a
   smooth table. The housing's spec sets weight, feet and stance by calculation. *Calculation in the housing task;
   owner.*
@@ -178,7 +178,7 @@ the owner's own is measured (S5-04): a deeper one raises the deck, since 2.9 mm 
 
 ### Electronics
 
-- **CBX-40 Pins.** Every signal is on a GPIO that is on the board's header, is no strapping pin and is not used on the
+- **CBX-40 Pins.** Every signal is on a GPIO that is on the board's header, is no strapping pin (but GPIO5, held at its safe level) and is not used on the
   board itself, as in the pin budget below. *Netlist, calc.*
 - **CBX-41 Screen.** The picture is as wide as four keys (77 mm against 4 × 19.05), so each name stands above its key:
   the first 8 characters, at least 3 mm high. The screen has its own I2C bus, because a full picture takes 184 ms at
@@ -186,9 +186,9 @@ the owner's own is measured (S5-04): a deeper one raises the deck, since 2.9 mm 
 - **CBX-42 Plug-in modules.** The ESP32 board, ADC, screen, joystick and each key socket are modules on headers or
   plugs, replaceable without desoldering a small part. The board carries only what joins them. All SMD on the top
   side; pin 1, polarity and voltage on the silkscreen. *Netlist, board.*
-- **CBX-43 Power.** One USB-C plug feeds everything, at most 900 mA at 5 V; by calculation 676 mA with the key lights
-  capped at 130 mA. The board adds a Schottky diode from VBUS to VSYS beside the module's own. The first power-up is
-  current-limited. *Calc; owner measures.*
+- **CBX-43 Power.** One USB-C plug feeds everything, at most 900 mA at 5 V; by calculation 822 mA with the key lights
+  capped at 130 mA. The ESP32 board has its own regulator; the board has one for screen, lights and stick, and one for
+  the network. The first power-up is current-limited. *Calc; owner measures.*
 - **CBX-44 Cost of the board.** One JLC order of five boards costs at most **€100**, shipping and tax included, as
   COST-01 (owner, 2026-12-29). *Calc.*
 - **CBX-45 Cost of one controller.** The estimate below is updated with the real prices before anything is bought.
@@ -218,33 +218,33 @@ the owner's own is measured (S5-04): a deeper one raises the deck, since 2.9 mm 
 
 ## Pin budget
 
-**Waveshare ESP32-S3-ETH** (ESP32-S3R8, 16 MB flash, W5500 with jack; drawing and schematic of 2024-12-21, read
-2026-12-29). 72.80 × 21.00 mm, two rows of 20 pins, 2.54 mm pitch, 17.78 mm apart. USB-C on one face and the Ethernet
-jack on the other, both at the same end. The antenna is a ceramic one at the far end; its connector needs a resistor
-moved.
+**ESP32-WROOM-32 devkit with 30 pins** (4 MB flash; "DOIT" layout), an ordinary board that many shops sell and of which the owner has about
+three (chat, 2026-12-29). It has no Ethernet, so the W5500 is a module of its own, as on Rev B.
 
 | Signal | GPIO | Why there |
 | --- | --- | --- |
-| `SPEED_ADC` speed knob | 1 | ADC1, which works beside WiFi |
-| `STOP_N` STOP key | 15 | own pin (CBX-34) |
-| `KEY_INT_N` from the expander | 16 | |
-| `SDA_IO`, `SCL_IO` ADC 0x48 and expander 0x20–0x27 | 17, 18 | |
-| `ENC_A`, `ENC_B`, `ENC_SW_N` setup knob | 38, 39, 40 | |
-| `SDA_OLED`, `SCL_OLED` screen 0x3C | 41, 42 | second I2C controller |
-| `LED_DATA` 15 key lights in one chain | 47 | |
-| `STICK_SW_N` button in the stick | 48 | connected, no function in version 1 |
-| `PERIPH_RST_N` reset of screen and expander | 2 | the screen's fifth pin, found in S5-05 |
+| `SPEED_ADC` speed knob | 35 | ADC1, which works beside WiFi |
+| `STOP_N` STOP key | 32 | own pin (CBX-34) |
+| `KEY_INT_N` from the expander | 25 | |
+| `SDA_IO`, `SCL_IO` ADC 0x48 and expander 0x20–0x27 | 21, 22 | |
+| `ENC_A`, `ENC_B`, `ENC_SW_N` setup knob | 27, 26, 39 | 39 is an input only; the board has a pull-up |
+| `SDA_OLED`, `SCL_OLED` screen 0x3C | 16, 17 | second I2C controller |
+| `LED_DATA` 15 key lights in one chain | 13 | |
+| `STICK_SW_N` button in the stick | 14 | connected, no function in version 1 |
+| `PERIPH_RST_N` reset of screen and expander | 33 | the screen's fifth pin, found in S5-05 |
+| `ETH_SCK`, `ETH_MISO`, `ETH_MOSI`, `ETH_CS_N` network | 18, 19, 23, 5 | the ESP32's own SPI pins |
+| `ETH_INT_N`, `ETH_RST_N` network | 34, 4 | 34 is an input only; the module pulls it up |
 
-All 13 clean pins are used; pads and nets are in `specs/modules/controller-board.md`. Not used: 0, 3, 45, 46 (strapping), 43, 44 (boot log), 21 (the board's own light),
-19, 20 (USB), 33 to 37 (memory, per Waveshare's wiki). On the board itself: 9 to 14 Ethernet, 4 to 7 card slot, 8
-camera supply. The 14 other keys sit on the expander, which has exactly 14 inputs: Microchip's datasheet makes GPA7
-and GPB7 outputs only. Stick X, Y, twist and the focus place are the four channels of the ADS1115. As for Rev B: a
-first layout may swap pins.
+19 of the 20 clean pins are used, 36 is free; pads and nets are in `specs/modules/controller-board.md`. Not used: 0, 2, 12, 15 (strapping, and 2
+is the board's own light), 1 and 3 (USB serial), 6 to 11 (flash). GPIO5 is a strapping pin that must be high at the start, and the
+network module holds it high. The 14 other keys sit on the expander, which has exactly 14 inputs: Microchip's
+datasheet makes GPA7 and GPB7 outputs only. Stick X, Y, twist and the focus place are the four channels of the
+ADS1115. As for Rev B: a first layout may swap pins.
 
-**Fallback of separate modules:** ESP32-S3-DevKitC-1U-N16R8 (TinyTronics 008309, €20.00, 2 to 4 weeks on 2026-12-29)
-and a WIZ850io-compatible W5500 module (001759, €9.00, 50+), as on Rev B with its pinouts in
-`specs/modules/control.md`. It has room for the 13 signals and the 6 of the W5500. It costs €12 more and more space,
-and takes any DevKitC-1.
+The flash holds two versions of the firmware of at most about 1.9 MB each (CBX-52) `[schatting]`; the firmware's size is watched in S5-07.
+
+**Fallback:** the same board under another name, for example BerryBase NMCU-ESP32 (€6.80); first check that it has 30 pins in
+this order. Overturned: the Waveshare ESP32-S3-ETH of S5-05 and the ESP32-S3-DevKitC-1U, both hard to get.
 
 ## Parts for one controller
 
@@ -252,7 +252,10 @@ Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
 
 | Part | Number | Shop | Each | Stock | Alternative, same day |
 | --- | --- | --- | --- | --- | --- |
-| Waveshare ESP32-S3-ETH | 1 | TinyTronics 006728 | €17.00 | 50+ | the fallback above |
+| ESP32-WROOM-32 devkit, 30 pins | 1 | TinyTronics 001443 | €9.00 | 1000+ | the fallback above; the owner has three |
+| W5500 network module, WIZ850io kind | 1 | TinyTronics 001759 | €9.00 | 50+ | WIZnet's own WIZ850io, as on Rev B |
+| USB-C breakout with 5.1 kΩ on both CC pins, Adafruit 4090 | 1 | BerryBase ADA4090 | €3.25 | **0** | any breakout with those two resistors |
+| USB-A to angled micro-USB lead, to cut | 1 | BerryBase MicoUSB90blk | €1.60 | 98 | any angled micro-USB lead with data wires |
 | Joystick JH-D400X-R4, 3 × 10 kΩ and button | 1 | plexishop.it | €29.30 | 2, more in 4 to 7 days | APEM HF-33S10, Hall sensor, Mouser, €211.09 without VAT, 6 |
 | OLED 3.12", 256 × 64, white, SSD1362, I2C, 100 × 30 mm | 1 | TinyTronics 005279 | €16.50 | 50+ | OLED 2.08", 256 × 64, SH1122, 004964, €12.50, 50+ (narrower than four keys) |
 | Adafruit NeoKey socket breakout 4978, light and hot-swap socket | 15 | BerryBase ADA4978 | €2.30 | 100+ | NeoTrellis 4 × 4 with silicone keys, ADA3954 €12.50 (40) and ADA1611 €5.45 (29) |
@@ -264,7 +267,7 @@ Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
 | Potentiometer 10 kΩ linear, RK097N | 1 | TinyTronics 002370 | €0.80 | 200+ | BerryBase R9011-1-10K, €0.80, 100+ |
 | Knob 15 × 17 mm, black, 6 mm knurled | 2 | TinyTronics 000124 | €0.75 | 200+ | own print |
 | USB-C supply 5 V 2 A | 1 | BerryBase 8012843 | €5.90 | 61 | 5 V 3 A, 45040, €11.90, 42 |
-| Headers and plugs with cable, listed in `controller-board.md` | | TinyTronics | €13.50 together | in stock | JST-PH |
+| Headers and plugs with cable, listed in `controller-board.md` | | TinyTronics | €15.30 together | in stock | JST-PH |
 | Filament, inserts, screws, feet | | | €9 `[schatting]` | | |
 
 **The owner already has a joystick** with three axes, bought on AliExpress for about €10 (chat, 2026-12-29). That one goes
@@ -280,16 +283,16 @@ shops read, hence single sockets.
 
 | What | Low | High |
 | --- | --- | --- |
-| JLC order, five boards of which two assembled, as Rev B was | €50 | €67 |
-| the same with all five assembled | €57 | €74 |
-| One controller: parts €144.70 and postage from four shops | €165 | €180 |
-| The first controller with the whole board order | €215 | €247 |
-| The owner's own, with the joystick he has: parts €115.40 and postage | €135 | €150 |
-| the same with the whole board order | €186 | €218 |
+| JLC order, five main boards of which two assembled, and five bare rear boards | €55 | €78 |
+| the same with all five assembled | €67 | €89 |
+| One controller: parts €152.35 and postage from four shops | €172 | €187 |
+| The first controller with the whole board order | €228 | €265 |
+| The owner's own, with the joystick and an ESP32 board from the house: parts €114.05 and postage | €134 | €149 |
+| the same with the whole board order | €189 | €227 |
 
 The order is counted from the schematic's own parts list (`hardware/controller/bom.csv`, S5-05): 12 lines, one of them Extended.
-The bare board is 128 × 94 mm (trial layout, S5-09); JLC's quote page gave €9.80 to €11.20 for five on 2026-12-29. All
-postage is `[schatting]`. The most expensive parts are the 15 key
+The bare board is 128 × 94 mm (trial layout, S5-09); JLC's quote page gave €9.80 to €11.20 for five on 2026-12-29. Five bare rear boards of
+52 × 34 mm are $2 to $7 `[schatting]`, as for Rev B in `hardware/calc/cost.py`. All postage is `[schatting]`. The most expensive parts are the 15 key
 sockets (€34.50) and the joystick (€29.30). Sockets, lights and diodes straight on our own board would
 save €39 of modules and headers per panel and add €12 to the order, by calculation. They would sit on the underside and be
 no modules, so the board keeps the modules (`DECISIONS.md`, 2026-12-29).

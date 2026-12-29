@@ -9737,7 +9737,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3V3 | VSYS"
+		(property "Value" "3V3 | 5V"
 			(at 292.06 48.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9772,7 +9772,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Supply of the key lights: 3.3 V as delivered, cut and bridge to VSYS"
+		(property "Description" "Supply of the key lights: 3.3 V as delivered, cut and bridge to 5 V"
 			(at 289.56 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9901,7 +9901,7 @@
 		)
 		(uuid "c38e0a62-72fb-5350-a0c5-a38c41b02b68")
 	)
-	(global_label "VSYS"
+	(global_label "VBUS"
 		(shape passive)
 		(at 297.18 40.64 0)
 		(fields_autoplaced yes)
@@ -9922,7 +9922,7 @@
 			)
 		)
 	)
-	(text "J301 is the cable to STOP: its own GPIO and pull-up R301, and first in the chain of lights. A302 to A315: heads A to D, head layer, presets 1 to 8,\npreset layer, on the expander, which pulls them up itself. Each key pulls its net to ground through the diode on its module.\nThe lights run on 3.3 V as delivered (JP301 pads 1 and 2 closed); JP301 can move them to VSYS."
+	(text "J301 is the cable to STOP: its own GPIO and pull-up R301, and first in the chain of lights. A302 to A315: heads A to D, head layer, presets 1 to 8,\npreset layer, on the expander, which pulls them up itself. Each key pulls its net to ground through the diode on its module.\nThe lights run on 3.3 V as delivered (JP301 pads 1 and 2 closed); JP301 can move them to 5 V."
 		(exclude_from_sim no)
 		(at 20 24 0)
 		(effects

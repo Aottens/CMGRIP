@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent netlist check and ERC for the controller board.
+"""Independent netlist check and ERC for the controller's two boards, the main one and the rear one.
 
 Expectations come from specs/modules/controller-board.md and the makers' pinouts named there, never from the schematic.
 One function per criterion (cbb_01_... is CBB-01). The runner and its conventions are Rev B's, in hardware/check_netlist.py;
@@ -21,13 +21,15 @@ from check_netlist import ordered, same, setp, two  # noqa: E402
 from controller import FREE, PINS  # noqa: E402
 
 rb.SCH = SCH = os.path.join(HERE, "ptz-controller.kicad_sch")
+REAR = os.path.join(HERE, "rear", "ptz-controller-rear.kicad_sch")
 rb.BRIDGE12 = {"JP301"}
 
-# Waveshare's pin chart: pad -> name, pads 1 to 20 and 40 down to 21, both from the USB end
-LEFT = [20, 19, "GND", 48, 47, 46, 45, "GND", 42, 41, 40, 39, "GND", 38, 37, 36, 35, "GND", 34, 33]
-RIGHT = ["VBUS", "VSYS", "GND", "3V3_EN", "3V3", 21, 17, "GND", 16, 18, "RUN", 15, "GND", 3, 2, 1, 0, "GND", 44, 43]
+# the DOIT board's pin chart: pad -> name, pads 1 to 15 and 30 down to 16, both from the USB end
+LEFT = ["3V3", "GND", 15, 2, 4, 16, 17, 5, 18, 19, 21, 3, 1, 22, 23]
+RIGHT = ["VIN", "GND", 13, 12, 14, 27, 26, 25, 33, 32, 35, 34, 39, 36, "EN"]
 A101 = {i + 1: v for i, v in enumerate(LEFT)}
-A101.update({40 - i: v for i, v in enumerate(RIGHT)})
+A101.update({30 - i: v for i, v in enumerate(RIGHT)})
+LEAD = ["ETH_CS_N", "ETH_MOSI", "ETH_MISO", "GND", "ETH_SCK", "+3V3_ETH", "ETH_RST_N", "ETH_INT_N"]      # J102 to J501
 AXES = ["PAN", "TILT", "ZOOM", "FOCUS"]
 KEYS = ["STOP_N", "KEY_A", "KEY_B", "KEY_C", "KEY_D", "KEY_HEADS"] + [f"KEY_{i}" for i in range(1, 9)] + ["KEY_PRESETS"]
 
@@ -35,23 +37,26 @@ KEYS = ["STOP_N", "KEY_A", "KEY_B", "KEY_C", "KEY_D", "KEY_HEADS"] + [f"KEY_{i}"
 def cbb_01_pins():
     d = {}
     by_gpio = {g: n for n, g in PINS.items()}
-    if len(by_gpio) != 13 or not set(by_gpio) <= FREE:
-        d[("A101", "pins.h:PINS")] = "13 signals on 13 different clean GPIOs"
+    if len(by_gpio) != 19 or not set(by_gpio) <= FREE:
+        d[("A101", "pins.h:PINS")] = "19 signals on 19 different clean GPIOs"
     for pad, name in A101.items():
         if isinstance(name, int):
             d[("A101", str(pad))] = by_gpio.get(name)
     same(d, "A101", [p for p, n in A101.items() if n == "GND"], "GND")
-    same(d, "A101", [37, 30], None)
+    same(d, "A101", [1, 30, 16], None)          # its own 3.3 V, VIN and EN: it is fed over its own USB socket
     return d
 
 
 def cbb_02_supply():
     d = {}
-    setp(d, "A101", {40: "VBUS", 39: "VSYS", 36: "+3V3"})
-    ordered(d, "D101", "VSYS", "VBUS")          # pad 1 is the cathode
-    two(d, "C101", "+3V3", "GND", "22 µF")
-    two(d, "C102", "+3V3", "GND", "100 nF")
-    rb.NET_ONLY["cbb_02_supply"] = [("VBUS", {"A101", "D101", "TP101"}), ("VSYS", {"A101", "D101", "TP102", "JP301"})]
+    setp(d, "J101", {1: "VBUS", 2: "GND"})
+    for reg, out, cin, tantalum in (("U101", "+3V3", "C101", ("C103", "C104", "C105")), ("U102", "+3V3_ETH", "C102", ("C106", "C107", "C108"))):
+        setp(d, reg, {1: "GND", 2: out, 3: "VBUS"})         # AMS1117, SOT-223: 1 ground, 2 and tab out, 3 in
+        two(d, cin, "VBUS", "GND", "10 µF")
+        for ref in tantalum:                                # its sheet asks for 22 µF of tantalum or more; pad 1 is plus
+            ordered(d, ref, out, "GND", "10 µF")
+    rb.NET_ONLY["cbb_02_supply"] = [("VBUS", {"J101", "U101", "U102", "C101", "C102", "TP101", "JP301"}),
+                                    ("+3V3_ETH", {"U102", "C106", "C107", "C108", "TP102", "J102"})]
     return d
 
 
@@ -118,7 +123,7 @@ def cbb_07_lights():
         same(d, ref, (1, 6), "LED_V")
         same(d, ref, (2, 7), "GND")
         setp(d, ref, {3: f"LED_D{i}", 8: f"LED_D{i + 1}" if i < 15 else None})
-    setp(d, "JP301", {1: "+3V3", 2: "LED_V", 3: "VSYS"})
+    setp(d, "JP301", {1: "+3V3", 2: "LED_V", 3: "VBUS"})
     two(d, "C302", "LED_V", "GND", "22 µF")
     return d
 
@@ -136,7 +141,7 @@ def cbb_08_screen():
 
 def cbb_09_speed_knob():
     d = {}
-    two(d, "R406", "+3V3", "SPEED_H", "1k")
+    two(d, "R406", "+3V3", "SPEED_H", "4.7k")
     setp(d, "J403", {1: "SPEED_H", 2: "SPEED_ADC", 3: "GND"})
     two(d, "R407", "SPEED_ADC", "GND", "1M")
     two(d, "C403", "SPEED_ADC", "GND", "100 nF")
@@ -159,25 +164,47 @@ def cbb_11_reset():
 
 
 def cbb_12_test_points():
-    nets = ["VBUS", "VSYS", "+3V3", "GND", "GND", "SDA_IO", "SCL_IO", "SDA_OLED", "SCL_OLED", "STOP_N", "LED_DATA", "PERIPH_RST_N"]
+    nets = ["VBUS", "+3V3_ETH", "+3V3", "GND", "GND", "SDA_IO", "SCL_IO", "SDA_OLED", "SCL_OLED", "STOP_N", "LED_DATA", "PERIPH_RST_N"]
     return {(f"TP{101 + i}", "1"): net for i, net in enumerate(nets)}
 
 
-rb.FUNCS = sorted((n, f) for n, f in list(globals().items()) if n.startswith("cbb_"))
+def cbb_27_lead():
+    d = {}
+    setp(d, "J102", dict(enumerate(LEAD, 1)))
+    rb.NET_ONLY["cbb_27_lead"] = [(n, {"A101", "J102"}) for n in LEAD if n.startswith("ETH")]
+    return d
+
+
+def cbb_28_rear():
+    """WIZ850io datasheet V1.0 p5-6: GND GND MOSI SCLK SCNn INTn, GND 3.3V 3.3V NC RSTn MISO. Adafruit 4090, board file:
+    CC2 SBU1 D+ D- CC1 SBU2 VBUS GND, seen from above with the socket up."""
+    d = {}
+    setp(d, "A501", {1: "GND", 2: "GND", 3: "ETH_MOSI", 4: "ETH_SCK", 5: "ETH_CS_N", 6: "ETH_INT_N",
+                     7: "GND", 8: "+3V3_ETH", 9: "+3V3_ETH", 10: None, 11: "ETH_RST_N", 12: "ETH_MISO"})
+    setp(d, "A502", {1: None, 2: None, 3: "USB_DP", 4: "USB_DN", 5: None, 6: None, 7: "VBUS", 8: "GND"})
+    setp(d, "J501", dict(enumerate(LEAD, 1)))
+    setp(d, "J502", {1: "VBUS", 2: "GND"})
+    setp(d, "J503", {1: "VBUS", 2: "USB_DN", 3: "USB_DP", 4: "GND"})     # the order of the wires in a USB lead: red, white, green, black
+    return d
+
+
+rb.FUNCS = sorted((n, f) for n, f in list(globals().items()) if n.startswith("cbb_") and n != "cbb_28_rear")
 
 # ---------------------------------------------------------------- CBB-13: what each part is, from the spec's parts table
-MODULES = {"A101": "Waveshare_ESP32-S3-ETH", "A201": "ADS1115_Module", **{f"A{300 + i}": "NeoKey_4978" for i in range(2, 16)}}
-PLUGS = {**{f"J20{n}": 3 for n in range(1, 5)}, "J205": 2, "J301": 6, "J401": 5, "J402": 4, "J403": 3}
-LCSC = {"C47023": "U301", "C8678": "D101", "C23204": "R211 R212 R221 R222 R231 R232 R241 R242", "C22935": "R213 R223 R233 R243 R407",
-        "C25804": "R101 R301 R403 R404 R405", "C23162": "R102 R103 R401 R402", "C23138": "R302", "C21190": "R406",
-        "C57112": "C211 C221 C231 C241", "C14663": "C102 C301 C402 C403", "C45783": "C101 C302", "C15850": "C401"}
-PACKAGE = {"U301": "SOIC-28W_7.5x17.9mm_P1.27mm", "D101": "D_SMA", "C101": "C_0805_2012Metric", "C302": "C_0805_2012Metric",
+MODULES = {"A101": "ESP32_DevKit_30pin", "A201": "ADS1115_Module", **{f"A{300 + i}": "NeoKey_4978" for i in range(2, 16)}}
+PLUGS = {**{f"J20{n}": 3 for n in range(1, 5)}, "J205": 2, "J102": 8, "J301": 6, "J401": 5, "J402": 4, "J403": 3}
+LCSC = {"C47023": "U301", "C6186": "U101 U102", "C7171": "C103 C104 C105 C106 C107 C108", "C23204": "R211 R212 R221 R222 R231 R232 R241 R242", "C22935": "R213 R223 R233 R243 R407",
+        "C25804": "R101 R301 R403 R404 R405", "C23162": "R102 R103 R401 R402 R406", "C23138": "R302",
+        "C57112": "C211 C221 C231 C241", "C14663": "C301 C402 C403", "C45783": "C302", "C15850": "C101 C102 C401"}
+PACKAGE = {"U301": "SOIC-28W_7.5x17.9mm_P1.27mm", **dict.fromkeys(("U101", "U102"), "SOT-223-3_TabPin2"),
+           **dict.fromkeys(LCSC["C7171"].split(), "CP_EIA-3216-18_Kemet-A"), "C101": "C_0805_2012Metric", "C102": "C_0805_2012Metric", "C302": "C_0805_2012Metric",
            "C401": "C_0805_2012Metric"}
 
 
 def cbb_13_modules(comps):
     want = {r: (fp, "") for r, fp in MODULES.items()}
     want.update({r: (f"JST_XH_B{n}B-XH-A_1x0{n}_P2.50mm_Vertical", "") for r, n in PLUGS.items()})
+    want["J101"] = ("JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical", "")      # another family than the button's J205, so 5 V never lands there
     for lcsc, refs in LCSC.items():
         want.update({r: (PACKAGE.get(r, f"{r[0]}_0603_1608Metric"), lcsc) for r in refs.split()})
     bad = []
@@ -189,12 +216,12 @@ def cbb_13_modules(comps):
     return bad
 
 
-def cbb_14_erc():
-    if not os.path.exists(SCH):
+def cbb_14_erc(sch):
+    if not os.path.exists(sch):
         return ["CBB-14: no schematic"]
     from netlist import CLI
     out = os.path.join(tempfile.mkdtemp(), "erc.json")
-    subprocess.run([CLI, "sch", "erc", "--severity-all", "--format", "json", "-o", out, SCH], check=True, capture_output=True)
+    subprocess.run([CLI, "sch", "erc", "--severity-all", "--format", "json", "-o", out, sch], check=True, capture_output=True)
     return [f"CBB-14 {v['severity']} {v['type']}: " + "; ".join(i["description"] for i in v["items"])
             for s in json.load(open(out))["sheets"] for v in s["violations"]]
 
@@ -202,7 +229,10 @@ def cbb_14_erc():
 if __name__ == "__main__":
     status = rb.main()
     if "--list" not in sys.argv:
-        for name, bad in (("cbb_13_modules", cbb_13_modules(rb.load_netlist()[1])), ("cbb_14_erc", cbb_14_erc())):
+        parts = cbb_13_modules(rb.load_netlist()[1])
+        rb.SCH, rb.FUNCS = REAR, [("cbb_28_rear", cbb_28_rear)]
+        status = rb.main() or status
+        for name, bad in (("cbb_13_modules", parts), ("cbb_14_erc", cbb_14_erc(SCH)), ("cbb_14_erc, rear board", cbb_14_erc(REAR))):
             print(f"{name}: {len(bad)} problems")
             print("\n".join(bad[:40]), end="\n" if bad else "")
             status = status or bool(bad)

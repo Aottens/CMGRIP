@@ -1,0 +1,62 @@
+(kicad_sch
+	(version 20260101)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "aed32d4c-b05f-5e32-9de3-ecd2e91a4f7f")
+	(paper "A4")
+	(title_block
+		(title "PTZ controller rear board")
+		(rev "A")
+		(date "2026-12-29")
+		(company "ptz-controller-rear")
+	)
+	(lib_symbols)
+	(sheet
+		(at 25.4 38.1)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7c245120-75dd-5cb3-9e19-926589afaf4b")
+		(property "Sheetname" "ctl_rear"
+			(at 25.4 37.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ctl_rear.kicad_sch"
+			(at 25.4 64.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ptz-controller-rear"
+				(path "/aed32d4c-b05f-5e32-9de3-ecd2e91a4f7f"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

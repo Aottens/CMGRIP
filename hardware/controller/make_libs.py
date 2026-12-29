@@ -2,7 +2,7 @@
 """Write the controller board's own footprints (controller.pretty), the library tables and a minimal project file.
 
 Run once, and again after a change here:  python3 hardware/controller/make_libs.py
-The three footprints are sockets for modules: rows of 1.0 mm holes on a 2.54 mm grid with the module's outline.
+The footprints are places for modules and wires: rows of 1.0 mm holes on a 2.54 mm grid with the module's outline.
 Every dimension names its source; they are the ones in specs/modules/controller-board.md.
 """
 import json
@@ -46,6 +46,10 @@ def tht(n, x, y):
             ["layers", Q("*.Cu"), Q("*.Mask")]]
 
 
+def hole(x, y, d):
+    return ["pad", Q(""), "np_thru_hole", "circle", ["at", x, y], ["size", d, d], ["drill", d], ["layers", Q("*.Cu"), Q("*.Mask")]]
+
+
 def corners(x0, y0, x1, y1, n=1.5, w=0.15):
     """Silkscreen corner marks of the module's outline: the outline itself would run through its own pads."""
     out = []
@@ -73,17 +77,15 @@ def footprint(name, descr, body, pads, rows, pin1, ref_at, extra=(), marks=None)
     open(os.path.join(PRETTY, f"{name}.kicad_mod"), "w").write(dump(fp) + "\n")
 
 
-# --- Waveshare ESP32-S3-ETH: drawing on docs.waveshare.com/ESP32-S3-ETH. 21.00 x 72.80 mm, two rows of 20 at 2.54 mm,
-# 17.78 mm apart and centred in the width; pads 1 and 40 lie 19.87 mm from the USB end.
-# Seen from above with USB-C towards the viewer and the jack down: USB end at -y, pad 40 at the origin, pad 1 opposite it.
-W, L, ROW, USB = 21.00, 72.80, 17.78, 19.87
-pads = [tht(40 - i, 0, i * P) for i in range(20)] + [tht(i + 1, ROW, i * P) for i in range(20)]
+# --- ESP32-WROOM-32 devkit with 30 pins, the DOIT layout: 51.45 x 28.33 mm, two rows of 15 at 2.54 mm, 25.4 mm apart [ASSUMED for the
+# owner's own, S5-04], the first pads 9.87 mm from the micro-USB end. Seen from above with USB at -y: pad 1 (3V3) at the origin, pad 30 (VIN) opposite.
+W, L, ROW, USB = 28.33, 51.45, 25.4, 9.87
+pads = [tht(i + 1, 0, i * P) for i in range(15)] + [tht(30 - i, ROW, i * P) for i in range(15)]
 body = (-(W - ROW) / 2, -USB, ROW + (W - ROW) / 2, L - USB)
-footprint("Waveshare_ESP32-S3-ETH", "Socket for a Waveshare ESP32-S3-ETH, 2 x 20 pins, rows 17.78 mm apart, USB-C up and the jack down, "
-          "behind the edge of the board. 1 = GPIO20 and 40 = VBUS at the USB end; the ceramic antenna is at the other end", body, pads,
-          [(0, 0, 0, 19 * P), (ROW, 0, ROW, 19 * P)], (ROW + 1.35, -1.35), (ROW / 2, 19 * P / 2),
-          [fab_text("USB", ROW / 2, body[1] + 2.0), fab_text("ANTENNA", ROW / 2, body[3] - 2.0)],
-          marks=(body[0], -2.4, body[2], body[3]))    # the board ends 2.7 mm behind the first pads
+footprint("ESP32_DevKit_30pin", "Socket for an ESP32-WROOM-32 devkit with 30 pins (DOIT layout), 2 x 15 pins, rows 25.4 mm apart. "
+          "1 = 3V3 and 30 = VIN at the micro-USB end; the antenna is at the other end", body, pads,
+          [(0, 0, 0, 14 * P), (ROW, 0, ROW, 14 * P)], (-1.9, -1.2), (ROW / 2, 14 * P / 2),
+          [fab_text("USB", ROW / 2, body[1] + 2.0), fab_text("ANTENNA", ROW / 2, body[3] - 2.0)])
 
 # --- ADS1115 module: BerryBase's product photo, about 28.3 x 18 mm, one row of 10 at 2.54 mm centred in the length,
 # 1.6 mm from the long edge. Seen from above with the chip up and the row along the lower edge, pad 1 (VDD) is left.
@@ -103,22 +105,39 @@ footprint("NeoKey_4978", "Socket for an Adafruit NeoKey socket breakout 4978, 2 
           [(-5.08, 8.89, 5.08, 8.89), (-5.08, -8.89, 5.08, -8.89)], (7.0, 8.89), (0, 0),
           marks=(-8.0, -9.4, 8.0, 9.4))       # inside: neighbours touch, and the front row reaches over the board's edge
 
-for name, kind, uri in (("sym-lib-table", "sym_lib_table", "${KIPRJMOD}/controller.kicad_sym"),
-                        ("fp-lib-table", "fp_lib_table", "${KIPRJMOD}/controller.pretty")):
-    open(os.path.join(HERE, name), "w").write(dump([kind, ["version", 7], ["lib", ["name", Q("controller")], ["type", Q("KiCad")], ["uri", Q(uri)],
-                                                                         ["options", Q("")], ["descr", Q("PTZ controller board")]]]) + "\n")
+# --- Adafruit 4090, USB-C breakout: Adafruit's board file, rev B. 20.32 x 13.97 mm, one row of 8 at 2.54 mm, 2.54 mm from the edge
+# opposite the socket; two 2.5 mm holes 2.54 mm from the socket's edge, for M2 screws. Seen from above with the socket up (-y), pad 1 is left.
+pads = [tht(i + 1, i * P, 0) for i in range(8)] + [hole(1.27, -8.89, 2.2), hole(16.51, -8.89, 2.2)]
+body = (-1.27, -11.43, 19.05, 2.54)
+footprint("USB_C_Adafruit_4090", "Adafruit 4090 USB-C breakout on two M2 x 6 spacers, 1 x 8 pins: CC2 SBU1 D+ D- CC1 SBU2 VBUS GND; "
+          "the socket opens away from the pins", body, pads, [(0, 0, 7 * P, 0)], (-1.9, 0), (8.89, -4.0),
+          rect(4.42, -11.43, 13.36, -4.08, "F.Fab", 0.1), marks=(-1.27, -10.6, 19.05, 2.54))
+
+# --- wires soldered to the board, each first through a hole beside its pad, so a pull does not reach the solder
+for n in (2, 4, 8):
+    footprint(f"Wires_{n}", f"{n} wires soldered in holes 2.54 mm apart, each led through a 1.7 mm hole first", (-1.0, -1.0, (n - 1) * P + 1.0, 4.4),
+              [tht(i + 1, i * P, 0) for i in range(n)] + [hole(i * P, 3.2, 1.7) for i in range(n)], [(0, 0, (n - 1) * P, 3.2)], (-1.9, 0), (4.5, 6.0))
+
+os.makedirs(os.path.join(HERE, "rear"), exist_ok=True)
+for folder, up, libs in ((HERE, "", ["controller"]), (os.path.join(HERE, "rear"), "/..", ["controller", "ptz"])):
+    for name, kind, end in (("sym-lib-table", "sym_lib_table", "controller.kicad_sym"), ("fp-lib-table", "fp_lib_table", "")):
+        uris = [end] if end else ["controller.pretty", "../ptz.pretty"][:len(libs)]       # ptz.pretty is Rev B's: the WIZ850io
+        open(os.path.join(folder, name), "w").write(dump([kind, ["version", 7]] + [
+            ["lib", ["name", Q(lib)], ["type", Q("KiCad")], ["uri", Q("${KIPRJMOD}" + up + "/" + uri)], ["options", Q("")], ["descr", Q("PTZ controller board")]]
+            for lib, uri in zip(libs, uris)]) + "\n")
 
 # ERC checks that KiCad leaves off by default and Rev B switches on: a symbol or footprint that is not in its library
 # Design rules: Rev B's, inside JLC's limits (hardware/tools/project.py). The supplies get wide tracks (CBB-25).
 # One heat spoke per layer is enough: a ground pin of a socket has both layers.
 CLASS = dict(bus_width=12, wire_width=6, line_style=0, diff_pair_gap=0.2, diff_pair_via_gap=0.25, diff_pair_width=0.2, microvia_diameter=0.3,
              microvia_drill=0.1, pcb_color="rgba(0, 0, 0, 0.000)", schematic_color="rgba(0, 0, 0, 0.000)", tuning_profile="", clearance=0.2)
-PRO = dict(meta=dict(filename="ptz-controller.kicad_pro", version=3),
+PRO = dict(
            board=dict(design_settings=dict(rules=dict(project.RULES, min_resolved_spokes=1), rule_severities={})),
            net_settings=dict(meta=dict(version=5), net_colors=None, netclass_assignments=None,
                              classes=[dict(CLASS, name="Default", track_width=0.25, via_diameter=0.6, via_drill=0.3, priority=2147483647),
                                       dict(CLASS, name="Supply", track_width=0.6, via_diameter=0.8, via_drill=0.4, priority=0)],
-                             netclass_patterns=[dict(netclass="Supply", pattern=n) for n in ("VBUS", "VSYS", "+3V3", "LED_V")]),
+                             netclass_patterns=[dict(netclass="Supply", pattern=n) for n in ("VBUS", "+3V3", "+3V3_ETH", "LED_V")]),
            erc=dict(rule_severities=dict(lib_symbol_issues="warning", lib_symbol_mismatch="warning", footprint_link_issues="warning")))
-open(os.path.join(HERE, "ptz-controller.kicad_pro"), "w").write(json.dumps(PRO, indent=2) + "\n")
-print("controller.pretty, sym-lib-table, fp-lib-table and ptz-controller.kicad_pro written")
+for path in ("ptz-controller.kicad_pro", "rear/ptz-controller-rear.kicad_pro"):
+    open(os.path.join(HERE, path), "w").write(json.dumps(dict(PRO, meta=dict(filename=os.path.basename(path), version=3)), indent=2) + "\n")
+print("controller.pretty, and the library tables and project files of both boards written")

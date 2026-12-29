@@ -1,8 +1,4 @@
 {
-  "meta": {
-    "filename": "ptz-controller.kicad_pro",
-    "version": 3
-  },
   "board": {
     "design_settings": {
       "rules": {
@@ -74,11 +70,11 @@
       },
       {
         "netclass": "Supply",
-        "pattern": "VSYS"
+        "pattern": "+3V3"
       },
       {
         "netclass": "Supply",
-        "pattern": "+3V3"
+        "pattern": "+3V3_ETH"
       },
       {
         "netclass": "Supply",
@@ -92,5 +88,9 @@
       "lib_symbol_mismatch": "warning",
       "footprint_link_issues": "warning"
     }
+  },
+  "meta": {
+    "filename": "ptz-controller.kicad_pro",
+    "version": 3
   }
 }

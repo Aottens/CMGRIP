@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the controller's board file against its spec (CBB-17 to CBB-26), and run DRC with schematic parity.
+"""Check the controller's two board files against their spec (CBB-17 to CBB-26), and run DRC with schematic parity.
 
 Run with KiCad's Python, from the repo root:
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 hardware/controller/check_layout.py
@@ -21,18 +21,22 @@ import controller as calc  # noqa: E402
 import pcbnew  # noqa: E402
 
 PCB = os.path.join(HERE, "ptz-controller.kicad_pcb")
+REAR = os.path.join(HERE, "rear", "ptz-controller-rear.kicad_pcb")
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 fails = []
 # height over the board by footprint name, mm, from the makers' package drawings
-HEIGHT = {"R_0603": 0.55, "C_0603": 0.95, "C_0805": 1.45, "D_SMA": 2.4, "SOIC-28W": 2.65, "TestPoint": 0.0, "SolderJumper": 0.0}
+HEIGHT = {"R_0603": 0.55, "C_0603": 0.95, "C_0805": 1.45, "CP_EIA-3216-18": 1.8, "SOT-223": 1.8, "SOIC-28W": 2.65, "TestPoint": 0.0, "SolderJumper": 0.0}
 UNDER_MODULE = 3.0
-ANT_IN, ANT_OUT, ANT_HALF = 5.0, 5.0, 7.5      # the free zone: from 5 mm before the antenna's end to 5 mm beyond it, between the pad rows
-SUPPLY = {"VBUS", "VSYS", "+3V3", "LED_V"}
+ANT_IN, ANT_OUT, ANT_HALF = 6.5, 5.0, 9.5      # the free zone: under the WROOM's antenna and 5 mm beyond its end, as wide as the WROOM
+SUPPLY = {"VBUS", "+3V3", "+3V3_ETH", "LED_V"}
 # pin names on the silkscreen, in pin order; from the spec's "Nets by circuit"
 PIN_NAMES = {**{f"J20{n}": "H W L" for n in range(1, 5)}, "J205": "SW GND", "J301": "V+ GND IN SW K OUT", "J401": "GND 3V3 SCL SDA RES",
-             "J402": "A GND B SW", "J403": "H W GND"}
+             "J402": "A GND B SW", "J403": "H W GND",
+             "J101": "5V GND", "J102": "CS SI SO GND SCK 3V3 RST INT"}
 PLUG_NAMES = {"J201": "PAN", "J202": "TILT", "J203": "ZOOM", "J204": "FOCUS", "J205": "BUTTON", "J301": "STOP", "J401": "SCREEN",
-              "J402": "MENU", "J403": "SPEED"}
+              "J402": "MENU", "J403": "SPEED", "J101": "POWER", "J102": "NETWORK"}
+REAR_PINS = {"J501": PIN_NAMES["J102"], "J502": PIN_NAMES["J101"], "J503": "5V D- D+ GND"}
+REAR_NAMES = {"J501": "NETWORK", "J502": "POWER", "J503": "ESP32 USB"}
 KEY_NAMES = {"heads layer": "HEADS", "presets layer": "PRESETS"}
 
 
@@ -66,9 +70,9 @@ def to_line(p, a, b):
     return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
 
 
-def load():
+def load(path=PCB):
     global board, FPS, TRACKS, VIAS, TEXTS, MODULES
-    board = pcbnew.LoadBoard(PCB)
+    board = pcbnew.LoadBoard(path)
     FPS = {fp.GetReference(): fp for fp in board.GetFootprints()}
     TRACKS = [t for t in board.GetTracks() if t.Type() != pcbnew.PCB_VIA_T]
     VIAS = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
@@ -97,21 +101,25 @@ def holes():
     return {r: uv(fp.GetPosition()) for r, fp in FPS.items() if re.fullmatch(r"H\d", r)}
 
 
+def outline_and_holes(what, u0, v0, u1, v1, at):
+    pts = [uv(p) for d in board.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts for p in (d.GetStart(), d.GetEnd())]
+    out = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+    check(max(abs(a - b) for a, b in zip(out, (u0, v0, u1, v1))) < 0.01, f"{what} outline {out[2] - out[0]:.1f} x {out[3] - out[1]:.1f} mm")
+    check(sorted((round(u, 2), round(v, 2)) for u, v in holes().values()) == sorted(at)
+          and all(p.GetDrillSize().x == 3200000 and p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH for h in holes() for p in FPS[h].Pads()),
+          f"{what} {len(holes())} unplated holes of 3.2 mm in their places")
+
+
 def cbb_17_places():
     off = {ref: math.dist(uv(FPS[ref].GetPosition()), g.key(k)) for ref, k in g.KEYS.items()}
     check(len(off) == 14 and max(off.values()) <= 0.05, f"CBB-17 the {len(off)} keys are at most {max(off.values()):.3f} mm from their place in panel_geom.py")
     turned = {ref for ref in g.KEYS if abs(FPS[ref].GetOrientationDegrees()) != 180}
     check(not turned, "CBB-17 every key module has its light at the far side" + (f", not {turned}" if turned else ""))
-    pts = [uv(p) for d in board.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts for p in (d.GetStart(), d.GetEnd())]
-    out = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
-    check(max(abs(a - b) for a, b in zip(out, (g.U0, g.V0, g.U1, g.V1))) < 0.01, f"CBB-17 outline {out[2] - out[0]:.1f} x {out[3] - out[1]:.1f} mm")
-    check(sorted((round(u, 2), round(v, 2)) for u, v in holes().values()) == sorted(g.HOLES)
-          and all(p.GetDrillSize().x == 3200000 and p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH for h in holes() for p in FPS[h].Pads()),
-          f"CBB-17 {len(holes())} unplated holes of 3.2 mm in their places")
+    outline_and_holes("CBB-17", g.U0, g.V0, g.U1, g.V1, g.HOLES)
     b = MODULES["A101"]
     want = (g.ESP_U - g.ESP_W / 2, g.ESP_USB_V - g.ESP_L, g.ESP_U + g.ESP_W / 2, g.ESP_USB_V)
-    check(max(abs(x - y) for x, y in zip(b, want)) <= 0.1 and uv(pad("A101", 1).GetPosition())[0] > g.ESP_U,
-          "CBB-17 the ESP32 board is in its place, USB-C up, pad 1 on the right")
+    check(max(abs(x - y) for x, y in zip(b, want)) <= 0.1 and uv(pad("A101", 1).GetPosition())[0] < g.ESP_U,
+          "CBB-17 the ESP32 board is in its place, USB to the rear, pad 1 on the left")
 
 
 def cbb_18_19_room():
@@ -130,6 +138,8 @@ def cbb_18_19_room():
     check(not out, "CBB-19 every module is inside the housing" + (f", not {out}" if out else ""))
     clash = [(a, b) for a in parts for b in parts if a < b and not (a in MODULES) ^ (b in MODULES) and hit(parts[a], parts[b])]
     clash += [(a, b) for a in MODULES for b in parts if b.startswith("J") and hit(MODULES[a], parts[b])]
+    plug = (g.ESP_U - g.PLUG_W / 2, g.ESP_USB_V, g.ESP_U + g.PLUG_W / 2, g.ESP_USB_V + g.PLUG_L)
+    clash += [("the micro-USB plug", b) for b in parts if b.startswith("J") and hit(plug, parts[b])]
     check(not clash, "CBB-19 no two modules, and no module and plug, in the same place" + (f": {clash}" if clash else ""))
 
 
@@ -167,7 +177,7 @@ def cbb_22_antenna():
     check(not bad, f"CBB-22 {zone[2] - zone[0]:.0f} x {zone[3] - zone[1]:.0f} mm at the antenna is free of copper, parts and holes" + (f": {bad[:6]}" if bad else ""))
 
 
-def cbb_23_sides_and_holes():
+def cbb_23_sides_and_holes(plugs=r"J\d"):
     flipped = [r for r, fp in FPS.items() if fp.IsFlipped()]
     check(not flipped, f"CBB-23 all {len(FPS)} footprints are on the top side" + (f", not {flipped}" if flipped else ""))
     hidden = [r for r in FPS if r.startswith(("TP", "JP")) and any(hit(box(p.GetBoundingBox()), b) for p in FPS[r].Pads() for b in MODULES.values())]
@@ -177,28 +187,35 @@ def cbb_23_sides_and_holes():
         near += [f"{r}.{p.GetNumber()} at {h}" for r, fp in FPS.items() if r != h for p in fp.Pads() if to_box(c, box(p.GetBoundingBox())) < 3.5]
         near += [f"track {t.GetNetname()} at {h}" for t in TRACKS if to_line(c, uv(t.GetStart()), uv(t.GetEnd())) - t.GetWidth() / 2e6 < 3.5 - 1e-3]
         near += [f"via {v.GetNetname()} at {h}" for v in VIAS if math.dist(c, uv(v.GetPosition())) - v.GetWidth(pcbnew.F_Cu) / 2e6 < 3.5 - 1e-3]
-        near += [f"{r} at {h}" for r, b in {**MODULES, **{r: body(r) for r in FPS if re.match(r"J\d", r)}}.items() if to_box(c, b) < 3.5]
+        near += [f"{r} at {h}" for r, b in {**MODULES, **{r: body(r) for r in FPS if re.match(plugs, r)}}.items() if to_box(c, b) < 3.5]
     check(not near, "CBB-23 a 7 mm circle round every hole is free, also of modules and plugs above it" + (f": {sorted(set(near))[:6]}" if near else ""))
 
 
-def cbb_24_silkscreen():
-    words = [t.GetText() for t in TEXTS]
-    title = [w for w in words if "PTZ CONTROLLER" in w and "REV A" in w and re.search(r"20\d\d-\d\d-\d\d", w) and "TRIAL" in w]
-    check(len(title) == 1, f"CBB-24 board name, revision, date and TRIAL on the board: {title}")
-    top = [t for t in TEXTS if t.GetLayer() == pcbnew.F_SilkS]
+def near(p, text, far):
+    return any(t.GetText() == text and to_box(p, box(t.GetBoundingBox())) <= far for t in TEXTS if t.GetLayer() == pcbnew.F_SilkS)
 
-    def near(p, text, far):
-        return any(t.GetText() == text and to_box(p, box(t.GetBoundingBox())) <= far for t in top)
+
+def title_and_plugs(board_name, pin_names, plug_names):
+    title = [t.GetText() for t in TEXTS if all(x in t.GetText() for x in (board_name, "REV A", "TRIAL")) and re.search(r"20\d\d-\d\d-\d\d", t.GetText())]
+    check(len(title) == 1, f"CBB-24 board name, revision, date and TRIAL on the board: {title}")
+    small = [t.GetText() for t in TEXTS if t.GetTextHeight() < 799000 or t.GetTextThickness() < 149000]
+    check(not small, "CBB-24 no text under 0.8 mm with a 0.15 mm stroke" + (f": {small}" if small else ""))
     missing = []
-    for ref, pins in PIN_NAMES.items():
+    for ref, pins in pin_names.items():
         for i, n in enumerate(pins.split(), 1):
             if not near(uv(pad(ref, i).GetPosition()), n, 5.0):
                 missing.append(f"{ref}.{i} {n}")
         b = body(ref)
-        if not near(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), PLUG_NAMES[ref], 10.0):
-            missing.append(f"{ref} {PLUG_NAMES[ref]}")
+        if not near(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), plug_names[ref], 10.0):
+            missing.append(f"{ref} {plug_names[ref]}")
+    return missing
+
+
+def cbb_24_silkscreen():
+    words = [t.GetText() for t in TEXTS]
+    missing = title_and_plugs("PTZ CONTROLLER", PIN_NAMES, PLUG_NAMES)
     missing += [f"{ref} {k}" for ref, k in g.KEYS.items() if not near(g.key(k), KEY_NAMES.get(k, k), 8.0)]
-    volts = {"VBUS": "VBUS 5V", "VSYS": "VSYS 5V", "+3V3": "3V3"}
+    volts = {"VBUS": "VBUS 5V", "+3V3_ETH": "3V3 ETH", "+3V3": "3V3"}
     for r in FPS:
         if r.startswith("TP"):
             net = pad(r, 1).GetNetname()
@@ -207,8 +224,6 @@ def cbb_24_silkscreen():
     missing += [f"JP301 {w}" for n, w in ((1, "3V3"), (3, "5V")) if not near(uv(pad("JP301", n).GetPosition()), w, 3.0)]
     missing += [f"A101 {w}" for w in ("USB", "ANTENNA") if w not in words]
     check(not missing, "CBB-24 plugs, pins, keys, test points and the jumper are named" + (f"; missing {missing}" if missing else ""))
-    small = [t.GetText() for t in TEXTS if t.GetTextHeight() < 799000 or t.GetTextThickness() < 149000]
-    check(not small, "CBB-24 no text under 0.8 mm with a 0.15 mm stroke" + (f": {small}" if small else ""))
 
 
 def cbb_25_supply():
@@ -220,14 +235,19 @@ def cbb_25_supply():
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         area = sum(z.GetFilledPolysList(layer).Area() for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND" and z.IsOnLayer(layer)) / 1e12
         check(area > 0.4 * size, f"CBB-25 ground on {board.GetLayerName(layer)}: {area / size:.0%} of the board")
-    for c, ref, num, far in (("C301", "U301", 9, 5.0), ("C101", "A101", 36, 10.0), ("C102", "A101", 36, 10.0)):
-        d = math.dist(uv(pad(c, 1).GetPosition()), uv(pad(ref, num).GetPosition()))
+    caps = [("C301", "U301", 9, 5.0), ("C101", "U101", 3, 12.0), ("C102", "U102", 3, 12.0)]
+    caps += [(f"C{103 + i}", "U101" if i < 3 else "U102", 2, 12.0) for i in range(6)]
+    for c, ref, num, far in caps:
+        d = min(math.dist(uv(pad(c, 1).GetPosition()), uv(p.GetPosition())) for p in FPS[ref].Pads() if p.GetNumber() == str(num))
         check(d <= far, f"CBB-25 {c} is {d:.1f} mm from {ref} pad {num}, at most {far:.0f}")
+    for ref, net in (("U101", "+3V3"), ("U102", "+3V3_ETH")):
+        area = sum(z.GetFilledPolysList(pcbnew.F_Cu).Area() for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetname() == net and z.IsOnLayer(pcbnew.F_Cu)) / 1e12
+        check(area >= 100, f"CBB-25 {ref}'s tab lies on {area:.0f} mm2 of {net}, at least 100")
 
 
-def cbb_26_drc():
+def cbb_26_drc(path=PCB):
     out = os.path.join(tempfile.mkdtemp(), "drc.json")
-    subprocess.run([CLI, "pcb", "drc", "--format", "json", "--severity-all", "--schematic-parity", "-o", out, PCB], check=True, capture_output=True)
+    subprocess.run([CLI, "pcb", "drc", "--format", "json", "--severity-all", "--schematic-parity", "-o", out, path], check=True, capture_output=True)
     d = json.load(open(out))
     for part in ("violations", "unconnected_items", "schematic_parity"):
         kinds = {}
@@ -239,13 +259,35 @@ def cbb_26_drc():
 def cbb_15_price():
     size = (math.ceil(g.U1 - g.U0), math.ceil(g.V1 - g.V0))
     check(size == calc.PCB_SIZE, f"CBB-15 the price in calc/controller.py is for {calc.PCB_SIZE[0]} x {calc.PCB_SIZE[1]} mm")
+    size = (math.ceil(g.R_U1 - g.R_U0), math.ceil(g.R_V1 - g.R_V0))
+    check(size == calc.REAR_SIZE, f"CBB-15 and for a rear board of {calc.REAR_SIZE[0]} x {calc.REAR_SIZE[1]} mm")
+
+
+def rear_board():
+    outline_and_holes("CBB-20 rear board:", g.R_U0, g.R_V0, g.R_U1, g.R_V1, g.R_HOLES)
+    for ref, u, w in (("A501", g.ETH_U, g.ETH_W), ("A502", g.USBC_U, g.USBC_W)):
+        b = body(ref)
+        off = max(abs(b[0] - u + w / 2), abs(b[2] - u - w / 2), abs(b[3] - g.FACE_V))
+        check(off <= 0.05 and FPS[ref].GetOrientationDegrees() == 0, f"CBB-20 {ref} is {off:.2f} mm from its place, its face at Y {b[3]:.1f}")
+    check(not hit(MODULES["A501"], MODULES["A502"]), "CBB-20 the two modules lie beside each other")
+    cbb_23_sides_and_holes()
+    missing = title_and_plugs("PTZ CONTROLLER REAR", REAR_PINS, REAR_NAMES)
+    check(not missing, "CBB-24 the leads and their wires are named" + (f"; missing {missing}" if missing else ""))
+    for net, least in (("VBUS", 0.99), ("+3V3_ETH", 0.49)):
+        ts = [t.GetWidth() / 1e6 for t in TRACKS if t.GetNetname() == net]
+        check(bool(ts) and min(ts) >= least, f"CBB-25 {net} in tracks of at least {min(ts or [0]):.1f} mm")
+    cbb_26_drc(REAR)
 
 
 if __name__ == "__main__":
-    if not os.path.exists(PCB):
-        sys.exit("controller layout RED: there is no ptz-controller.kicad_pcb")
+    for path in (PCB, REAR):
+        if not os.path.exists(path):
+            sys.exit(f"controller layout RED: there is no {os.path.basename(path)}")
     load()
     for n, f in sorted((n, f) for n, f in list(globals().items()) if n.startswith("cbb_")):
         f()
+    print("\nrear board")
+    load(REAR)
+    rear_board()
     print(f"\ncontroller layout {'RED: ' + str(len(fails)) + ' failures' if fails else 'ok'}")
     sys.exit(1 if fails else 0)

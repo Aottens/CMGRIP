@@ -2468,7 +2468,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4.7k"
 			(at 421.64 48.72 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2511,7 +2511,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C23162"
 			(at 421.64 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -67,7 +67,7 @@ def ground():
     """Fill the pours; then a via wherever two pieces of ground overlap that have none, and one per STEP of board."""
     board = pcbnew.LoadBoard(PCB)
     gnd = board.GetNetsByName()["GND"]
-    pours = {z.GetLayer(): z for z in board.Zones() if not z.GetIsRuleArea()}
+    pours = {z.GetLayer(): z for z in board.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "GND"}
     for z in pours.values():
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
     fill(board)
