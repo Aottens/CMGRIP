@@ -1,6 +1,6 @@
 # Module spec: controller (CBX)
 
-Status: **proposal of S5-01 (2026-12-29); gate 1 is the owner's approval of its PR.**
+Status: **approved by the owner on 2026-12-29 (PR #60).** The board: `specs/modules/controller-board.md`.
 Grows out of the owner's requirements of 2026-12-29 (`docs/briefs/S5-01.md`). It talks to the heads over
 `specs/modules/head-link.md` (LNK) and nothing else. Numbers marked *calc* come from `hardware/calc/controller.py`.
 Nothing is built, measured or ordered. `[schatting]` marks an estimate.
@@ -210,9 +210,9 @@ moved.
 | `SDA_OLED`, `SCL_OLED` screen 0x3C | 41, 42 | second I2C controller |
 | `LED_DATA` 15 key lights in one chain | 47 | |
 | `STICK_SW_N` button in the stick | 48 | connected, no function in version 1 |
-| spare | 2 | ADC1 |
+| `PERIPH_RST_N` reset of screen and expander | 2 | the screen's fifth pin, found in S5-05 |
 
-12 of the 13 clean pins are used. Not used: 0, 3, 45, 46 (strapping), 43, 44 (boot log), 21 (the board's own light),
+All 13 clean pins are used; pads and nets are in `specs/modules/controller-board.md`. Not used: 0, 3, 45, 46 (strapping), 43, 44 (boot log), 21 (the board's own light),
 19, 20 (USB), 33 to 37 (memory, per Waveshare's wiki). On the board itself: 9 to 14 Ethernet, 4 to 7 card slot, 8
 camera supply. The 14 other keys sit on the expander, which has exactly 14 inputs: Microchip's datasheet makes GPA7
 and GPB7 outputs only. Stick X, Y, twist and the focus place are the four channels of the ADS1115. As for Rev B: a
@@ -220,7 +220,7 @@ first layout may swap pins.
 
 **Fallback of separate modules:** ESP32-S3-DevKitC-1U-N16R8 (TinyTronics 008309, €20.00, 2 to 4 weeks on 2026-12-29)
 and a WIZ850io-compatible W5500 module (001759, €9.00, 50+), as on Rev B with its pinouts in
-`specs/modules/control.md`. It has room for the 12 signals and the 6 of the W5500. It costs €12 more and more space,
+`specs/modules/control.md`. It has room for the 13 signals and the 6 of the W5500. It costs €12 more and more space,
 and takes any DevKitC-1.
 
 ## Parts for one controller
