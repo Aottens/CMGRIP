@@ -149,7 +149,7 @@ or built before pan and tilt move. S5-02 and S5-03 cost no money and need no hea
 
 | Id | Task (one sentence, verifiable) | Spec ids | Size | Status |
 | --- | --- | --- | --- | --- |
-| S5-01 | Controller and head link each have a module spec with numbered criteria that cover every requirement of 2026-12-29. | CBX, LNK | L · opus | doing |
+| S5-01 | Controller and head link each have a module spec with numbered criteria that cover every requirement of 2026-12-29. | CBX, LNK | L · opus | done (2026-12-29, #60) |
 | S5-02 | A simulated head on the Mac answers `head-link.md`, is driven by Companion, and passes a test per LNK id marked host. | LNK-01..51 | M · sonnet | todo |
 | S5-03 | The owner has picked the outer form from at least three block models with joystick, keys and screen at true size. | CBX-01..05, CBX-12 | L · fable | todo |
 | S5-04 | On the bench the bought modules, loose on wires, drive the simulated head: stick, one key with its light, STOP, screen, Ethernet and WiFi. | CBX-20..26, CBX-34, CBX-40..46, LNK-05 | L · sonnet | todo |
