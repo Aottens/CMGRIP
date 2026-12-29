@@ -148,7 +148,11 @@ def cbb_21_under_modules():
 def cbb_22_antenna():
     end = g.ESP_USB_V - g.ESP_L
     zone = (g.ESP_U - ANT_HALF, end - ANT_OUT, g.ESP_U + ANT_HALF, end + ANT_IN)
-    bad = [f"track {t.GetNetname()}" for t in TRACKS if hit(box(t.GetBoundingBox()), zone)]
+    free = pcbnew.SHAPE_POLY_SET()
+    free.NewOutline()
+    for u, v in ((zone[0], zone[1]), (zone[2], zone[1]), (zone[2], zone[3]), (zone[0], zone[3])):
+        free.Append(pcbnew.FromMM(g.OX + u), pcbnew.FromMM(g.OY - v))
+    bad = [f"track {t.GetNetname()}" for t in TRACKS if free.Collide(pcbnew.SEG(t.GetStart(), t.GetEnd()), t.GetWidth() // 2)]
     bad += [f"via {v.GetNetname()}" for v in VIAS if hit(box(v.GetBoundingBox()), zone)]
     bad += [r for r in FPS if r != "A101" and hit(body(r), zone)]
     bad += [f"A101.{p.GetNumber()}" for p in FPS["A101"].Pads() if hit(box(p.GetBoundingBox()), zone)]
@@ -157,10 +161,6 @@ def cbb_22_antenna():
             continue
         for layer in z.GetLayerSet().Seq():
             poly = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(layer))
-            free = pcbnew.SHAPE_POLY_SET()
-            free.NewOutline()
-            for u, v in ((zone[0], zone[1]), (zone[2], zone[1]), (zone[2], zone[3]), (zone[0], zone[3])):
-                free.Append(pcbnew.FromMM(g.OX + u), pcbnew.FromMM(g.OY - v))
             poly.BooleanIntersection(free)
             if poly.Area() > 1e6:
                 bad.append(f"pour {z.GetNetname()} on {board.GetLayerName(layer)}, {poly.Area() / 1e12:.1f} mm2")

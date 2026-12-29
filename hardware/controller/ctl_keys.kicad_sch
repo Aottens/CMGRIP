@@ -1786,7 +1786,7 @@
 		)
 		(uuid "89cb475b-5799-51d0-a7cb-5f0bb36f7b7e")
 	)
-	(global_label "KEY_3"
+	(global_label "KEY_5"
 		(shape passive)
 		(at 91.44 63.5 0)
 		(fields_autoplaced yes)
@@ -2054,7 +2054,7 @@
 		)
 		(uuid "074332fb-b57e-5325-a6d1-65a36abad02d")
 	)
-	(global_label "KEY_4"
+	(global_label "KEY_6"
 		(shape passive)
 		(at 91.44 66.04 0)
 		(fields_autoplaced yes)
@@ -2118,7 +2118,7 @@
 		)
 		(uuid "a3849eb8-dc16-52a8-b36d-be2af8449285")
 	)
-	(global_label "KEY_A"
+	(global_label "KEY_HEADS"
 		(shape passive)
 		(at 91.44 40.64 0)
 		(fields_autoplaced yes)
@@ -2150,7 +2150,7 @@
 		)
 		(uuid "95cce38c-b95f-51a1-89a7-0a9ca5570306")
 	)
-	(global_label "KEY_B"
+	(global_label "KEY_D"
 		(shape passive)
 		(at 91.44 43.18 0)
 		(fields_autoplaced yes)
@@ -2214,7 +2214,7 @@
 		)
 		(uuid "0e5b1556-4efb-50b4-8f8c-f31e128304db")
 	)
-	(global_label "KEY_D"
+	(global_label "KEY_B"
 		(shape passive)
 		(at 91.44 48.26 0)
 		(fields_autoplaced yes)
@@ -2246,7 +2246,7 @@
 		)
 		(uuid "2e825d3f-1ad8-584c-9d31-ea0b26d7321f")
 	)
-	(global_label "KEY_HEADS"
+	(global_label "KEY_A"
 		(shape passive)
 		(at 91.44 50.8 0)
 		(fields_autoplaced yes)
@@ -2278,7 +2278,7 @@
 		)
 		(uuid "19da1beb-db34-5ce9-a23d-15d00dcf0919")
 	)
-	(global_label "KEY_1"
+	(global_label "KEY_2"
 		(shape passive)
 		(at 91.44 53.34 0)
 		(fields_autoplaced yes)
@@ -2310,7 +2310,7 @@
 		)
 		(uuid "7f3f7f7b-2e62-55b8-8d2c-23419f051638")
 	)
-	(global_label "KEY_2"
+	(global_label "KEY_1"
 		(shape passive)
 		(at 91.44 55.88 0)
 		(fields_autoplaced yes)
@@ -2346,7 +2346,7 @@
 		)
 		(uuid "628e1d4d-7a85-52af-959d-3fbe527ca351")
 	)
-	(global_label "KEY_5"
+	(global_label "KEY_3"
 		(shape passive)
 		(at 91.44 68.58 0)
 		(fields_autoplaced yes)
@@ -2378,7 +2378,7 @@
 		)
 		(uuid "692367f3-8556-5c58-9ef7-90b99624b56f")
 	)
-	(global_label "KEY_6"
+	(global_label "KEY_7"
 		(shape passive)
 		(at 91.44 71.12 0)
 		(fields_autoplaced yes)
@@ -2410,7 +2410,7 @@
 		)
 		(uuid "566709ab-836f-56b3-a60e-173be716eddb")
 	)
-	(global_label "KEY_7"
+	(global_label "KEY_8"
 		(shape passive)
 		(at 91.44 73.66 0)
 		(fields_autoplaced yes)
@@ -2442,7 +2442,7 @@
 		)
 		(uuid "f9d3dcb1-6596-57bf-b5f4-432b7fc34059")
 	)
-	(global_label "KEY_8"
+	(global_label "KEY_4"
 		(shape passive)
 		(at 91.44 76.2 0)
 		(fields_autoplaced yes)

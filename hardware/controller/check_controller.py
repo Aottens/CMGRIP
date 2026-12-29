@@ -95,7 +95,7 @@ def cbb_05_stop():
 def cbb_06_keys():
     """MCP23017 DS20001952D table 2-1, SOIC: GPB0-7 = 1-8, GPA0-7 = 21-28; GPB7 and GPA7 are outputs only."""
     d = {}
-    on = [21, 22, 23, 24, 25, 26, 27, 1, 2, 3, 4, 5, 6, 7]
+    on = [25, 24, 23, 22, 21, 27, 26, 3, 6, 1, 2, 4, 5, 7]        # A to D, head layer, presets 1 to 8, preset layer: spec, "The chip"
     only = []
     for i, (pin, net) in enumerate(zip(on, KEYS[1:])):
         ref = f"A{302 + i}"

@@ -100,10 +100,10 @@ key's side with the light below the switch, pads 1 to 5 are the lower row from r
 | Ref | Key | Net | On |
 | --- | --- | --- | --- |
 | on J301 | STOP | `STOP_N` | GPIO15 |
-| A302 to A305 | heads A to D | `KEY_A` to `KEY_D` | GPA0 to GPA3 |
-| A306 | head layer | `KEY_HEADS` | GPA4 |
-| A307, A308 | presets 1, 2 | `KEY_1`, `KEY_2` | GPA5, GPA6 |
-| A309 to A314 | presets 3 to 8 | `KEY_3` to `KEY_8` | GPB0 to GPB5 |
+| A302 to A305 | heads A to D | `KEY_A` to `KEY_D` | GPA4, 3, 2, 1 |
+| A306 | head layer | `KEY_HEADS` | GPA0 |
+| A307, A308 | presets 1, 2 | `KEY_1`, `KEY_2` | GPA6, GPA5 |
+| A309 to A314 | presets 3 to 8 | `KEY_3` to `KEY_8` | GPB2, 5, 0, 1, 3, 4 |
 | A315 | preset layer | `KEY_PRESETS` | GPB6 |
 
 On the board the key modules stand turned half round, so the light lies at the far side of the cap, where `form.png` has the bar.
@@ -122,13 +122,15 @@ others and which expander input they use; this table changes with it.
 
 | Pin | Name | Net | Pin | Name | Net |
 | --- | --- | --- | --- | --- | --- |
-| 1 to 6 | GPB0 to GPB5 | `KEY_3` to `KEY_8` | 21 to 24 | GPA0 to GPA3 | `KEY_A` to `KEY_D` |
-| 7 | GPB6 | `KEY_PRESETS` | 25 | GPA4 | `KEY_HEADS` |
-| 8 | GPB7, output only | open | 26, 27 | GPA5, GPA6 | `KEY_1`, `KEY_2` |
+| 1 to 6 | GPB0 to GPB5 | `KEY_5`, `KEY_6`, `KEY_3`, `KEY_7`, `KEY_8`, `KEY_4` | 21 | GPA0 | `KEY_HEADS` |
+| 7 | GPB6 | `KEY_PRESETS` | 22 to 25 | GPA1 to GPA4 | `KEY_D`, `KEY_C`, `KEY_B`, `KEY_A` |
+| 8 | GPB7, output only | open | 26, 27 | GPA5, GPA6 | `KEY_2`, `KEY_1` |
 | 9, 10 | VDD, VSS | `+3V3`, `GND` | 28 | GPA7, output only | open |
 | 11, 14 | NC | open | 15, 16, 17 | A0, A1, A2 | `GND` |
 | 12, 13 | SCL, SDA | `SCL_IO`, `SDA_IO` | 18 | RESET | `PERIPH_RST_N` |
 | 19 | INTB | open | 20 | INTA | `KEY_INT_N` |
+
+The order follows the layout (S5-09): each input lies on the side of its key.
 
 For the firmware: join both interrupts on INTA (`IOCON.MIRROR`), switch the inputs' own pull-ups on, make GPA7 and GPB7 outputs.
 

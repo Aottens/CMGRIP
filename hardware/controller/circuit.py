@@ -136,7 +136,7 @@ c.note(sh, 20, 24, "One row per channel: J201 pan, J202 tilt, J203 zoom (the joy
 sh = c.sheet("ctl_keys", "ctl_keys")
 KEYS = [("STOP", "STOP_N")] + [(f"head {x}", f"KEY_{x}") for x in "ABCD"] + [("head layer", "KEY_HEADS")] + \
        [(f"preset {i}", f"KEY_{i}") for i in range(1, 9)] + [("preset layer", "KEY_PRESETS")]
-PORTS = [f"GPA{i}" for i in range(7)] + [f"GPB{i}" for i in range(7)]       # A302 to A315, in this order
+PORTS = "GPA4 GPA3 GPA2 GPA1 GPA0 GPA6 GPA5 GPB2 GPB5 GPB0 GPB1 GPB3 GPB4 GPB6".split()       # A302 to A315: the side of the chip where the key lies
 u = add("U301", "MCP23017-E/SO", S["MCP"], "Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm", sh, "C47023", "MCP23017-E/SO",
         what="Key expander, I2C address 0x20")
 u.connect(**{"V_{DD}": "+3V3", "V_{SS}": "GND", "SCK": "SCL_IO", "SDA": "SDA_IO", "A0": "GND", "A1": "GND", "A2": "GND",

@@ -110,10 +110,11 @@ for name, kind, uri in (("sym-lib-table", "sym_lib_table", "${KIPRJMOD}/controll
 
 # ERC checks that KiCad leaves off by default and Rev B switches on: a symbol or footprint that is not in its library
 # Design rules: Rev B's, inside JLC's limits (hardware/tools/project.py). The supplies get wide tracks (CBB-25).
+# One heat spoke per layer is enough: a ground pin of a socket has both layers.
 CLASS = dict(bus_width=12, wire_width=6, line_style=0, diff_pair_gap=0.2, diff_pair_via_gap=0.25, diff_pair_width=0.2, microvia_diameter=0.3,
              microvia_drill=0.1, pcb_color="rgba(0, 0, 0, 0.000)", schematic_color="rgba(0, 0, 0, 0.000)", tuning_profile="", clearance=0.2)
 PRO = dict(meta=dict(filename="ptz-controller.kicad_pro", version=3),
-           board=dict(design_settings=dict(rules=project.RULES, rule_severities={})),
+           board=dict(design_settings=dict(rules=dict(project.RULES, min_resolved_spokes=1), rule_severities={})),
            net_settings=dict(meta=dict(version=5), net_colors=None, netclass_assignments=None,
                              classes=[dict(CLASS, name="Default", track_width=0.25, via_diameter=0.6, via_drill=0.3, priority=2147483647),
                                       dict(CLASS, name="Supply", track_width=0.6, via_diameter=0.8, via_drill=0.4, priority=0)],
