@@ -52,7 +52,8 @@ def box(b):
 
 
 def hit(a, b):
-    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    e = 1e-3                    # touching is not overlapping
+    return a[0] < b[2] - e and b[0] < a[2] - e and a[1] < b[3] - e and b[1] < a[3] - e
 
 
 def to_box(p, b):
@@ -82,11 +83,10 @@ def pad(ref, num):
 def body(ref):
     """A part's outline on the fab layer: of a module, the module that plugs in there."""
     bs = [box(d.GetBoundingBox()) for d in FPS[ref].GraphicalItems() if d.GetLayer() == pcbnew.F_Fab and d.GetClass() == "PCB_SHAPE"]
-    return (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs))
-
-
-def courtyard(ref):
-    return box(FPS[ref].GetCourtyard(pcbnew.F_CrtYd).BBox())
+    if not bs:                  # a test point or a jumper: its pads
+        bs = [box(p.GetBoundingBox()) for p in FPS[ref].Pads()]
+    w = 0.05                    # half the width of the drawn line
+    return (min(b[0] for b in bs) + w, min(b[1] for b in bs) + w, max(b[2] for b in bs) - w, max(b[3] for b in bs) - w)
 
 
 def name(ref):
@@ -150,7 +150,7 @@ def cbb_22_antenna():
     zone = (g.ESP_U - ANT_HALF, end - ANT_OUT, g.ESP_U + ANT_HALF, end + ANT_IN)
     bad = [f"track {t.GetNetname()}" for t in TRACKS if hit(box(t.GetBoundingBox()), zone)]
     bad += [f"via {v.GetNetname()}" for v in VIAS if hit(box(v.GetBoundingBox()), zone)]
-    bad += [r for r in FPS if r != "A101" and hit(courtyard(r) if not r.startswith("TP") else body(r) if FPS[r].GraphicalItems() else (0, 0, 0, 0), zone)]
+    bad += [r for r in FPS if r != "A101" and hit(body(r), zone)]
     bad += [f"A101.{p.GetNumber()}" for p in FPS["A101"].Pads() if hit(box(p.GetBoundingBox()), zone)]
     for z in board.Zones():
         if z.GetIsRuleArea():

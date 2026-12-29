@@ -58,14 +58,15 @@ def dot(x, y, r=0.3):
     return ["fp_circle", ["center", x, y], ["end", x + r, y], ["stroke", ["width", 0.15], ["type", "solid"]], ["fill", "yes"], ["layer", Q("F.SilkS")]]
 
 
-def footprint(name, descr, body, pads, rows, pin1, ref_at, extra=()):
+def footprint(name, descr, body, pads, rows, pin1, ref_at, extra=(), marks=None):
     """body = (x0, y0, x1, y1), the module's outline on the fab layer. rows = [(x0, y0, x1, y1)], first and last pad of
-    each pin row: only these get a courtyard (pads plus 0.25 mm), so low parts may stand under the module."""
+    each pin row: only these get a courtyard (pads plus 0.25 mm), so low parts may stand under the module.
+    marks: where the corner marks go, if not on the outline."""
     x0, y0, x1, y1 = body
     fp = ["footprint", Q(name), ["version", 20241229], ["generator", Q("make_libs")], ["layer", Q("F.Cu")], ["descr", Q(descr)],
           text("Reference", "REF**", *ref_at, "F.SilkS"), text("Value", name, (x0 + x1) / 2, y1 + 1.0, "F.Fab"),
           text("Datasheet", "", 0, 0, "F.Fab", True), text("Description", "", 0, 0, "F.Fab", True), ["attr", "through_hole"]]
-    fp += rect(x0, y0, x1, y1, "F.Fab", 0.1) + corners(*body) + [dot(*pin1)]
+    fp += rect(x0, y0, x1, y1, "F.Fab", 0.1) + corners(*(marks or body)) + [dot(*pin1)]
     for ax, ay, bx, by in rows:
         fp += rect(ax - 1.1, ay - 1.1, bx + 1.1, by + 1.1, "F.CrtYd", 0.05)
     fp += list(extra) + pads + [["embedded_fonts", "no"]]
@@ -81,7 +82,8 @@ body = (-(W - ROW) / 2, -USB, ROW + (W - ROW) / 2, L - USB)
 footprint("Waveshare_ESP32-S3-ETH", "Socket for a Waveshare ESP32-S3-ETH, 2 x 20 pins, rows 17.78 mm apart, USB-C up and the jack down, "
           "behind the edge of the board. 1 = GPIO20 and 40 = VBUS at the USB end; the ceramic antenna is at the other end", body, pads,
           [(0, 0, 0, 19 * P), (ROW, 0, ROW, 19 * P)], (ROW + 1.35, -1.35), (ROW / 2, 19 * P / 2),
-          [fab_text("USB", ROW / 2, body[1] + 2.0), fab_text("ANTENNA", ROW / 2, body[3] - 2.0)])
+          [fab_text("USB", ROW / 2, body[1] + 2.0), fab_text("ANTENNA", ROW / 2, body[3] - 2.0)],
+          marks=(body[0], -2.4, body[2], body[3]))    # the board ends 2.7 mm behind the first pads
 
 # --- ADS1115 module: BerryBase's product photo, about 28.3 x 18 mm, one row of 10 at 2.54 mm centred in the length,
 # 1.6 mm from the long edge. Seen from above with the chip up and the row along the lower edge, pad 1 (VDD) is left.
@@ -98,7 +100,8 @@ XS = [5.08, 2.54, 0, -2.54, -5.08]
 pads = [tht(i + 1, x, 8.89) for i, x in enumerate(XS)] + [tht(i + 6, x, -8.89) for i, x in enumerate(XS)]
 footprint("NeoKey_4978", "Socket for an Adafruit NeoKey socket breakout 4978, 2 x 5 pins, rows 17.78 mm apart. "
           "Lower row 1-5 and upper row 6-10: VDD GND data SW cathode; data in is 3, data out is 8", (-9.525, -10.795, 9.525, 10.795), pads,
-          [(-5.08, 8.89, 5.08, 8.89), (-5.08, -8.89, 5.08, -8.89)], (7.0, 8.89), (0, 0))
+          [(-5.08, 8.89, 5.08, 8.89), (-5.08, -8.89, 5.08, -8.89)], (7.0, 8.89), (0, 0),
+          marks=(-8.0, -9.4, 8.0, 9.4))       # inside: neighbours touch, and the front row reaches over the board's edge
 
 for name, kind, uri in (("sym-lib-table", "sym_lib_table", "${KIPRJMOD}/controller.kicad_sym"),
                         ("fp-lib-table", "fp_lib_table", "${KIPRJMOD}/controller.pretty")):
