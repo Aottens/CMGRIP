@@ -4,6 +4,25 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The controller's board: one board of 128 × 94 mm, the ESP32 board upside down
+
+**Decision (S5-09, trial layout; the owner approves by merging):** one board under keys, screen and knobs, parallel to the key
+field, that ends 6.3 mm before the joystick's body. The ESP32 board lies turned over: USB-C up, the Ethernet jack down
+behind the board's rear edge. STOP is on a 6-pin JST-XH plug with a bought cable. The key modules lie half a turn round, so
+that each light is on the far side of its key, as in the picture of the form. The expander's inputs are dealt out again,
+each on the side of its key.
+
+**Alternatives considered:** the jack up, as CBX-05 said: by calculation its top then comes 0.3 mm above the top of the key
+field, while the knobs' bodies hang to 8.2 and 9.2 mm under it. Moving a knob: the form is the owner's. Two boards
+with a cable between them: a second order line and a plug more, for no room gained. The old expander inputs: the router left
+one wire unconnected.
+
+**Reasoning:** no control on the panel moves. The layout is a trial: it gives the outline, the holes and a price (€50 to €67 for
+five boards of which two assembled), and it is not ordered.
+
+**Reversal trigger:** the ESP32 board's jack or the sockets measure larger than assumed at S5-04, or the housing (S5-06) cannot
+give a finger room at the clip of the Ethernet plug, which now sits at the underside.
+
 ## 2026-12-29 — Boards follow NADREUN's method, on Opus; the controller board gets a trial layout first
 
 **Decision (owner asked for it, S5-09):** the steps of the owner's NADREUN project become "The board method" in `CLAUDE.md`: fixed

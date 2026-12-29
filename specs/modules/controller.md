@@ -264,7 +264,7 @@ Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
 | Potentiometer 10 kΩ linear, RK097N | 1 | TinyTronics 002370 | €0.80 | 200+ | BerryBase R9011-1-10K, €0.80, 100+ |
 | Knob 15 × 17 mm, black, 6 mm knurled | 2 | TinyTronics 000124 | €0.75 | 200+ | own print |
 | USB-C supply 5 V 2 A | 1 | BerryBase 8012843 | €5.90 | 61 | 5 V 3 A, 45040, €11.90, 42 |
-| Headers and plugs with cable, listed in `controller-board.md` | | TinyTronics | €12.82 together | in stock | JST-PH |
+| Headers and plugs with cable, listed in `controller-board.md` | | TinyTronics | €13.50 together | in stock | JST-PH |
 | Filament, inserts, screws, feet | | | €9 `[schatting]` | | |
 
 **The owner already has a joystick** with three axes, bought on AliExpress for about €10 (chat, 2026-12-29). That one goes
@@ -280,15 +280,16 @@ shops read, hence single sockets.
 
 | What | Low | High |
 | --- | --- | --- |
-| JLC order, five boards of which two assembled, as Rev B was | €48 | €88 |
-| the same with all five assembled | €55 | €95 |
-| One controller: parts €144.02 and postage from four shops | €164 | €179 |
-| The first controller with the whole board order | €212 | €267 |
-| The owner's own, with the joystick he has: parts €114.72 and postage | €135 | €150 |
-| the same with the whole board order | €183 | €237 |
+| JLC order, five boards of which two assembled, as Rev B was | €50 | €67 |
+| the same with all five assembled | €57 | €74 |
+| One controller: parts €144.70 and postage from four shops | €165 | €180 |
+| The first controller with the whole board order | €215 | €247 |
+| The owner's own, with the joystick he has: parts €115.40 and postage | €135 | €150 |
+| the same with the whole board order | €186 | €218 |
 
 The order is counted from the schematic's own parts list (`hardware/controller/bom.csv`, S5-05): 12 lines, one of them Extended.
-The price of a bare board over 100 × 100 mm and all postage are `[schatting]`. The most expensive parts are the 15 key
+The bare board is 128 × 94 mm (trial layout, S5-09); JLC's quote page gave €9.80 to €11.20 for five on 2026-12-29. All
+postage is `[schatting]`. The most expensive parts are the 15 key
 sockets (€34.50) and the joystick (€29.30). Sockets, lights and diodes straight on our own board would
 save €39 of modules and headers per panel and add €12 to the order, by calculation. They would sit on the underside and be
 no modules, so the board keeps the modules (`DECISIONS.md`, 2026-12-29).
