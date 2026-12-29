@@ -63,9 +63,10 @@ R_HOLES = [(36.2, 24.1), (81.2, 24.1), (81.2, 51.8)]              # 3.2 mm; the 
 POST = 4.0                          # of the housing, under it
 FACE_V = 55.8                       # both connectors end here, side by side
 ETH_U, ETH_W, ETH_L, ETH_OVER = 45.2, 23.0, 25.0, 2.7             # WIZ850io, WIZnet's datasheet p10: the jack sticks out over its board
-ETH_JACK = 13.5                     # height of the jack [ASSUMED]
+ETH_JACK, ETH_JACK_W = 13.5, 16.1    # height of the jack [ASSUMED], and its width, same page
 HEADER = 2.54                       # plastic of the header the Ethernet module is soldered on
 USBC_U, USBC_W, USBC_L, USBC_H = 67.4, 20.32, 13.97, 3.2          # Adafruit 4090, its board file; height of a USB-C socket
+USBC_T, USBC_OVER, USBC_WIDE = 1.6, 0.2, 8.94
 USBC_POST = 6.0                     # M2 x 6 spacers under it bring its middle level with the jack's
 SCREW = 2.0                         # head of an M2 screw
 
@@ -138,9 +139,16 @@ def body_z(name, u0, u1, v0, v1):
     return min(pts) if pts and x - wide < u1 and x + wide > u0 else None
 
 
-def rear_rooms():
+def connector(name):
+    """(u, half its width, lowest, highest point above the table) of a connector's face at the back."""
     top = FLOOR + POST + BOARD_T
-    eth, usb = top + HEADER + MODULE_T, top + USBC_POST + MODULE_T          # upper face of each module
+    if name == "ETH":
+        return ETH_U, ETH_JACK_W / 2, top + HEADER + MODULE_T, top + HEADER + MODULE_T + ETH_JACK
+    return USBC_U, USBC_WIDE / 2, top + USBC_POST + USBC_T, top + USBC_POST + USBC_T + USBC_H
+
+
+def rear_rooms():
+    eth, usb = connector("ETH")[2], connector("USBC")[2]                    # upper face of each module's board
     out = {"CBB-20 both connectors inside the rear wall": (IN_REAR - FACE_V, 0.0),
            "CBB-20 rear board to the rear wall": (IN_REAR - R_V1, MIN["boards"]),
            "CBB-20 rear board to the main board": (R_U0 - U1, MIN["boards"]),
