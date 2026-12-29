@@ -86,7 +86,7 @@ middle, Y away from the user, Z up from the table; positions are where a control
 - Outside 218 × 128.4 mm; 31.5 mm high in front, 40.7 at the fold, 55.5 at the rear; about 92 with the stick `[schatting]`.
 - The key field slopes 6°, the screen side behind the fold 20°. Corners R9, edge 11 mm high, white line 2 mm.
 - The foot is set back 8 mm in front and at the sides, 2 mm at the rear. Its front stands straight, with a bevel of 5.0 mm at 45° along
-  the bottom, the largest that fits (owner, 2026-12-29; CBX-78).
+  the bottom, so the panel still seems to float: the largest that fits (owner, 2026-12-29; CBX-78).
 
 | Control | X | Y | On |
 | --- | --- | --- | --- |
