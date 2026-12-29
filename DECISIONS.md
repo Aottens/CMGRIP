@@ -4,6 +4,65 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The controller: an ordinary ESP32-WROOM board, and a rear board for USB-C and Ethernet
+
+**Decision (owner asked for it on PR #63; the owner approves by merging):** this overturns the ESP32 board and the connectors of
+the entry below; the main board's outline, the room to the stick and STOP's plug stay.
+1. The ESP32 board is the common 30-pin devkit with a WROOM-32 module. The owner has about three; one is in use for TherIQ.
+2. USB-C and Ethernet sit side by side and level on a small board of 51.4 × 34 mm of their own, behind the stick: a W5500
+   module and a USB-C breakout. Three leads go to the main board: network, 5 V, and a cut micro-USB lead to the ESP32 board.
+3. The main board makes its own 3.3 V, with one AMS1117 for the panel and one for the network.
+
+**Alternatives considered:** the Waveshare ESP32-S3-ETH, upside down: its connectors come one above the other and slope 6° with
+the key field, which the owner turned down. The ESP32-S3-DevKitC of the head: too hard to get (owner). The devkit's own
+regulator: too small for the screen, the key lights and the network module with it.
+
+**Reasoning:** every module is one an ordinary shop sells, and the connectors no longer follow the slope of the keys. The price is
+a second order line and two leads more: €55 to €78 by calculation for five sets of which two assembled, limit €100.
+
+**Reversal trigger:** the owner's devkits do not have 30 pins in rows 25.4 mm apart, or the angled micro-USB plug does not fit
+between the ESP32 board and the deck.
+
+## 2026-12-29 — The controller's board: one board of 128 × 94 mm, the ESP32 board upside down
+
+**Decision (S5-09, trial layout; the owner approves by merging):** one board under keys, screen and knobs, parallel to the key
+field, that ends 6.3 mm before the joystick's body. The ESP32 board lies turned over: USB-C up, the Ethernet jack down
+behind the board's rear edge. STOP is on a 6-pin JST-XH plug with a bought cable. The key modules lie half a turn round, so
+that each light is on the far side of its key, as in the picture of the form. The expander's inputs are dealt out again,
+each on the side of its key.
+
+**Alternatives considered:** the jack up, as CBX-05 said: by calculation its top then comes 0.3 mm above the top of the key
+field, while the knobs' bodies hang to 8.2 and 9.2 mm under it. Moving a knob: the form is the owner's. Two boards
+with a cable between them: a second order line and a plug more, for no room gained. The old expander inputs: the router left
+one wire unconnected.
+
+**Reasoning:** no control on the panel moves. The layout is a trial: it gives the outline, the holes and a price (€50 to €67 for
+five boards of which two assembled), and it is not ordered.
+
+**Reversal trigger:** the ESP32 board's jack or the sockets measure larger than assumed at S5-04, or the housing (S5-06) cannot
+give a finger room at the clip of the Ethernet plug, which now sits at the underside.
+
+## 2026-12-29 — Boards follow NADREUN's method, on Opus; the controller board gets a trial layout first
+
+**Decision (owner asked for it, S5-09):** the steps of the owner's NADREUN project become "The board method" in `CLAUDE.md`: fixed
+places from the housing, the rest per block, a trial route for size and price, a 1:1 paper print with the real parts, and
+only then the final route. Simple boards go to Opus. The controller's layout is split: trial now (S5-09), final after the
+bench test (S5-10).
+
+**Alternatives considered:** Fable for the whole layout, as for Rev A and B: this board has 37 small parts, one chip and slow
+signals, against 154 on Rev B. NADREUN's board has 123 and was placed and trial routed on Opus. Scripts that write the board
+anew, as in `hardware/tools/`: NADREUN put its own away, because they overwrite handwork.
+
+**Not taken over:** SMD on the underside (our rule is the top side), and skipping the blind review: that stays before an order,
+on Fable.
+
+**Reasoning:** the trial answers outline, holes and price without waiting for a purchase; what the bench test may change is not
+final yet. NADREUN's board is a trial itself: DRC finds nothing unexpected, but it was never ordered or measured, and its
+critical nets still have to be done by hand. It shows that the method gives a routed board, not that the board works.
+
+**Reversal trigger:** Opus does not get the trial layout free of unconnected nets, or the blind review finds a KRITIEK fault that
+comes from the layout: then the final layout goes to Fable.
+
 ## 2026-12-29 — The controller's outer form: a folded black deck, the screen side a little steeper
 
 **Decision (owner, S5-03):** form A, worked out: one black deck that slopes 6° under the keys and stick and 20° under

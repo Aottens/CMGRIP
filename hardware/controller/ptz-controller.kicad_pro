@@ -1,7 +1,86 @@
 {
-  "meta": {
-    "filename": "ptz-controller.kicad_pro",
-    "version": 3
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.6,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.13,
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_text_height": 0.7,
+        "min_text_thickness": 0.08,
+        "min_resolved_spokes": 1
+      },
+      "rule_severities": {}
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 5
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "classes": [
+      {
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.2,
+        "name": "Default",
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "priority": 2147483647
+      },
+      {
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.2,
+        "name": "Supply",
+        "track_width": 0.6,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "priority": 0
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Supply",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+3V3_ETH"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "LED_V"
+      }
+    ]
   },
   "erc": {
     "rule_severities": {
@@ -9,5 +88,9 @@
       "lib_symbol_mismatch": "warning",
       "footprint_link_issues": "warning"
     }
+  },
+  "meta": {
+    "filename": "ptz-controller.kicad_pro",
+    "version": 3
   }
 }

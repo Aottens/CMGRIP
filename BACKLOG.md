@@ -158,4 +158,5 @@ is what follows. Only S5-02 may go earlier, when the head's own side of the link
 | S5-06 | The housing in the picked form passes its geometry script with board, modules and plugs in place, ready to print. | CBX-01..06, CBX-12, CBX-24 | L · fable | todo (after the head) |
 | S5-07 | The controller firmware passes a host test per CBX id marked host and runs on the bench setup. | CBX-10..38, CBX-50..54 | L · sonnet | todo (after the head) |
 | S5-08 | The owner runs the checklist of S5-07 on the built panel with two heads, with two newcomers. | CBX-11..14, CBX-34, CBX-50..53 | M · owner | todo (after the head) |
-| S5-09 | The controller board is laid out in the form of `mechanica/controller/panel_geom.py`, with STOP on its own plug, and passes DRC and the order gate up to the blind review. | CBX-40..47, CBB-01..16 | L · fable | todo (after S5-04) |
+| S5-09 | The controller board and its rear board have a trial layout (steps 1 to 3 of the board method) in the form of `mechanica/controller/panel_geom.py`, with STOP on its own plug, and a price from its real outline. | CBX-40..47, CBB-01..28 | L · opus | done (2026-12-29, #63) |
+| S5-10 | The controller board has its final layout (steps 4 to 6) and passes the order gate up to and including the blind review. | CBX-40..47, CBB-01..28 | L · opus | todo (after S5-04 and S5-09) |
