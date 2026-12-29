@@ -25,7 +25,8 @@ Rev A is under the git tag `rev-a`; `hardware/` now holds Rev B.
 **A controller is specified** (S5-01, 2026-12-29): `specs/modules/controller.md` for the desk panel and
 `specs/modules/head-link.md` for the OSC link that heads, panel and Companion share; the owner approved both (PR #60).
 **Buying and building wait until the head is finished** (owner, 2026-12-29); design may go on. Its board has a spec and a schematic
-(S5-05, `specs/modules/controller-board.md`, `hardware/controller/`); the layout (S5-09) needs the form the owner picks in S5-03.
+(S5-05, `specs/modules/controller-board.md`, `hardware/controller/`); the layout (S5-09) waits for the bench test (S5-04).
+The owner picked its outer form (S5-03): 218 × 128 mm, numbers in `mechanica/controller/panel_geom.py`.
 
 The research phase goes on beside it: findings in `docs/research/README.md`. R-T1 and R-T2 can still overturn part choices
 (the sensor, the belt ratio).
