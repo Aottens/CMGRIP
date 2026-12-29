@@ -1,0 +1,152 @@
+{
+ "C14663": {
+  "describe": "100nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "lcsc": "C14663",
+  "library": "Basic",
+  "maker": "YAGEO",
+  "mpn": "CC0603KRX7R9BB104",
+  "package": "0603",
+  "price": 0.0042,
+  "stock": 43684537
+ },
+ "C15850": {
+  "describe": "10uF 25V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "lcsc": "C15850",
+  "library": "Basic",
+  "maker": "Samsung Electro-Mechanics",
+  "mpn": "CL21A106KAYNNNE",
+  "package": "0805",
+  "price": 0.0221,
+  "stock": 9239055
+ },
+ "C21190": {
+  "describe": "-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+  "lcsc": "C21190",
+  "library": "Basic",
+  "maker": "UNI-ROYAL(Uniroyal Elec)",
+  "mpn": "0603WAF1001T5E",
+  "package": "0603",
+  "price": 0.0015,
+  "stock": 29042865
+ },
+ "C22935": {
+  "describe": "-55\u2103~+155\u2103 100mW 1M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+  "lcsc": "C22935",
+  "library": "Basic",
+  "maker": "UNI-ROYAL(Uniroyal Elec)",
+  "mpn": "0603WAF1004T5E",
+  "package": "0603",
+  "price": 0.0016,
+  "stock": 5108152
+ },
+ "C23138": {
+  "describe": "-55\u2103~+155\u2103 100mW 330\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+  "lcsc": "C23138",
+  "library": "Basic",
+  "maker": "UNI-ROYAL(Uniroyal Elec)",
+  "mpn": "0603WAF3300T5E",
+  "package": "0603",
+  "price": 0.0014,
+  "stock": 3487862
+ },
+ "C23162": {
+  "describe": "-55\u2103~+155\u2103 100mW 4.7k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+  "lcsc": "C23162",
+  "library": "Basic",
+  "maker": "UNI-ROYAL(Uniroyal Elec)",
+  "mpn": "0603WAF4701T5E",
+  "package": "0603",
+  "price": 0.0014,
+  "stock": 19883142
+ },
+ "C23204": {
+  "describe": "-55\u2103~+155\u2103 100mW 560\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+  "lcsc": "C23204",
+  "library": "Basic",
+  "maker": "UNI-ROYAL(Uniroyal Elec)",
+  "mpn": "0603WAF5600T5E",
+  "package": "0603",
+  "price": 0.0032,
+  "stock": 1672153
+ },
+ "C25804": {
+  "describe": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+  "lcsc": "C25804",
+  "library": "Basic",
+  "maker": "UNI-ROYAL(Uniroyal Elec)",
+  "mpn": "0603WAF1002T5E",
+  "package": "0603",
+  "price": 0.0014,
+  "stock": 50824306
+ },
+ "C45783": {
+  "describe": "22uF 25V X5R \u00b120% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "lcsc": "C45783",
+  "library": "Basic",
+  "maker": "Samsung Electro-Mechanics",
+  "mpn": "CL21A226MAQNNNE",
+  "package": "0805",
+  "price": 0.0447,
+  "stock": 3516079
+ },
+ "C47023": {
+  "describe": "-40\u2103~+85\u2103 1.7MHz 1.8V~5.5V 16 1uA 600mV 8 8mA I2C Interrupt Output Reset function\u3001Cascade and address expansion SOIC-28-300mil I/O Expanders ROHS",
+  "lcsc": "C47023",
+  "library": "Extended",
+  "maker": "Microchip Tech",
+  "mpn": "MCP23017-E/SO",
+  "package": "SOIC-28-300mil",
+  "price": 1.7238,
+  "stock": 4031
+ },
+ "C49352235": {
+  "describe": "12V 2 3000gf 5,000 cycles - Mechanical Keyboard Shaft ROHS",
+  "lcsc": "C49352235",
+  "library": "Extended",
+  "maker": "HanElectricity",
+  "mpn": "CPG151101S11-2",
+  "package": "-",
+  "price": 0.0458,
+  "stock": 15650
+ },
+ "C5149201": {
+  "describe": "-40\u2103~+80\u2103 0.6mA 1.78mm 120mcd~240mcd 120\u00b0 160mcd~320mcd 1kHz 2.8mm 2000V 3.2mm 3.7V~5.5V 460nm~470nm 515nm~525nm 620nm~625nm 800Kbit/s 815mcd~1275mcd Semi-transparent lens \u77e9\u5f62\u706f\u5934 SMD RGB LEDs(Built-in IC) ROHS",
+  "lcsc": "C5149201",
+  "library": "Extended",
+  "maker": "OPSCO Optoelectronics",
+  "mpn": "SK6812MINI-E",
+  "package": "SMD",
+  "price": 0.0804,
+  "stock": 207294
+ },
+ "C57112": {
+  "describe": "10nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "lcsc": "C57112",
+  "library": "Basic",
+  "maker": "FH (Guangdong Fenghua Advanced Tech)",
+  "mpn": "0603B103K500NT",
+  "package": "0603",
+  "price": 0.0046,
+  "stock": 6578233
+ },
+ "C81598": {
+  "describe": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+  "lcsc": "C81598",
+  "library": "Basic",
+  "maker": "ST(Semtech)",
+  "mpn": "1N4148W",
+  "package": "SOD-123",
+  "price": 0.0123,
+  "stock": 2528457
+ },
+ "C8678": {
+  "describe": "-55\u2103~+125\u2103 3A 40V 500uA@40V 550mV@3A Independent SMA(DO-214AC) Schottky Diodes ROHS",
+  "lcsc": "C8678",
+  "library": "Basic",
+  "maker": "MDD(Microdiode Semiconductor)",
+  "mpn": "SS34",
+  "package": "SMA(DO-214AC)",
+  "price": 0.0344,
+  "stock": 3354385
+ }
+}

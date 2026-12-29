@@ -6,6 +6,7 @@ hardware/.mcp-backups/
 hardware/*-backups/
 hardware/fp-info-cache
 hardware/*.kicad_prl
+hardware/controller/*.kicad_prl
 hardware/~*.lck
 *.lck
 
