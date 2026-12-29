@@ -48,12 +48,13 @@ pulses, so the watchdog and the limits are firmware's (FW-07).
 - `firmware/src/core/link/`: the OSC link of `specs/modules/head-link.md`, shared by head, controller and simulator.
 - `firmware/include/pins.h`: pin assignments, read by the schematic generator and the netlist check as well.
 
-## The controller (proposal)
+## The controller
 
 A separate desk panel with its own ESP32 board (`specs/modules/controller.md`). It is one more OSC client, with no
 rights that Companion does not have: the head keeps presets and limits and decides who drives it
 (`specs/modules/head-link.md`). A head stops when a movement's lifetime ends, so a panel that hangs or loses its
-network cannot keep a head moving.
+network cannot keep a head moving. Its carrier board is a KiCad project of its own in `hardware/controller/`, which reuses Rev B's
+generator and check runner; its pins are in `PINS` in `hardware/calc/controller.py`.
 
 ## Folder layout
 

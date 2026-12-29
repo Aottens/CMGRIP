@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "filename": "ptz-controller.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "lib_symbol_issues": "warning",
+      "lib_symbol_mismatch": "warning",
+      "footprint_link_issues": "warning"
+    }
+  }
+}

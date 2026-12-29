@@ -5,7 +5,9 @@ Run: python3 hardware/calc/controller.py
 A calculation, not a measurement. Tags as in cost.py: [page] read in a shop or datasheet on 2026-12-29,
 [schatting] an estimate. Order fees, VAT and exchange rate come from cost.py.
 """
+import csv
 import math
+import os
 
 import cost
 
@@ -54,7 +56,8 @@ def check_timing():
 # --- Pins (CBX-40) ----------------------------------------------------------------------------------------------
 FREE = {1, 2, 15, 16, 17, 18, 38, 39, 40, 41, 42, 47, 48}   # on the header, no strap, not used on the board
 PINS = {"SPEED_ADC": 1, "STOP_N": 15, "KEY_INT_N": 16, "SDA_IO": 17, "SCL_IO": 18, "ENC_A": 38, "ENC_B": 39,
-        "ENC_SW_N": 40, "SDA_OLED": 41, "SCL_OLED": 42, "LED_DATA": 47, "STICK_SW_N": 48}
+        "ENC_SW_N": 40, "SDA_OLED": 41, "SCL_OLED": 42, "LED_DATA": 47, "STICK_SW_N": 48, "PERIPH_RST_N": 2}
+# PINS is the one place that assigns them: hardware/controller/circuit.py and check_controller.py read it.
 
 
 def check_pins():
@@ -75,6 +78,27 @@ def check_power():
     assert at_5v <= 900, "over CBX-43"
 
 
+# --- Circuit of the board (CBB-02, CBB-03, CBB-09) ---------------------------------------------------------------
+USB_LOW, CABLE = 4.75, 0.25        # V, the low end of a 5 V supply; ohm there and back [schatting]
+VIN_MIN = 4.0                      # V, JW5060 on the ESP32 board [page] LCSC C371420
+VF_SS34, VF_B5819W = 0.55, 0.60    # V at most, at 3 A and at 1 A [page] JLC's listing
+R_WIPER, C_WIPER = 1e6, 10e-9      # from each wiper to ground
+R_SPEED, POT_TOL, ADC_TOP = 1e3, 0.20, 3.05   # ohm above the speed knob; the ESP32-S3 reads up to about 3.1 V
+
+
+def check_circuit():
+    amps = sum(LOAD_3V3.values()) / 1000 * 3.3 / 5 / 0.9
+    left = {name: USB_LOW - amps * CABLE - vf for name, vf in (("SS34", VF_SS34), ("B5819W", VF_B5819W))}
+    print(f"supply: at {USB_LOW} V the converter gets {left['SS34']:.2f} V behind an SS34, {left['B5819W']:.2f} V behind a B5819W; it needs {VIN_MIN}")
+    assert left["SS34"] >= VIN_MIN, "CBB-02"
+    ms = R_WIPER * C_WIPER * math.log((1 - MARGIN) / 0.03) * 1000
+    print(f"stick: an open wiper falls from full to under 3 % in {ms:.0f} ms")
+    assert ms <= MOVE_MS, "CBB-03"
+    top = 3.3 * R_POT * (1 + POT_TOL) / (R_POT * (1 + POT_TOL) + R_SPEED)
+    print(f"speed knob: at most {top:.2f} V")
+    assert top <= ADC_TOP, "CBB-09"
+
+
 # --- Screen (CBX-41) --------------------------------------------------------------------------------------------
 def check_screen():
     ms = 256 * 64 / 2 * 9 / 400e3 * 1000        # 4 bits a pixel, 9 clocks a byte
@@ -87,31 +111,37 @@ PARTS = [  # what, number, euro each including VAT, tag
     ("Waveshare ESP32-S3-ETH", 1, 17.00, "[page]"), ("OLED 3.12 inch 256 x 64", 1, 16.50, "[page]"),
     ("Joystick JH-D400X-R4", 1, 29.30, "[page]"), ("NeoKey socket breakout", 15, 2.30, "[page]"),
     ("Silent switch", 15, 0.69, "[page]"), ("ADS1115 module", 1, 5.60, "[page]"),
-    ("MCP23017 module", 1, 7.90, "[page]"), ("Rotary encoder", 1, 0.75, "[page]"),
+    ("Rotary encoder", 1, 0.75, "[page]"),
     ("Potentiometer 10 k", 1, 0.80, "[page]"), ("Knob", 2, 0.75, "[page]"),
-    ("USB-C supply 5 V 2 A", 1, 5.90, "[page]"), ("Headers, plugs, wire", 1, 5.00, "[schatting]"),
+    ("USB-C supply 5 V 2 A", 1, 5.90, "[page]"), ("Female header 1 x 5, for the keys", 30, 0.16, "[page]"),
+    ("Header 1 x 40, 2 female", 2, 0.46, "[page]"), ("Header 1 x 40, male", 5, 0.40, "[page]"),
+    ("JST-XH sets with cable", 1, 5 * 0.60 + 0.80 + 0.90 + 0.40, "[page]"),
     ("Filament, inserts, screws, feet", 1, 9.00, "[schatting]")]
 POSTAGE = (20.0, 35.0)             # [schatting] four shops
-PCB = (8.0, 30.0)                  # [schatting] five bare 2-layer boards larger than 100 x 100 mm
-SMALL_PARTS, JOINTS = 1.50, 80     # [schatting] dollars and joints per board: resistors, capacitors, one diode
-EXPANDER = 1.72                    # [page] MCP23017-E/SO, C47023, when the chip replaces its module
+PCB = (8.0, 30.0)                  # [schatting] five bare 2-layer boards larger than 100 x 100 mm; the form fixes the outline (S5-09)
+BOARD = os.path.join(cost.HW, "controller")
+cost.CACHE = os.path.join(BOARD, "jlc_parts.json")     # JLC's prices of 2026-12-29, apart from Rev B's
 
 
-def order_eur(assembled):
-    """Low and high price of one JLC order of five boards. Low: the expander is a module; high: a chip, one Extended line."""
-    result = []
-    for i, chip in enumerate((0, 1)):
-        usd = (cost.SETUP + cost.STENCIL + (JOINTS + 28 * chip) * assembled * cost.PER_JOINT + chip * cost.EXTENDED_FEE
-               + (SMALL_PARTS + chip * EXPANDER) * assembled + PCB[i] + cost.SHIPPING[i])
-        result.append(usd * (1 + cost.VAT) * cost.USD_EUR + cost.IMPORT_EUR[i])
-    return result
+def order_eur(assembled, extra=()):
+    """Low and high price of one JLC order of five boards, from the parts list the schematic wrote. extra: more rows of it."""
+    rows = [(r["LCSC"], int(r["Qty"]), int(r["Pads"])) for r in csv.DictReader(open(os.path.join(BOARD, "bom.csv")))] + list(extra)
+    info = cost.parts([c for c, _, _ in rows])
+    extended = [c for c, _, _ in rows if info[c]["library"] == "Extended"]
+    usd = (cost.SETUP + cost.STENCIL + len(extended) * cost.EXTENDED_FEE
+           + assembled * sum(q * (info[c]["price"] + pads * cost.PER_JOINT) for c, q, pads in rows))
+    return [(usd + PCB[i] + cost.SHIPPING[i]) * (1 + cost.VAT) * cost.USD_EUR + cost.IMPORT_EUR[i] for i in (0, 1)], extended
+
+
+# Key sockets straight on our own board, the open point of S5-01: hot-swap socket, light and diode per key. Not chosen (DECISIONS.md).
+OWN_SOCKETS = [("C49352235", 15, 2), ("C5149201", 15, 4), ("C81598", 15, 2)]
 
 
 def check_cost():
     for what, n, price, tag in PARTS:
         print(f"  {n:2d} x {what:32s} {n * price:6.2f} {tag}")
     parts = sum(n * price for _, n, price, _ in PARTS)
-    two, five = order_eur(2), order_eur(cost.BOARDS)
+    (two, extended), (five, _), (own_keys, _) = order_eur(2), order_eur(cost.BOARDS), order_eur(2, OWN_SOCKETS)
     print(f"board order, five boards of which two assembled as Rev B was: EUR {two[0]:.0f} to {two[1]:.0f}; "
           f"all five assembled: EUR {five[0]:.0f} to {five[1]:.0f}; limit {cost.LIMIT_EUR:.0f}")
     print(f"one controller: parts EUR {parts:.2f} and postage {POSTAGE[0]:.0f} to {POSTAGE[1]:.0f}: "
@@ -120,10 +150,12 @@ def check_cost():
     own = parts - next(price for what, _, price, _ in PARTS if what.startswith("Joystick"))
     print(f"the owner's, with the stick already in the house: parts EUR {own:.2f}: EUR {own + POSTAGE[0]:.0f} to {own + POSTAGE[1]:.0f}; "
           f"with the whole board order EUR {own + POSTAGE[0] + two[0]:.0f} to {own + POSTAGE[1] + two[1]:.0f}")
-    assert two[1] <= cost.LIMIT_EUR
+    modules = sum(n * price for what, n, price, _ in PARTS if what.startswith("NeoKey") or "1 x 5" in what)
+    print(f"key sockets on our own board: the order EUR {own_keys[1] - two[1]:.0f} more, EUR {modules:.2f} less of modules and headers per panel")
+    assert two[1] <= cost.LIMIT_EUR and len(extended) <= 1, "CBB-15"
 
 
 if __name__ == "__main__":
-    for check in (check_speed, check_timing, check_pins, check_power, check_screen, check_cost):
+    for check in (check_speed, check_timing, check_pins, check_power, check_circuit, check_screen, check_cost):
         check()
     print("controller calc ok")

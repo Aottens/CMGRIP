@@ -4,6 +4,30 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The controller board: the expander is a chip, wires go on XH plugs, and a reset takes the last pin
+
+**Decision (S5-05, spec `specs/modules/controller-board.md`):**
+1. The key expander is the chip MCP23017-E/SO on our board, not the Waveshare module.
+2. Screen, stick and knobs go on JST-XH plugs that a shop sells with their cable on. Each axis has its own 3-pin plug.
+3. GPIO2, the spare, drives one reset for screen and expander. All 13 clean pins are now used.
+4. The diode beside the ESP32 board's own is an SS34, not the B5819W that S5-01 named.
+5. The key sockets stay modules.
+
+**Alternatives considered:** (1) The module, €7.90 against $1.72 and one Extended fee: its pads are in no shop text and nothing may be
+bought to measure them; its photo shows rows of pins beside a plug. (2) JST-PH as on Rev B: loose PH headers were hard to buy
+for it and need a crimping tool. One plug for the whole stick: three axes with shared resistors, so one broken supply wire
+cannot be told per axis. (3) Reset by a resistor and a capacitor, or tied to the ESP32's own reset: neither
+lets the firmware free a bus that hangs after its own restart. (4) The B5819W: the calculation leaves the converter 3.98 V of the 4.0 V it
+needs with a low supply and a thin cable; the SS34 leaves 4.03 V, for one cent more. (5) Sockets, lights and diodes on our board: by
+calculation €39 less per panel and €12 more per order, but on the underside, against "all SMD on the top side", and a worn
+socket then means soldering.
+
+**Reasoning:** The owner asked for as many modules as possible and at most €100 per order. One chip of 28 legs is the only part
+that breaks the first, and only because its module cannot be checked on paper.
+
+**Reversal trigger:** the first layout needs another pin: then the stick's button goes, which has no function in version 1. The
+lights fail on 3.3 V on the bench (S5-04): then JP301 moves them to 5 V. The form (S5-03) puts the keys too far from the board for headers.
+
 ## 2026-12-29 — The controller follows the head
 
 **Decision:** The owner, in chat after reading the proposal of S5-01: nothing for the controller is bought or built before
