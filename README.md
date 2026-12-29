@@ -8,6 +8,7 @@ boards of which two assembled, €56.04 in all. Expected early December; nothing
 Rev A, which would have cost almost €400, is under the git tag `rev-a`. There is no firmware yet.
 The head is designed again from the ground on print, measure, adjust (`specs/modules/head-v2.md`); the first design
 of base, pan and tilt is reference. Next: the owner measures what no catalogue fixes, then a bare drive per axis.
+A desk controller is specified, not built (`specs/modules/controller.md`).
 Plan in `BACKLOG.md`, handoff in `STATE.md`, decisions in `DECISIONS.md`.
 
 ## What works today
@@ -18,6 +19,7 @@ Plan in `BACKLOG.md`, handoff in `STATE.md`, decisions in `DECISIONS.md`.
   `hardware/check_board.py` (every number in `specs/modules/board.md`, ERC and DRC), `hardware/check_fit.py`
   (the board with its modules and plugs in the base).
 - `hardware/calc/`: the power calculations and the cost estimate of one JLC order, from the real BOM.
+- `hardware/calc/controller.py`: the controller's speed steps, link timing, pin budget, supply and cost.
 - `tests/hardware/bringup-rev-b.md`: the current-limited first power-up, for the owner to run on the real board.
 - `mechanica/rig/`: reference only, the test rig that was dropped before it was built.
 - Head v2 (`specs/modules/head-v2.md`): `mechanica/standard_parts.py` holds the fixed inputs (the board with its

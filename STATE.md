@@ -1,6 +1,6 @@
 # PTZ driver board — State
 
-_Last updated: 2026-12-10_
+_Last updated: 2026-12-29 for the controller only; the rest is of 2026-12-10_
 
 This file is the handoff: where we are, what is next, what waits. It is not a log.
 
@@ -21,6 +21,10 @@ part; step 0.2 of `tests/hardware/bringup-rev-b.md` repeats it on the real board
 Rev A is under the git tag `rev-a`; `hardware/` now holds Rev B.
 
 **The first design is reference** (S1-41): base and pan on Ø174 (`mechanica/base/base-spec.md`, `specs/modules/pan.md`) and the tilt stage in form F174S (`specs/modules/tilt.md`) were modelled and blind reviewed eight times, never printed. Their calculations and ratios are kept (`specs/modules/head-v2.md`, "Kept from the first design"), their findings are rules (`specs/modules/pitfalls.md`); their layouts, build scripts and fit tests are not built on.
+
+**A controller is specified** (S5-01, 2026-12-29): `specs/modules/controller.md` for the desk panel and
+`specs/modules/head-link.md` for the OSC link that heads, panel and Companion share. Merging its PR
+approves both. **It waits until the head is finished** (owner, 2026-12-29): the head comes first, slice 5 follows.
 
 The research phase goes on beside it: findings in `docs/research/README.md`. R-T1 and R-T2 can still overturn part choices
 (the sensor, the belt ratio).
