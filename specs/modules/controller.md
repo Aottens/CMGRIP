@@ -85,7 +85,8 @@ middle, Y away from the user, Z up from the table; positions are where a control
 
 - Outside 218 × 128.4 mm; 31.5 mm high in front, 40.7 at the fold, 55.5 at the rear; about 92 with the stick `[schatting]`.
 - The key field slopes 6°, the screen side behind the fold 20°. Corners R9, edge 11 mm high, white line 2 mm.
-- The foot is set back 8 mm in front and at the sides, 2 mm at the rear.
+- The foot is set back 8 mm in front and at the sides, 2 mm at the rear. Its front stands straight, with a bevel of 5.0 mm at 45° along
+  the bottom, the largest that fits (owner, 2026-12-29; CBX-78).
 
 | Control | X | Y | On |
 | --- | --- | --- | --- |
@@ -123,6 +124,8 @@ The 3D design is written from the same numbers by `mechanica/controller/design_3
   *Geometry; the 3D design.*
 - **CBX-77 Nothing overlaps.** The 3D design holds both boards with every module, plug and lead at its place in `board_geom.py`, and its
   overlap check between all parts finds nothing. *The 3D design's own check.*
+- **CBX-78 The bevel at the foot's front.** As large as fits: between the inside of its 2.4 mm wall and the main board's lower edge at least 1.0 mm, and
+  the front keys' leads at least 0.5 mm; at least 0.8 mm of flat underside left between the bevel and the front screw's hole. *Geometry.*
 
 ### Use and heads
 

@@ -196,8 +196,8 @@ def lijn():
 
 def voet():
     t = Part("Voet", "#26272a", made='made by print\n  or made by print(process: "SLS"), material "PA12"')
-    f, r, cut = h.OUT_FRONT, h.OUT_REAR, 4.0
-    t.add("// Set back under the sheet. why: the front stands straight, so both boards fit behind it; its lowest 4 mm lean in at 45 degrees",
+    f, r, cut = h.OUT_FRONT, h.OUT_REAR, p.FOOT_BEVEL
+    t.add(f"// Set back under the sheet. why: the front stands straight, so both boards fit behind it; its lowest {n(cut)} lean in at 45 degrees, the most that fits (owner)",
           f"sketch side_view on yz({n(-h.OUT_X)}) {{ wedge = polygon([{pt(f, 19.269)}, [22.946 mm, 27.987 mm], {pt(r, 40.894)}, {pt(r, 0)}, {pt(f + cut, 0)}, {pt(f, cut)}]) }}",
           f"body = extrude(side_view, {n(2 * h.OUT_X)})",
           "soft = fillet(edges(body.side(wedge.edge[2]), body.start + body.end) + edges(body.side(wedge.edge[5]), body.start + body.end) + edges(body.side(wedge.edge[4]), body.start + body.end), 5 mm)",
@@ -212,7 +212,8 @@ def voet():
     t.rods(b.R_HOLES, h.POST_D + 2, 1, b.FLOOR + b.POST - 2.2, name="rear_feet")
     t.rods(b.R_HOLES, h.POST_D, 1, b.FLOOR + b.POST, name="rear_posts")
     t.rods([h.REAR_REST], h.REST_D, 1, b.FLOOR + b.POST, name="rear_rest")
-    t.add("flat = cut(below: xy(0 mm))")
+    t.add("flat = cut(below: xy(0 mm))", "// and nothing of a post in front of the bevel")
+    t.shape(f"polygon([{pt(f - 5, cut)}, {pt(f, cut)}, {pt(f + cut, 0)}, {pt(f + cut, -5)}, {pt(f - 5, -5)}])", h.OUT_X + 5, -h.OUT_X - 5, on="yz", cut=True, name="bevel")
     t.rods(b.HOLES, h.BORE, -46, -BOTTOM + 1, on="field", cut=True, name="bores")
     t.rods(b.HOLES, h.HEAD_D, -46, -BOTTOM - 2.7, on="field", cut=True, name="heads")
     t.rods(b.R_HOLES, h.BORE, -1, 12, cut=True, name="rear_bores")

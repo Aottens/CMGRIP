@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The controller's housing round its two boards: openings at the back, plugs, walls, posts and key supports, and checks.
 
-Run: python3 mechanica/controller/housing_geom.py        Exit 0 only when every minimum of CBX-05 and CBX-70 to CBX-76 holds.
+Run: python3 mechanica/controller/housing_geom.py        Exit 0 only when every minimum of CBX-05 and CBX-70 to CBX-78 holds (CBX-77 is the 3D design's own).
 Outer form and controls come from panel_geom.py, boards and modules from hardware/controller/board_geom.py; the minimums
 stand in specs/modules/controller.md. World axes as in panel_geom.py. design_3d.py writes the 3D design from these numbers.
 """
@@ -30,6 +30,12 @@ DECK_EDGE = p.REAR_Z - (p.BAND + p.LINE) / math.cos(p.rad(p.SCREEN_DEG)) - p.FOO
 FRONT_WALL = 2.1
 FRONT_THIN = (-97.0, -19.0)         # from and to, along X
 
+
+def bevel_room(y, z):
+    """Distance from a point inside to the outside of the bevel at the foot's front, square to it."""
+    return (y - OUT_FRONT + z - p.FOOT_BEVEL) / math.sqrt(2)
+
+
 # --- what carries the boards; everything screws in from below
 POST_D, BORE, HEAD_D = 7.0, 2.8, 5.0        # M2.5 screws
 POST_HOLES = b.HOLES                # main board: a post from the floor, a boss from the deck above it with an insert
@@ -37,7 +43,7 @@ REST = [(u, -48.0 / b.C) for u in p.KEY_X[:4]] + [(p.KEY_X[2], b.HOLES[3][1])]  
 REST_D, REST_GAP = 6.0, 0.2
 REAR_REST = (39.5, 52.0)            # the rear board's fourth corner, clear of the network module's pins
 
-MIN = dict(plugs=5.0, under=3.0, finger=14.0, beside=3.0, skin=0.8, between=3.0, wall=2.0, keys=0.5, front=5.0, key=20.0)
+MIN = dict(plugs=5.0, under=3.0, finger=14.0, beside=3.0, skin=0.8, between=3.0, wall=2.0, keys=0.5, front=5.0, key=20.0, bevel=1.0, lead=0.5, land=0.8)
 MOST = dict(deep=0.3, gap=0.4, level=0.3)
 
 
@@ -70,6 +76,12 @@ def rooms():
     out["CBX-74 the wall there"] = (FRONT_WALL, MIN["wall"], None)
     for row, least in (("5678", MIN["front"]), (b.KEYS.values(), MIN["key"])):
         out[f"CBX-75 {'front keys' if row == '5678' else 'every key'} to the nearest support"] = (max(rest_room(n) for n in row), None, least)
+    leads = min(b.key(n)[1] for n in b.KEYS.values()) - 8.89
+    out["CBX-78 the main board's lower edge to the inside of the bevel"] = (bevel_room(*b.world(b.V0, b.BOARD_TOP + b.BOARD_T)) - b.WALL, MIN["bevel"], None)
+    out["CBX-78 the front keys' leads to the inside of the bevel"] = (bevel_room(*b.world(leads - 0.32, b.BOARD_TOP + b.BOARD_T + b.TAIL)) - b.WALL, MIN["lead"], None)
+    v = min(v for _, v in b.HOLES)
+    deep = (b.Z0 + v * b.S) / b.C                   # where that screw's axis reaches the table
+    out["CBX-78 land between the bevel and the front screw's hole, underneath"] = (b.world(v, deep)[0] - HEAD_D / 2 / b.C - OUT_FRONT - p.FOOT_BEVEL, MIN["land"], None)
     pins = [(b.ETH_U - 10.16, b.FACE_V - b.ETH_OVER - 6.4 - i * 2.54) for i in range(6)]
     out["CBX-76 the rear board's fourth post to the nearest pin"] = (min(math.hypot(REAR_REST[0] - u, REAR_REST[1] - v) for u, v in pins) - REST_D / 2 - 0.9, 0.5, None)
     out["CBX-76 the saddle under USB-C to the third screw"] = (b.R_HOLES[2][0] - 2.9 - b.USBC_U - b.USBC_W / 2, 0.5, None)
