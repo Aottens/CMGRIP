@@ -4,6 +4,44 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The head link: OSC in which every movement has a lifetime
+
+**Decision:** Heads, controller, simulator and Companion share one link, `specs/modules/head-link.md`: OSC over UDP on
+port 8000, mDNS to find a head, the chip's MAC address as its id. `/ptz/move` sets all axes and says how long it
+counts. The panel repeats it every 40 ms with 250 ms; Companion gives up to 10 s. Whoever moves a head holds it until
+zero or the end of that time; a stop from anybody always works. A recall finishes without the link.
+
+**Alternatives considered:** One fixed watchdog in the head: short enough for a joystick it breaks Companion, which
+sends once on press and once on release; the earlier firmware's 5 s suits Companion but lets a head run on for 300° at
+60°/s. VISCA over IP (made for cameras, no lifetime, comes later under FW-05). A binary protocol of our own (Companion
+cannot speak it). TCP (a lost connection takes seconds to notice, and an old move can arrive late). A password on the
+link: OSC has none and Companion could not send one; so the link cannot reach settings or firmware.
+
+**Reasoning:** The sender knows whether it repeats, the head knows what is safe. Both then stop by the same rule.
+
+**Reversal trigger:** the simulator with Companion (S5-02) shows that a user keeps needing more than 10 s, or WiFi at a
+venue loses more than five packets in a row often enough to make the head stutter: then the numbers, not the rule.
+
+## 2026-12-29 — The controller's modules
+
+**Decision:** The panel is a carrier board for plug-in modules, as Rev B: Waveshare ESP32-S3-ETH; a JH-D400X-R4 joystick
+on an ADS1115; 15 Adafruit NeoKey sockets with silent switches on an MCP23017; a 3.12" OLED of 256 × 64; a
+potentiometer for speed and an encoder for setup. Parts, shops, prices and alternatives: `specs/modules/controller.md`.
+
+**Alternatives considered:** ESP32-S3-DevKitC-1U with a W5500 module: the named fallback, €12 more, larger, and not in
+stock that day. The ESP32's own ADC for the stick: 12 bits gives about 2000 steps a side, and less in practice. A
+Hall joystick (APEM HF-33S10): longer life, but €211 without VAT. A silicone keypad (NeoTrellis): cheaper and quiet, but no
+separate caps to find by touch. A small screen per key: many more parts for four names. Key sockets on our own board: cheaper per
+panel, but on the underside and no modules.
+
+**Reasoning:** Every part was in stock at an EU shop on 2026-12-29, the joystick with only two. Twelve of the ESP32 board's
+thirteen clean pins suffice, because keys and stick sit on I2C.
+
+**Reversal trigger:** the joystick cannot be bought or wobbles round its centre on the bench (S5-04); the board's first
+layout needs more pins.
+
+---
+
 ## 2026-12-10 — Rev B hand parts: wait for the TSR 1-2450, and sockets are bought to length
 
 **Decision:** The shopping list keeps the Traco TSR 1-2450, which Reichelt expects on 2026-12-14 (the owner, chat:

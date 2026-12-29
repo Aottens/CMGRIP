@@ -45,7 +45,15 @@ pulses, so the watchdog and the limits are firmware's (FW-07).
   Runs in host tests.
 - `firmware/src/hal/`: thin glue to drivers, sensors and network.
 - `firmware/src/sources/`: one adapter per control source, all behind one command interface.
+- `firmware/src/core/link/`: the OSC link of `specs/modules/head-link.md`, shared by head, controller and simulator.
 - `firmware/include/pins.h`: pin assignments, read by the schematic generator and the netlist check as well.
+
+## The controller (proposal)
+
+A separate desk panel with its own ESP32 board (`specs/modules/controller.md`). It is one more OSC client, with no
+rights that Companion does not have: the head keeps presets and limits and decides who drives it
+(`specs/modules/head-link.md`). A head stops when a movement's lifetime ends, so a panel that hangs or loses its
+network cannot keep a head moving.
 
 ## Folder layout
 

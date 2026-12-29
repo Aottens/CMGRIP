@@ -10,7 +10,7 @@ How an idea moves: **new** → **triaged** → **specced** → **backlog** → *
 
 | Id | Idea | Status | Phase | Module |
 | --- | --- | --- | --- | --- |
-| IDEA-01 | Field control box with joystick over ESP-NOW | triaged | after v1 | firmware |
+| IDEA-01 | Field control box with joystick over ESP-NOW | triaged | after v1 of the controller | firmware |
 | IDEA-02 | Remote axis node above pan | new | decide in R-06 | hardware |
 | IDEA-03 | Power over Ethernet | new | after v1 | hardware |
 | IDEA-04 | Capstan drive instead of a belt | new | if R-T1 shows a visible wave | mechanics |
@@ -21,6 +21,8 @@ How an idea moves: **new** → **triaged** → **specced** → **backlog** → *
 ### IDEA-01 — Field control box with joystick over ESP-NOW
 From the June work in `PTZ-head` (`controlbox_main.cpp`, `ptz_link_packet.h`), which measured the raw link. The board
 needs no extra hardware for it: the radio is on the module. It comes in as one more control source (FW-05).
+The desk panel over Ethernet and WiFi is slice 5 (`specs/modules/controller.md`). The owner left battery and ESP-NOW out of
+its version 1 (2026-12-29), so this idea is what remains: the same panel in the field, without a network.
 
 ### IDEA-02 — Remote axis node above pan
 A small second board in the yoke with the tilt, zoom and focus drivers, fed by power and CAN through the pan shaft. Solves
