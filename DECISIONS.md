@@ -4,6 +4,25 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The controller: an ordinary ESP32-WROOM board, and a rear board for USB-C and Ethernet
+
+**Decision (owner asked for it on PR #63; the owner approves by merging):** this overturns the ESP32 board and the connectors of
+the entry below; the main board's outline, the room to the stick and STOP's plug stay.
+1. The ESP32 board is the common 30-pin devkit with a WROOM-32 module. The owner has about three; one is in use for TherIQ.
+2. USB-C and Ethernet sit side by side and level on a small board of 51.4 × 34 mm of their own, behind the stick: a W5500
+   module and a USB-C breakout. Three leads go to the main board: network, 5 V, and a cut micro-USB lead to the ESP32 board.
+3. The main board makes its own 3.3 V, with one AMS1117 for the panel and one for the network.
+
+**Alternatives considered:** the Waveshare ESP32-S3-ETH, upside down: its connectors come one above the other and slope 6° with
+the key field, which the owner turned down. The ESP32-S3-DevKitC of the head: too hard to get (owner). The devkit's own
+regulator: too small for the screen, the key lights and the network module with it.
+
+**Reasoning:** every module is one an ordinary shop sells, and the connectors no longer follow the slope of the keys. The price is
+a second order line and two leads more: €55 to €78 by calculation for five sets of which two assembled, limit €100.
+
+**Reversal trigger:** the owner's devkits do not have 30 pins in rows 25.4 mm apart, or the angled micro-USB plug does not fit
+between the ESP32 board and the deck.
+
 ## 2026-12-29 — The controller's board: one board of 128 × 94 mm, the ESP32 board upside down
 
 **Decision (S5-09, trial layout; the owner approves by merging):** one board under keys, screen and knobs, parallel to the key
