@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Where the controller's board lies in the panel: its plane, its outline, the ESP32 board, and the room round them.
+
+Run: python3 hardware/controller/board_geom.py        Exit 0 only when every minimum of CBB-17 to CBB-21 holds.
+Places of the controls come from mechanica/controller/panel_geom.py, the minimums from specs/modules/controller-board.md.
+check_layout.py reads this file for the board itself; the housing (S5-06) can read the height of the board here.
+
+Board coordinates in mm: u to the right as the panel's X, v up the 6 degree slope away from the user, d the depth under the top
+of the key field, square to it. u = v = d = 0 is the deck at X = Y = 0. On the KiCad sheet x = OX + u and y = OY - v.
+"""
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "mechanica", "controller"))
+import panel_geom as panel  # noqa: E402
+
+OX, OY = 150.0, 100.0
+C, S = math.cos(math.radians(panel.FIELD_DEG)), math.sin(math.radians(panel.FIELD_DEG))
+Z0 = panel.point("A")[0][2] - panel.FIELD["A"][1] * S / C      # height of the deck at Y = 0
+
+# --- the stack under a key cap, top to bottom
+STEM = 15.2         # Cherry MX1A drawing: 11.6 from the module's face to the top of the housing, and 3.6 of stem over it
+CAP_ROOF = 1.5      # least roof of the printed cap over the stem; our choice, S5-06 may only make it thicker
+MODULE_T = 1.6      # NeoKey, and the ESP32 board [ASSUMED, normal board]
+SOCKET = 8.5 + 2.54  # female header and the plastic of the male one, ordinary 2.54 mm headers [ASSUMED until bought]
+BOARD_T = 1.6
+TAIL = 1.7          # leads of a 3.3 mm header under the board [ASSUMED]
+MODULE_TOP = STEM + CAP_ROOF - panel.CAP_OUT
+BOARD_TOP = MODULE_TOP + MODULE_T + SOCKET
+
+# --- the board
+U0, U1, V0, V1 = -96.5, 31.5, -58.6, 35.3
+CORNER = 3.0
+HOLES = [(-92.5, 31.3), (27.5, 31.3), (27.5, -54.6), (-77.0, -11.97), (-19.8, -11.97)]     # 3.2 mm, a 7 mm circle round each
+KEY_HALF = (19.05 / 2, 21.59 / 2)
+
+# --- the ESP32 board: USB-C up, the jack hangs behind the board's rear edge
+ESP_U, ESP_USB_V = 10.9, 52.5       # its middle, and its USB end
+ESP_W, ESP_L = 21.0, 72.8           # Waveshare's drawing
+JACK_L, JACK_H, JACK_W = 15.7, 13.5, 17.3     # [ASSUMED] scaled from Waveshare's photo, height as such jacks have; to measure (S5-04)
+OVERHANG, USB_H = 0.8, 3.2          # [ASSUMED] both connectors stick out over the board's end
+ESP_TALL = 2.2                      # tallest other part on the USB-C face [ASSUMED]
+
+# --- the housing, from the form; wall and floor are the least S5-06 may use
+WALL, FLOOR = 2.4, panel.FLOOR_MIN
+DECK_T = 2.5                        # [ASSUMED]
+IN_X = panel.WIDTH / 2 - panel.FOOT_IN - WALL
+IN_FRONT = panel.FRONT_Y + panel.FOOT_IN + WALL
+IN_REAR = panel.REAR_Y - panel.FOOT_IN_REAR - WALL
+STICK = (panel.FIELD["stick"][0], panel.FIELD["stick"][1] / C)      # middle of the stick's body on the board
+# body under the deck: half its width, half its length along the slope, and its depth from the deck's top with solder lugs or
+# wires; the largest candidate of each [ASSUMED]
+BODIES = {"speed": (8.5, 8.5, DECK_T + 9.5), "MENU": (7.0, 7.0, DECK_T + 10.5), "screen": (50.0, 15.0, DECK_T + 8.0)}
+PLUG_UP = 15.0                      # JST-XH: 9.8 mm with its plug on (JST's sheet), and 5 mm to bend the wires
+
+MIN = dict(stick=5.0, edge=1.5, module=0.2, floor=1.0, jack=1.0, body=1.0)     # CBB-18 to CBB-21
+
+
+def world(v, d):
+    """(Y, Z) in the panel of a point on the board's v at depth d."""
+    return v * C + d * S, Z0 + v * S - d * C
+
+
+def under(y, z):
+    """(v, d) of a point of the panel."""
+    return y * C + (z - Z0) * S, y * S - (z - Z0) * C
+
+
+def key(name):
+    """(u, v) of a control of the key field, seen square to the slope."""
+    x, y = panel.FIELD[name]
+    return x, y / C
+
+
+KEYS = {f"A{302 + i}": name for i, name in enumerate(["A", "B", "C", "D", "heads layer", "1", "2", "3", "4", "5", "6", "7", "8", "presets layer"])}
+
+
+def body_low(name, u0, u1, v0, v1):
+    """Depth of the lowest point of a knob's or the screen's body over a rectangle of the board, or None when it is not over it."""
+    wide, half, deep = BODIES[name]
+    (x, y, z), deg = panel.point(name)
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    low = [under(y + t * c + deep * s, z + t * s - deep * c) for t in [half * (i / 20 - 1) for i in range(41)]]
+    low = [d for v, d in low if v0 <= v <= v1]
+    return max(low) if low and x - wide < u1 and x + wide > u0 else None
+
+
+def rooms():
+    """{what: (room, least room)}"""
+    out = {"CBB-18 board to the stick's body": (STICK[0] - panel.STICK_BODY / 2 - U1, MIN["stick"])}
+    out["CBB-19 board to the side wall"] = (IN_X + U0, MIN["edge"])
+    out["CBB-19 board to the front wall"] = (world(V0, BOARD_TOP)[0] - IN_FRONT, MIN["edge"])
+    front = min(key(n)[1] for n in KEYS.values()) - KEY_HALF[1]
+    out["CBB-19 front key modules to the front wall"] = (world(front, MODULE_TOP)[0] - IN_FRONT, MIN["module"])
+    pads = min(key(n)[1] for n in KEYS.values()) - 8.89
+    out["CBB-19 leads of the front keys to the floor"] = (world(pads, BOARD_TOP + BOARD_T + TAIL)[1] - FLOOR, MIN["floor"])
+    out["CBB-20 the jack behind the board's rear edge"] = (ESP_USB_V - JACK_L - V1, MIN["jack"])
+    esp_top = BOARD_TOP - SOCKET - MODULE_T
+    out["CBB-20 the jack's face inside the rear wall"] = (IN_REAR - world(ESP_USB_V + OVERHANG, esp_top + MODULE_T + JACK_H)[0], 0.0)
+    u0, u1 = ESP_U - ESP_W / 2, ESP_U + ESP_W / 2
+    for name in BODIES:
+        for what, tall, v0, v1 in (("ESP32 board", ESP_TALL, ESP_USB_V - ESP_L, ESP_USB_V - 9), ("USB-C", USB_H, ESP_USB_V - 9, ESP_USB_V)):
+            low = body_low(name, u0, u1, v0, v1)
+            if low is not None:
+                out[f"CBB-21 {what} under {name}"] = (esp_top - tall - low, MIN["body"])
+        low = body_low(name, U0, U1, V0, V1)
+        if low is not None:
+            out[f"CBB-21 plugs on the board under {name}"] = (BOARD_TOP - PLUG_UP - low, MIN["body"])
+    out["CBB-21 plugs on the board under the deck"] = (BOARD_TOP - PLUG_UP - DECK_T, MIN["body"])
+    return out
+
+
+def main():
+    print(f"board {U1 - U0:.1f} x {V1 - V0:.1f} mm, its top {BOARD_TOP:.2f} under the key field; key modules {MODULE_TOP:.2f} under it")
+    esp_top = BOARD_TOP - SOCKET - MODULE_T
+    for name in ("speed", "MENU"):          # why the jack hangs down: with the jack up it would reach this deep, and the knobs stand in it
+        low = body_low(name, ESP_U - 60, ESP_U + 60, ESP_USB_V - JACK_L, ESP_USB_V)
+        print(f"jack up: its top {esp_top - JACK_H:.1f} under the field, {name} reaches {low:.1f}")
+    bad = 0
+    for what, (room, least) in rooms().items():
+        ok = room >= least - 1e-9
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {what}: {room:.2f} mm, at least {least:.1f}")
+    print("board geometry", "RED" if bad else "ok")
+    return bad
+
+
+if __name__ == "__main__":
+    sys.exit(1 if main() else 0)

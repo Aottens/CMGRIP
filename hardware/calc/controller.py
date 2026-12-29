@@ -113,12 +113,13 @@ PARTS = [  # what, number, euro each including VAT, tag
     ("Silent switch", 15, 0.69, "[page]"), ("ADS1115 module", 1, 5.60, "[page]"),
     ("Rotary encoder", 1, 0.75, "[page]"),
     ("Potentiometer 10 k", 1, 0.80, "[page]"), ("Knob", 2, 0.75, "[page]"),
-    ("USB-C supply 5 V 2 A", 1, 5.90, "[page]"), ("Female header 1 x 5, for the keys", 30, 0.16, "[page]"),
+    ("USB-C supply 5 V 2 A", 1, 5.90, "[page]"), ("Female header 1 x 5, for the keys", 28, 0.16, "[page]"),
     ("Header 1 x 40, 2 female", 2, 0.46, "[page]"), ("Header 1 x 40, male", 5, 0.40, "[page]"),
-    ("JST-XH sets with cable", 1, 5 * 0.60 + 0.80 + 0.90 + 0.40, "[page]"),
+    ("JST-XH sets with cable", 1, 5 * 0.60 + 0.80 + 0.90 + 0.40 + 1.00, "[page]"),
     ("Filament, inserts, screws, feet", 1, 9.00, "[schatting]")]
 POSTAGE = (20.0, 35.0)             # [schatting] four shops
-PCB = (8.0, 30.0)                  # [schatting] five bare 2-layer boards larger than 100 x 100 mm; the form fixes the outline (S5-09)
+PCB_SIZE = (128, 94)               # mm, the outline of the trial layout (S5-09), rounded up; check_layout.py compares it with the board
+PCB = (9.80, 11.20)                # [page] cart.jlcpcb.com/quote, 2026-12-29: five of PCB_SIZE, 2 layers, 1.6 mm, green; OSP and lead-free HASL
 BOARD = os.path.join(cost.HW, "controller")
 cost.CACHE = os.path.join(BOARD, "jlc_parts.json")     # JLC's prices of 2026-12-29, apart from Rev B's
 
