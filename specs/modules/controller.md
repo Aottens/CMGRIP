@@ -236,12 +236,13 @@ Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
 | Switch Gateron Oil King Pink Silent, linear, 45 gf | 15 | inputgear.nl | €0.69 | in stock | Outemu Honey Peach V3 Silent, €0.38, in stock |
 | Keycaps, printed, white and black | 15 | own print | in the filament | | none needed |
 | ADS1115 module, 16 bit, 4 channels | 1 | BerryBase | €5.60 | 86 | Adafruit ADS1015, ADA1083, €10.90, 52 (12 bit) |
-| Waveshare MCP23017 module | 1 | BerryBase BO-MCP23017 | €7.90 | 44 | the chip on our board: MCP23017-E/SO, JLC C47023, $1.72, 4031 |
+| Key expander, a chip on our board | 1 | JLC C47023, MCP23017-E/SO | in the board order | 4031 | Waveshare module, BerryBase BO-MCP23017, €7.90, 44; its pads are not known |
 | Rotary encoder EC11, 20 mm | 1 | TinyTronics 000469 | €0.75 | 500+ | DFRobot Fermion EC11, 006241, €3.50, 20+ |
 | Potentiometer 10 kΩ linear, RK097N | 1 | TinyTronics 002370 | €0.80 | 200+ | BerryBase R9011-1-10K, €0.80, 100+ |
 | Knob 15 × 17 mm, black, 6 mm knurled | 2 | TinyTronics 000124 | €0.75 | 200+ | own print |
 | USB-C supply 5 V 2 A | 1 | BerryBase 8012843 | €5.90 | 61 | 5 V 3 A, 45040, €11.90, 42 |
-| Headers, plugs, wire; filament, inserts, screws, feet | | | €14 `[schatting]` | | |
+| Headers and plugs with cable, listed in `controller-board.md` | | TinyTronics | €12.82 together | in stock | JST-PH |
+| Filament, inserts, screws, feet | | | €9 `[schatting]` | | |
 
 **The owner already has a joystick** with three axes, bought on AliExpress for about €10 (chat, 2026-12-29). That one goes
 in his panel. Its type is not known, so until he measures it (panel hole, screw holes, depth, resistance, how far it
@@ -256,24 +257,23 @@ shops read, hence single sockets.
 
 | What | Low | High |
 | --- | --- | --- |
-| JLC order, five boards of which two assembled, as Rev B was | €44 | €90 |
-| the same with all five assembled | €49 | €101 |
-| One controller: parts €144.10 and postage from four shops | €164 | €179 |
-| The first controller with the whole board order | €208 | €270 |
-| The owner's own, with the joystick he has: parts €114.80 and postage | €135 | €150 |
-| the same with the whole board order | €179 | €240 |
+| JLC order, five boards of which two assembled, as Rev B was | €48 | €88 |
+| the same with all five assembled | €55 | €95 |
+| One controller: parts €144.02 and postage from four shops | €164 | €179 |
+| The first controller with the whole board order | €212 | €267 |
+| The owner's own, with the joystick he has: parts €114.72 and postage | €135 | €150 |
+| the same with the whole board order | €183 | €237 |
 
-Low takes the expander as a module; high puts the chip on the board, one Extended line. The board's own small parts,
-the price of a bare board over 100 × 100 mm and all postage are `[schatting]`. The most expensive parts are the 15 key
-sockets (€34.50) and the joystick (€29.30). Sockets and lights straight on our own board would be cheaper per
-controller, but they sit on the underside and are no modules; the board task may put that to the owner with real
-numbers.
+The order is counted from the schematic's own parts list (`hardware/controller/bom.csv`, S5-05): 12 lines, one of them Extended.
+The price of a bare board over 100 × 100 mm and all postage are `[schatting]`. The most expensive parts are the 15 key
+sockets (€34.50) and the joystick (€29.30). Sockets, lights and diodes straight on our own board would
+save €39 of modules and headers per panel and add €12 to the order, by calculation. They would sit on the underside and be
+no modules, so the board keeps the modules (`DECISIONS.md`, 2026-12-29).
 
 ## Open, and where it goes
 
 - The owner's joystick measured: sizes, resistance, sweep and return to centre (CBX-06, CBX-22, CBX-25) → S5-04
-- Pad layout of the MCP23017 and ADS1115 modules: not in the shops' text, measured on the bench; it decides between
-  module and chip → S5-04
+- The row of pads of the ADS1115 module against its photo, on the bench → S5-04
 - Whether link-local addressing works in the chosen firmware stack beside DHCP (LNK-05) → S5-04
 - The low level of a key through its diode at 3.3 V (CBX-46), and whether the lights run cleanly at 3.3 V → S5-04
 - The supply the OLED really takes with all pixels on → S5-04
