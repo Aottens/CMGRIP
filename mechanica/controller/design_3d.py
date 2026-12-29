@@ -8,6 +8,7 @@ Run with KiCad's Python, which reads the places from both board files, on a fold
 The design: https://claude.ai/artifact/CqqEobKaxWPNZzfuh7VoRP. Its kernel builds the folder and looks for overlaps (CBX-77).
 Every size comes from panel_geom.py, board_geom.py or housing_geom.py; a stand-in shape is marked "rough".
 """
+import math
 import os
 import re
 import sys
@@ -28,6 +29,8 @@ LEVEL = "origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]"
 BOSS, INSERT, INSERT_DEEP = 7.0, 4.0, 6.0   # M2.5 heat-set inserts
 ARM = (14.0, 20.0)                          # depth of the arm to a boss that stands under the screen or a knob
 CAP_LOW, STOP_LOW = 3.0, 4.0                # caps end here under the deck's top, so that a pressed one clears its switch
+TRAVEL = 3.5                                # a key goes down this far; at 3.6 its roof meets the switch
+DOME = 13.4                                 # rough: the stick's rubber boot as a ball round its pivot, so that the hole stays closed at every lean
 PLATE = (8.5, 10.0)                         # floor of the key wells, with a hole for each switch
 
 
@@ -277,8 +280,38 @@ def toets():
     t.box(-6.95, -6.95, face, 6.95, 6.95, face + 5.0, color="#3a3c41", name="low")
     t.box(-7.8, -7.8, face + 5.0, 7.8, 7.8, face + 6.0, color="#3a3c41", name="rim")
     t.shape("rect(13.4 mm, 13.4 mm)", face + 6.0, face + 11.6, color="#3a3c41", name="high")
-    t.shape("rect(4 mm, 1.2 mm) + rect(1.2 mm, 4 mm)", face + 11.6, face + b.STEM, color="#8a3b2e", name="stem")
+    t.shape("rect(4.4 mm, 1.6 mm) + rect(1.6 mm, 4.4 mm)", face + 11.6, face + 11.6 - TRAVEL - 0.3, cut=True, name="slot")
     return t
+
+
+def stempel():
+    t = Part("Stempel van de toets", "#8a3b2e", "POM", "bought")
+    t.add("// The switch's moving stem; it goes down with its cap. Origin on the deck's top")
+    t.shape("rect(4 mm, 1.2 mm) + rect(1.2 mm, 4 mm)", 11.6 - b.MODULE_TOP, b.STEM - b.MODULE_TOP, name="stem")
+    return t
+
+
+def stick():
+    """The joystick in three parts that move: its body, the neck that leans and the knob that twists."""
+    w = p.STICK_BODY
+    body = Part("Joystick", "#1d1e21", "PA12", "bought")
+    body.add("// rough: sizes of the JH-D400X-R4; the owner's own stick is still to be measured. Ring on the deck, body under it",
+             "sketch side on xz { half = polygon([[0, -2 mm], [27 mm, -2 mm], [27 mm, -1.2 mm], [25.8 mm, 0], [22 mm, 0], [21 mm, 1.2 mm], [16.5 mm, 2.6 mm], [14 mm, 4.2 mm], [0, 4.2 mm]]) }",
+             "ring = revolve(side, axis: y)")
+    body.box(-w / 2, -w / 2, -p.STICK_DOWN, w / 2, w / 2, -2, corner=5, name="under")
+    body.rods([(0, 0)], 2 * DOME + 0.4, -10, 5, cut=True, name="room")
+    arc = [(math.sqrt(DOME ** 2 - z * z), z) for z in (-4 + i * 15.9 / 14 for i in range(15))]
+    neck = Part("Joystickhals", "#1d1e21", "PA12", "bought")
+    neck.add("// Leans round the origin; the boot moves with it",
+             f"sketch side on xz {{ half = polygon([[0, -4 mm], {', '.join(pt(*a) for a in arc)}, [6 mm, 12.4 mm], [6 mm, 23 mm], [0, 23 mm]]) }}", "neck = revolve(side, axis: y)")
+    knob = Part("Joystickknop", "#1d1e21", "PA12", "bought")
+    knob.add(f'param height = {n(p.STICK_UP)} in 40..70 mm "Height above its panel"',
+             "sketch side on xz { half = polygon([[0, 23 mm], [16 mm, 23 mm], [17.5 mm, 24.5 mm], [17.5 mm, 35.4 mm], [16.7 mm, 35.4 mm], [16.7 mm, 36.6 mm], [17.2 mm, 36.6 mm], "
+             "[15.6 mm, height - 1.5 mm], [14.6 mm, height - 0.5 mm], [0, height - 0.5 mm]]) }", "knob = revolve(side, axis: y)", "// Fine grip on the ring that twists, which is zoom",
+             "sketch flute_plan on xy(35.4 mm) { flutes = spin(circle(d: 1.2 mm, center: [17.7 mm, 0]), count: 48) }", "flutes = cut(flute_plan, depth: 10.9 mm)",
+             "sketch button_plan on xy(height - 0.6 mm) { button = circle(d: 9 mm) }", "button = extrude(button_plan, 0.6 mm)")
+    knob.tail.append('  color button "#8f9298"')
+    return {"stick": body, "hals": neck, "greep": knob}
 
 
 def esp32():
@@ -470,15 +503,6 @@ def caps(folder):
         open(path, "w").write(text)
 
 
-def stick(folder):
-    path = os.path.join(folder, "stick.part.txt")
-    text = re.sub(r"  // rough: body.*?\n  frame seat", "  frame seat", open(path).read(), flags=re.S)
-    w = p.STICK_BODY
-    text = text.replace("  frame seat", f"  // rough: body under the deck, the assumed stick\n  sketch body_plan on xy({n(-p.STICK_DOWN)}) {{ under = rect({n(w)}, {n(w)}, corner: 5 mm) }}\n"
-                        f"  under = extrude(body_plan, {n(p.STICK_DOWN - 2)})\n  frame seat")
-    open(path, "w").write(text)
-
-
 def assembly(folder):
     path = os.path.join(folder, "main.asm.txt")
     text = open(path).read()
@@ -518,6 +542,16 @@ def assembly(folder):
     for i, s in enumerate((-1, 1)):
         place(f"m2_{i + 1}", "schroef", f"origin: {pt(b.USBC_U + s * x, b.FACE_V - b.USBC_OVER - y, b.connector('USBC')[2])}", "z: [0, 0, -1], x: [1, 0, 0]", small)
         place(f"m2_{i + 3}", "schroef", f"origin: {pt(b.USBC_U + s * x, b.SADDLE_V, R_TOP - b.BOARD_T)}", args=small)
+    keys = re.findall(r"^  frame op_(kop_\w|preset_\d|laag\w*|stop) ", text, flags=re.M)
+    for k in keys:
+        text = re.sub(rf"  joint \w+ = \w+\(op_{k}, .*", f"  joint druk_{k} = prismatic(op_{k}, {k}.seat, same_way: true, limit: {-TRAVEL}..0 mm, at: 0 mm)", text)
+        use.append(f'  use stempel_{k} = part("stempel.part")')
+        put.append(f"  joint zet_stempel_{k} = fixed({k}.seat, stempel_{k}.seat, same_way: true)")
+    text = re.sub(r"  joint \w+ = \w+\(op_knop, .*", "  joint draai_snelheid = revolute(op_knop, knop.seat, same_way: true, limit: -135..135 deg, at: 0 deg)", text)
+    text = re.sub(r"  joint \w+ = \w+\(op_knop_2, .*", "  joint draai_menu = revolute(op_knop_2, knop_2.seat, same_way: true)", text)
+    use += ['  use hals = part("hals.part")', '  use greep = part("greep.part")']
+    put += [f"  joint leun = ball(stick.seat, hals.seat, same_way: true, limit: {p.STICK_TILT:.0f} deg, twist: false)",
+            "  joint draai_zoom = revolute(hals.seat, greep.seat, same_way: true, limit: -30..30 deg, at: 0 deg)"]
     text = text.replace("  frame op_kap", "  // --- inside: both boards, from design_3d.py in the project's repository\n" + "\n".join(use) + "\n  // --- end\n  frame op_kap", 1)
     text = text.rstrip().rstrip("}") + "  // --- inside, places\n" + "\n".join(put) + "\n  // --- end\n}\n"
     open(path, "w").write(text)
@@ -527,12 +561,11 @@ if __name__ == "__main__":
     if len(sys.argv) != 2 or not os.path.exists(os.path.join(sys.argv[1], "main.asm.txt")):
         sys.exit(__doc__)
     folder = sys.argv[1]
-    parts = {"kap": kap(), "lijn": lijn(), "voet": voet(), "hoofdprint": hoofdprint(), "toets": toets(), "esp32": esp32(), "adc": adc(), "achterprint": achterprint(),
+    parts = {"kap": kap(), "lijn": lijn(), "voet": voet(), "hoofdprint": hoofdprint(), "toets": toets(), "stempel": stempel(), **stick(), "esp32": esp32(), "adc": adc(), "achterprint": achterprint(),
              "netwerk": netwerk(), "usbc": usbc(), "zadel": zadel(), "klem": klem(), **LEADS, **under_deck()}
     for name, part in parts.items():
         part.write(folder, name)
     caps(folder)
-    stick(folder)
     assembly(folder)
     old = os.path.join(folder, "poorten.part.txt")
     if os.path.exists(old):
