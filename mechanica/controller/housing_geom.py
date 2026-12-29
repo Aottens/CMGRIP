@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The controller's housing round its two boards: openings at the back, plugs, walls, posts and key supports, and checks.
 
-Run: python3 mechanica/controller/housing_geom.py        Exit 0 only when every minimum of CBX-05 and CBX-70 to CBX-77 holds.
+Run: python3 mechanica/controller/housing_geom.py        Exit 0 only when every minimum of CBX-05 and CBX-70 to CBX-76 holds.
 Outer form and controls come from panel_geom.py, boards and modules from hardware/controller/board_geom.py; the minimums
 stand in specs/modules/controller.md. World axes as in panel_geom.py. design_3d.py writes the 3D design from these numbers.
 """
@@ -21,7 +21,7 @@ OUT_X = p.WIDTH / 2 - p.FOOT_IN
 GAP = 0.3                           # between a connector's face and the edge of its opening
 SKIN = 0.8                          # two printed lines: the wall round the USB-C socket, whose board lies 1 mm behind its face
 SKIN_U = b.USBC_W / 2 + 0.4         # the thin place, half its width
-SKIN_LOW = 15.5                     # and where it starts above the table; it ends under a 45 degree roof
+SKIN_LOW = 11.0                     # and where it starts above the table; it ends under a 45 degree roof
 USB_PLUG = (12.35, 6.5)             # largest plug body of USB Type-C, width and height
 ETH_PLUG = 16.0                     # width of a network plug's boot [ASSUMED]
 DECK_EDGE = p.REAR_Z - (p.BAND + p.LINE) / math.cos(p.rad(p.SCREEN_DEG)) - p.FOOT_IN_REAR * math.tan(p.rad(p.SCREEN_DEG))   # top of the foot at the back
