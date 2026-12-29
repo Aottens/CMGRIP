@@ -11,8 +11,9 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
    one height. The owner turned the shared recess down ("niet chique").
 2. The USB-C breakout is the Pololu 3411 in place of the Adafruit 4090. It lies on a printed saddle; the wall is 0.8 mm round its
    socket, thinned from the inside. The rear board stands 6 mm over the floor in place of 4, so a finger fits under the network plug.
-3. The foot's front stands straight, 8 mm under the deck's edge, with its lowest 4 mm leaning in at 45°. In the 3D design it leaned in by
-   15 mm, and the main board stuck 5.5 to 6.6 mm through it. **This changes the outer form: the owner's word is still open.**
+3. The foot's front stands straight, 8 mm behind the deck's edge, with the largest bevel along the bottom that fits (owner, 2026-12-29): 5.0 mm
+   at 45°. In the 3D design it leaned in by 15 mm, and the main board stuck 5.5 to 6.6 mm through it. The main board's lower edge and the
+   front screw's hole hold the bevel at 5.0.
 
 **Alternatives considered:** the Adafruit 4090: its socket sticks out 0.2 mm, so its board would show in the opening. One recess: turned down.
 For the front: keeping the lean needs a smaller main board (S5-10) or a higher deck.
