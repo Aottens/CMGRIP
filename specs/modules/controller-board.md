@@ -220,7 +220,7 @@ JST-XH and not the PH of Rev B: this set comes with its wires already crimped, a
 
 ## The boards
 
-**Main board:** 128 × 93.9 mm, parallel to the key field and 25.84 mm under its top. **Rear board:** 51.4 × 33.5 mm, level, on 4 mm posts on the floor,
+**Main board:** 128 × 93.9 mm, parallel to the key field and 25.84 mm under its top. **Rear board:** 51.4 × 34 mm, level, on 4 mm posts on the floor,
 at X 33 to 84.4 and against the rear wall. `hardware/controller/board_geom.py` holds outlines, holes,
 heights and the modules' places, takes the controls from `mechanica/controller/panel_geom.py`, and checks CBB-18 to CBB-21.
 `hardware/controller/check_layout.py` checks both board files against both. Coordinates of the main board: u as the panel's X, v up the

@@ -111,12 +111,12 @@ pads = [tht(i + 1, i * P, 0) for i in range(8)] + [hole(1.27, -8.89, 2.2), hole(
 body = (-1.27, -11.43, 19.05, 2.54)
 footprint("USB_C_Adafruit_4090", "Adafruit 4090 USB-C breakout on two M2 x 6 spacers, 1 x 8 pins: CC2 SBU1 D+ D- CC1 SBU2 VBUS GND; "
           "the socket opens away from the pins", body, pads, [(0, 0, 7 * P, 0)], (-1.9, 0), (8.89, -4.0),
-          rect(4.42, -11.43, 13.36, -4.08, "F.Fab", 0.1), marks=(-1.27, -10.6, 19.05, 2.54))
+          rect(4.42, -11.43, 13.36, -4.08, "F.Fab", 0.1), marks=(-1.27, -10.1, 19.05, 2.54))
 
 # --- wires soldered to the board, each first through a hole beside its pad, so a pull does not reach the solder
 for n in (2, 4, 8):
     footprint(f"Wires_{n}", f"{n} wires soldered in holes 2.54 mm apart, each led through a 1.7 mm hole first", (-1.0, -1.0, (n - 1) * P + 1.0, 4.4),
-              [tht(i + 1, i * P, 0) for i in range(n)] + [hole(i * P, 3.2, 1.7) for i in range(n)], [(0, 0, (n - 1) * P, 3.2)], (-1.9, 0), (4.5, 6.0))
+              [tht(i + 1, i * P, 0) for i in range(n)] + [hole(i * P, 3.2, 1.7) for i in range(n)], [(0, 0, (n - 1) * P, 3.2)], (-1.9, 0), (4.5, 6.0), marks=(-1.0, 1.4, (n - 1) * P + 1.0, 4.4))
 
 os.makedirs(os.path.join(HERE, "rear"), exist_ok=True)
 for folder, up, libs in ((HERE, "", ["controller"]), (os.path.join(HERE, "rear"), "/..", ["controller", "ptz"])):
@@ -139,5 +139,8 @@ PRO = dict(
                              netclass_patterns=[dict(netclass="Supply", pattern=n) for n in ("VBUS", "+3V3", "+3V3_ETH", "LED_V")]),
            erc=dict(rule_severities=dict(lib_symbol_issues="warning", lib_symbol_mismatch="warning", footprint_link_issues="warning")))
 for path in ("ptz-controller.kicad_pro", "rear/ptz-controller-rear.kicad_pro"):
-    open(os.path.join(HERE, path), "w").write(json.dumps(dict(PRO, meta=dict(filename=os.path.basename(path), version=3)), indent=2) + "\n")
+    pro = json.loads(json.dumps(dict(PRO, meta=dict(filename=os.path.basename(path), version=3))))
+    if path.startswith("rear"):         # Rev B's WIZ850io draws its jack on the silkscreen, and here the jack reaches over the edge: the print stops there
+        pro["board"]["design_settings"]["rule_severities"]["silk_edge_clearance"] = "ignore"
+    open(os.path.join(HERE, path), "w").write(json.dumps(pro, indent=2) + "\n")
 print("controller.pretty, and the library tables and project files of both boards written")

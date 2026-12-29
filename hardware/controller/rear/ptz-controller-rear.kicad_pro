@@ -14,7 +14,9 @@
         "min_text_thickness": 0.08,
         "min_resolved_spokes": 1
       },
-      "rule_severities": {}
+      "rule_severities": {
+        "silk_edge_clearance": "ignore"
+      }
     }
   },
   "net_settings": {

@@ -58,8 +58,8 @@ BODIES["STOP"] = (*KEY_HALF, MODULE_TOP + MODULE_T + SOCKET)      # its key modu
 PLUG_UP = 15.0                      # JST-XH: 9.8 mm with its plug on (JST's sheet), and 5 mm to bend the wires
 
 # --- the rear board: bare, soldered by hand, level on the floor behind the stick
-R_U0, R_U1, R_V0, R_V1 = 33.0, 84.4, 21.5, 55.0
-R_HOLES = [(36.2, 24.7), (81.2, 24.7), (81.2, 51.8)]              # 3.2 mm; the fourth corner lies under the Ethernet module and rests on a post
+R_U0, R_U1, R_V0, R_V1 = 33.0, 84.4, 21.0, 55.0
+R_HOLES = [(36.2, 24.1), (81.2, 24.1), (81.2, 51.8)]              # 3.2 mm; the fourth corner lies under the Ethernet module and rests on a post
 POST = 4.0                          # of the housing, under it
 FACE_V = 55.8                       # both connectors end here, side by side
 ETH_U, ETH_W, ETH_L, ETH_OVER = 45.2, 23.0, 25.0, 2.7             # WIZ850io, WIZnet's datasheet p10: the jack sticks out over its board

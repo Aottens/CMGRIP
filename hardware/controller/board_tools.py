@@ -7,7 +7,8 @@ Run with KiCad's Python, from the repo root, and only while KiCad does not have 
   $KP hardware/controller/board_tools.py dsn x.dsn      export for Freerouting
   $KP hardware/controller/board_tools.py ses x.ses      the routed session in, in place of all tracks and vias, then ground
   $KP hardware/controller/board_tools.py ground         fill both pours and tie them together with vias where that is still missing
-  $KP hardware/controller/board_tools.py paper x.pdf    the board at 1:1 on A4 with a ruler, to lay the real parts on
+  $KP hardware/controller/board_tools.py paper x.pdf    both boards at 1:1 on A4 with a ruler, to lay the real parts on
+With "rear" as the last word, sync, dsn, ses and ground work on the rear board.
 """
 import math
 import os
@@ -23,6 +24,7 @@ import pcbnew  # noqa: E402
 
 PCB = os.path.join(HERE, "ptz-controller.kicad_pcb")
 SCH = os.path.join(HERE, "ptz-controller.kicad_sch")
+RECT = (g.U0, g.V0, g.U1, g.V1)
 VIA_R, STEP = 0.35, 10.0        # room a ground via needs in the pour, and about one via per STEP of board
 KEEP = []                       # removed items stay referenced: KiCad's Python breaks the board when it frees them
 
@@ -80,7 +82,8 @@ def ground():
                 return i if all(p.Contains(pcbnew.VECTOR2I(x + dx, y + dy)) for dx, dy in ring) else None
         return None
     done, linked, n = set(), {la: set() for la in pours}, 0
-    coarse = [(mm(g.OX + g.U0 + i + 0.5), mm(g.OY - g.V0 - j - 0.5)) for i in range(int(g.U1 - g.U0)) for j in range(int(g.V1 - g.V0))]
+    u0, v0, u1, v1 = RECT
+    coarse = [(mm(g.OX + u0 + i + 0.5), mm(g.OY - v0 - j - 0.5)) for i in range(int(u1 - u0)) for j in range(int(v1 - v0))]
 
     def fine():                         # the pieces the coarse grid missed, point by point
         for la, ps in pieces.items():
@@ -204,6 +207,9 @@ def paper(path):
 
 if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
+    if args[-1:] == ["rear"]:
+        PCB, SCH = (os.path.join(HERE, "rear", f"ptz-controller-rear.kicad_{x}") for x in ("pcb", "sch"))
+        RECT = (g.R_U0, g.R_V0, g.R_U1, g.R_V1)
     if cmd == "sync":
         sync(pcbnew.LoadBoard(PCB))
     elif cmd == "dsn":
