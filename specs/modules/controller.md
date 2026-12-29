@@ -1,0 +1,274 @@
+# Module spec: controller (CBX)
+
+Status: **proposal of S5-01 (2026-12-29); gate 1 is the owner's approval of its PR.**
+Grows out of the owner's requirements of 2026-12-29 (`docs/briefs/S5-01.md`). It talks to the heads over
+`specs/modules/head-link.md` (LNK) and nothing else. Numbers marked *calc* come from `hardware/calc/controller.py`.
+Nothing is built, measured or ordered. `[schatting]` marks an estimate.
+
+## What it does
+
+A desk panel with a joystick that drives one head at a time and knows up to eight. It runs on USB-C power and talks to
+the heads over Ethernet or WiFi. The presets live in the heads, so two panels and Companion see the same ones.
+
+## What is on the panel
+
+| Control | Number | Function, always the same |
+| --- | --- | --- |
+| Joystick, 3 axes | 1 | left/right = pan, up/down = tilt, twist = zoom |
+| Speed knob | 1 | how fast the head goes with the stick fully over |
+| Head keys A to D | 4 | press = this head |
+| Head layer key | 1 | swaps A–D for E–H |
+| Preset keys 1 to 8 | 8 | short press = go there, hold 2 s = store |
+| Preset layer key | 1 | swaps 1–8 for 9–16 |
+| STOP | 1 | stops all heads |
+| Screen, 77 × 19 mm of picture | 1 | the four head names above their keys; the selected head large; speed; messages |
+| Setup knob, turn and press | 1 | the menu, for setup only |
+| Place for a focus knob | 1 | a closed place in the top and a free ADC channel; not fitted |
+
+Heads have letters and presets have numbers, so "B, 3" cannot be misread.
+
+## Requirements to criteria
+
+| Owner's requirement (2026-12-29) | Ids |
+| --- | --- |
+| **Use:** desk panel; USB-C power; wired Ethernet and WiFi | CBX-01, CBX-43; CBX-53 |
+| **Form:** family of the head; owner picks from block models first | CBX-01, CBX-02 |
+| no visible screws; parts up to 220 × 220 mm; any common printer | CBX-03; CBX-04 |
+| **Intuitive:** no manual; one fixed function; menu for setup only | CBX-10, CBX-14 |
+| selected head always visible; keys found by touch in the dark | CBX-11; CBX-12 |
+| newcomer selects a head and recalls a preset within a minute | CBX-14 |
+| **Heads:** found by themselves, by name; IP address by hand | CBX-15, LNK-04, LNK-05; CBX-17, LNK-06 |
+| 4 keys, second layer for 8; key belongs to the head's id | CBX-16; CBX-15, LNK-03 |
+| lost head shows on its key within 2 s | CBX-13, LNK-21 |
+| **Joystick:** 3 axes, twist is zoom; speed knob | CBX-23; CBX-20, CBX-21 |
+| sensitivity, dead zone, direction per head; room for focus | CBX-22; CBX-24 |
+| **Presets:** 8 lit keys, second layer for 16 | CBX-31, CBX-32 |
+| short press recalls, 2 s stores, confirmed on the screen; in the head | CBX-30, CBX-33; LNK-30, LNK-32 |
+| key blinks while moving, stays lit on arrival | CBX-31, LNK-31 |
+| **Safety:** one key stops all heads | CBX-34, LNK-12 |
+| commands repeat, head stops when they cease | CBX-35, LNK-10, LNK-11 |
+| centre first after a change of head | CBX-36, LNK-13 |
+| **Other:** small screen; dimmable; quiet keys; updates over the network | CBX-41; CBX-50; CBX-51; CBX-52 |
+| **Electronics:** custom PCB with as many plug-in modules as possible | CBX-42 |
+| an ESP32 board that is easy to buy | CBX-40, CBX-47 |
+| **Not in v1:** battery, ESP-NOW, video, tally, other makers' cameras | CBX-60 |
+
+## Acceptance criteria
+
+**host** = host test on plain C++, **netlist** = check on the schematic, **board** = check on the board file or DRC,
+**geometry** = the housing's geometry script, **calc** = `hardware/calc/controller.py`, **owner** = a run (gate 3).
+
+### Form
+
+- **CBX-01 Family.** A desk panel that looks like it belongs to the head: black shells with warm white, a white deck
+  set back 0.8 mm between the black so a shadow line runs round, a 6 mm chamfer on the top edge and 3 mm at the foot,
+  walls of 3 mm, corners round in the scale of the head's arm, the same matt PETG. These sizes are the head's; the
+  form models may scale them. *Owner, on the models.*
+- **CBX-02 Form first.** The owner picks the outer form from at least three block models, with joystick, keys and
+  screen at true size, before a board or housing is laid out. *Owner.*
+- **CBX-03 No screws in sight.** From above and from the front no screw, insert or hole is visible. The joystick and
+  modules are fixed from below; screws go in from the underside into heat-set inserts. *Geometry, owner.*
+- **CBX-04 Printable.** No part is over 220 × 220 mm on the bed. Roofs lean at 45° instead of bridging, and no visible
+  face rests on supports. *Geometry; owner's print.*
+- **CBX-05 At the back.** USB-C and the Ethernet jack come out at the rear, where the ESP32 board has both at one end,
+  on opposite faces. Room for each mating plug and for a finger on the Ethernet clip is a numbered minimum in the
+  housing's spec. *Geometry.*
+- **CBX-06 It stays put.** Full force on the stick (260 gf, joystick's sheet) neither tips nor slides the panel on a
+  smooth table. The housing's spec sets weight, feet and stance by calculation. *Calculation in the housing task;
+  owner.*
+
+### Use and heads
+
+- **CBX-10 One function per control.** The table above is complete: no key does something else in another mode, and no
+  daily action needs the menu. Holding the setup knob for 1 s opens the menu; a short press or a turn does nothing
+  before that. Stick, keys and STOP keep working while it is open. *Host.*
+- **CBX-11 Which head.** The selected head's key is bright, all others are dim or off, and its full name stands large
+  on the screen, always, also over a message. *Host for the state; owner for how it looks.*
+- **CBX-12 By touch.** Key A and key 1 carry a raised dot, both layer keys a raised bar. The two groups and STOP are
+  apart by at least half a key pitch (9.5 mm), and STOP has its own, larger cap. The owner names five keys in the dark
+  without an error. *Geometry; owner.*
+- **CBX-13 Lost head.** A head without status for 1.5 s is shown as lost on its key (slow red blink) and by a cross at
+  its name on the screen, within 2 s after its last message. When it returns, the key returns by itself; the stick
+  must pass its centre first (CBX-36). *Host, calc (1.6 s).*
+- **CBX-14 Newcomer.** Somebody who never saw the panel, told only "select camera B and go to position 3", does it
+  within one minute without help. *Owner, with two people.*
+- **CBX-15 Found by themselves.** The panel looks for heads all the time (LNK-04). A new one takes the first free key
+  and keeps it, because the key holds the head's id: a new IP address changes nothing. A head that is off keeps its
+  key. In the menu the owner moves, removes and renames heads. *Host.*
+- **CBX-16 Eight heads.** The layer key swaps A–D for E–H; it lights up on the second layer and the names above the
+  keys change with it. Swapping the layer does not change the selected head. *Host.*
+- **CBX-17 By hand.** In the menu the owner sets an IP address; the panel asks that address for its id and treats it
+  as any other head. *Host.*
+
+### Joystick
+
+- **CBX-20 Speed knob.** The knob sets the speed at full stick, on a logarithmic scale from 1/120 of the head's top
+  speed to all of it: 0.5 to 60°/s for a head as in TGT-03. The screen shows it in °/s. At the lowest setting one step
+  of the stick's reading is at most 1/20 of 0.08°/s. *Host, calc.*
+- **CBX-21 Slow stays usable.** At the lowest setting 0.08°/s (TGT-02) lies at least 10 % of the travel past the dead
+  zone; by calculation at 20 % of the travel. Speed rises from zero at the edge of the dead zone, without a jump.
+  *Host, calc.*
+- **CBX-22 Per head.** Sensitivity (a factor on the speed and the shape of the curve), dead zone and direction per
+  axis are kept in the panel per head id, over a power loss. Dead zone: 5 % at first, set between 2 and 20 %; the
+  stick returns to within 1.5 % (joystick's sheet). *Host.*
+- **CBX-23 Zoom.** Twisting right zooms in; the same knob scales it. An axis the head reports as not fitted (LNK-23)
+  is not sent and is not shown. *Host.*
+- **CBX-24 Room for focus.** The top has a closed place for a second knob and the fourth ADC channel goes to a
+  connector. Firmware sends zero for focus in version 1. *Netlist, geometry.*
+- **CBX-25 A broken stick is a stick at rest.** A resistor at both ends of each axis (560 Ω for 10 kΩ) keeps a healthy
+  reading between 5 and 95 % of the supply, and 1 MΩ pulls an open wiper to ground. A reading under 3 % or over 97 %,
+  or an ADC that does not answer, makes the panel send zero once and then nothing, and say so on the screen. The head
+  stops by itself (LNK-11). *Host, netlist, calc.*
+- **CBX-26 Calibration.** The menu learns centre and end of each axis. At switch-on a stick that is out of its centre
+  is treated by CBX-36, never taken as the new centre. *Host.*
+
+### Presets
+
+- **CBX-30 Short and long.** Letting go within 1 s recalls. Between 1 and 2 s nothing happens, so a store that is
+  broken off never moves the head. At 2 s it stores, without waiting for the release; the screen counts down from 0.5
+  s. *Host.*
+- **CBX-31 Lights.** Off = empty, dim = filled, blinking = the head is on its way there, bright = the head stands
+  there. All of it follows the head's status, never the key press, so a second panel shows the same. *Host.*
+- **CBX-32 Sixteen.** The layer key swaps 1–8 for 9–16, lights up on the second layer, and the screen shows the
+  numbers. Selecting a head returns to 1–8. *Host.*
+- **CBX-33 Confirmed.** "Stored" with the number appears only after the head's answer (LNK-32). Without an answer in 1
+  s, or with a refusal, the screen says it was not stored and why. *Host.*
+
+### Safety
+
+- **CBX-34 STOP.** On the press, not the release, the panel sends stop to every head it knows, on both layers, and as
+  a broadcast, the first within 50 ms. It repeats every 40 ms per head until that head reports `stopped`, for 2 s at
+  most, and then names each head that did not answer. STOP works in the menu, and with a dead key expander or screen:
+  it has its own pin and nothing in its path waits for a bus. *Host, netlist; owner with two heads.* It is a
+  convenience, not a certified emergency stop: a head without network does not hear it, but its joystick movement ends
+  by LNK-11.
+- **CBX-35 Repeats.** While the stick is out of its centre the move goes out every 40 ms with a lifetime of 250 ms, to
+  the selected head only. In the centre three zeros, then silence. *Host.*
+- **CBX-36 Centre first.** After a change of head, STOP, a recall, a refusal, a lost head that returns and at
+  switch-on, the panel sends no movement until all three axes were in their dead zone together for 100 ms. On a change
+  of head the old head gets zeros first. The screen says "let go of the stick" when that is what it waits for. *Host.*
+- **CBX-37 A panel that hangs.** A watchdog restarts the panel within 2 s. It never sends from a separate task that
+  could go on repeating an old stick position: reading and sending are one step. *Host for the step; owner for the
+  restart.*
+- **CBX-38 Somebody else drives.** The screen shows who drives the selected head (LNK-40). The panel does not fight
+  for it: refused is refused until the stick passed its centre. *Host.*
+
+### Electronics
+
+- **CBX-40 Pins.** Every signal is on a GPIO that is on the board's header, is no strapping pin and is not used on the
+  board itself, as in the pin budget below. *Netlist, calc.*
+- **CBX-41 Screen.** The picture is as wide as four keys (77 mm against 4 × 19.05), so each name stands above its key:
+  the first 8 characters, at least 3 mm high. The screen has its own I2C bus, because a full picture takes 184 ms at
+  400 kHz. Drawing never delays a move command. *Calc; host for the layout; owner for reading it at 60 cm.*
+- **CBX-42 Plug-in modules.** The ESP32 board, ADC, screen, joystick and each key socket are modules on headers or
+  plugs, replaceable without desoldering a small part. The board carries only what joins them. All SMD on the top
+  side; pin 1, polarity and voltage on the silkscreen. *Netlist, board.*
+- **CBX-43 Power.** One USB-C plug feeds everything, at most 900 mA at 5 V; by calculation 676 mA with the key lights
+  capped at 130 mA. The board adds a Schottky diode from VBUS to VSYS beside the module's own. The first power-up is
+  current-limited. *Calc; owner measures.*
+- **CBX-44 Cost of the board.** One JLC order of five boards stays under the limit, **proposed: €100** with shipping
+  and tax, as COST-01. *Calc.*
+- **CBX-45 Cost of one controller.** The estimate below is updated with the real prices before anything is bought.
+  *Calc.*
+- **CBX-46 Levels.** Everything runs at 3.3 V, the key lights too, so no level shifter. A key's diode is in series
+  with its switch: the low level (about 0.5 V through the expander's own 100 kΩ pull-up `[schatting]`) stays under the
+  0.66 V the expander asks (0.2 × VDD). No stronger pull-up is added. *Netlist; owner measures on the bench.*
+- **CBX-47 Easy to buy.** Every part a maker needs is in stock at an EU shop on the day the board is ordered, and
+  joystick, keys, screen, knobs and ESP32 board each have an alternative. *The table below, read again at the order
+  gate.*
+
+### Other
+
+- **CBX-50 Dimmable.** One setting in the menu dims keys and screen together, from full to a level that does not light
+  the desk in a dark hall. A lost head and a fault stay visible at the lowest level. *Host; owner in the dark.*
+- **CBX-51 Quiet.** Silent linear switches; the setup knob clicks, the speed knob does not. In a quiet room nobody at
+  2 m hears a key (as TGT-04). *Owner.*
+- **CBX-52 Updates.** New firmware goes in over the network, through a page of the panel itself. An update that does
+  not start properly falls back to the version before it. USB always works as the way back. *Owner.*
+- **CBX-53 Network.** With an Ethernet link the panel uses Ethernet, otherwise WiFi. It changes over within 5 s
+  without a restart, and heads keep their keys. *Host for the choice; owner for the 5 s.*
+- **CBX-54 Setup is behind the menu.** The page for WiFi, names and updates is only served while "Setup" is open on
+  the panel. Without a network the panel opens its own access point then, with a password that it shows on the screen.
+  The WiFi password is never shown or sent back. *Host; owner.*
+- **CBX-60 Not in version 1:** battery, ESP-NOW, video, tally, and cameras of other makers. Nothing is reserved for
+  them. *Review.*
+
+## Pin budget
+
+**Waveshare ESP32-S3-ETH** (ESP32-S3R8, 16 MB flash, W5500 with jack; drawing and schematic of 2024-12-21, read
+2026-12-29). 72.80 × 21.00 mm, two rows of 20 pins, 2.54 mm pitch, 17.78 mm apart. USB-C on one face and the Ethernet
+jack on the other, both at the same end. The antenna is a ceramic one at the far end; its connector needs a resistor
+moved.
+
+| Signal | GPIO | Why there |
+| --- | --- | --- |
+| `SPEED_ADC` speed knob | 1 | ADC1, which works beside WiFi |
+| `STOP_N` STOP key | 15 | own pin (CBX-34) |
+| `KEY_INT_N` from the expander | 16 | |
+| `SDA_IO`, `SCL_IO` ADC 0x48 and expander 0x20–0x27 | 17, 18 | |
+| `ENC_A`, `ENC_B`, `ENC_SW_N` setup knob | 38, 39, 40 | |
+| `SDA_OLED`, `SCL_OLED` screen 0x3C | 41, 42 | second I2C controller |
+| `LED_DATA` 15 key lights in one chain | 47 | |
+| `STICK_SW_N` button in the stick | 48 | connected, no function in version 1 |
+| spare | 2 | ADC1 |
+
+12 of the 13 clean pins are used. Not used: 0, 3, 45, 46 (strapping), 43, 44 (boot log), 21 (the board's own light),
+19, 20 (USB), 33 to 37 (memory, per Waveshare's wiki). On the board itself: 9 to 14 Ethernet, 4 to 7 card slot, 8
+camera supply. The 14 other keys sit on the expander, which has exactly 14 inputs: Microchip's datasheet makes GPA7
+and GPB7 outputs only. Stick X, Y, twist and the focus place are the four channels of the ADS1115. As for Rev B: a
+first layout may swap pins.
+
+**Fallback of separate modules:** ESP32-S3-DevKitC-1U-N16R8 (TinyTronics 008309, €20.00, 2 to 4 weeks on 2026-12-29)
+and a WIZ850io-compatible W5500 module (001759, €9.00, 50+), as on Rev B with its pinouts in
+`specs/modules/control.md`. It has room for the 12 signals and the 6 of the W5500. It costs €12 more and more space,
+and takes any DevKitC-1.
+
+## Parts for one controller
+
+Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
+
+| Part | Number | Shop | Each | Stock | Alternative, same day |
+| --- | --- | --- | --- | --- | --- |
+| Waveshare ESP32-S3-ETH | 1 | TinyTronics 006728 | €17.00 | 50+ | the fallback above |
+| Joystick JH-D400X-R4, 3 × 10 kΩ and button | 1 | plexishop.it | €29.30 | 2, more in 4 to 7 days | APEM HF-33S10, Hall sensor, Mouser, €211.09 without VAT, 6 |
+| OLED 3.12", 256 × 64, white, SSD1362, I2C, 100 × 30 mm | 1 | TinyTronics 005279 | €16.50 | 50+ | OLED 2.08", 256 × 64, SH1122, 004964, €12.50, 50+ (narrower than four keys) |
+| Adafruit NeoKey socket breakout 4978, light and hot-swap socket | 15 | BerryBase ADA4978 | €2.30 | 100+ | NeoTrellis 4 × 4 with silicone keys, ADA3954 €12.50 (40) and ADA1611 €5.45 (29) |
+| Switch Gateron Oil King Pink Silent, linear, 45 gf | 15 | inputgear.nl | €0.69 | in stock | Outemu Honey Peach V3 Silent, €0.38, in stock |
+| Keycaps, printed, white and black | 15 | own print | in the filament | | none needed |
+| ADS1115 module, 16 bit, 4 channels | 1 | BerryBase | €5.60 | 86 | Adafruit ADS1015, ADA1083, €10.90, 52 (12 bit) |
+| Waveshare MCP23017 module | 1 | BerryBase BO-MCP23017 | €7.90 | 44 | the chip on our board: MCP23017-E/SO, JLC C47023, $1.72, 4031 |
+| Rotary encoder EC11, 20 mm | 1 | TinyTronics 000469 | €0.75 | 500+ | DFRobot Fermion EC11, 006241, €3.50, 20+ |
+| Potentiometer 10 kΩ linear, RK097N | 1 | TinyTronics 002370 | €0.80 | 200+ | BerryBase R9011-1-10K, €0.80, 100+ |
+| Knob 15 × 17 mm, black, 6 mm knurled | 2 | TinyTronics 000124 | €0.75 | 200+ | own print |
+| USB-C supply 5 V 2 A | 1 | BerryBase 8012843 | €5.90 | 61 | 5 V 3 A, 45040, €11.90, 42 |
+| Headers, plugs, wire; filament, inserts, screws, feet | | | €14 `[schatting]` | | |
+
+The joystick has the thinnest supply: one shop with two pieces. It is the first part to buy for the bench, and the
+housing takes its sizes from the real part. Its sheet (2020-06-15): panel hole Ø41, four holes at 32.5 × 32.5 mm, 33.5
+mm deep below the panel, 300 000 movements. Adafruit's strip of four such sockets (NeoKey 1x4) was sold out at both
+shops read, hence single sockets.
+
+## Cost
+
+`python3 hardware/calc/controller.py` prints the sums; order fees and rates come from `hardware/calc/cost.py`.
+
+| What | Low | High |
+| --- | --- | --- |
+| JLC order, five boards of which two assembled, as Rev B was | €44 | €90 |
+| the same with all five assembled | €49 | €101 |
+| One controller: parts €144.10 and postage from four shops | €164 | €179 |
+| The first controller with the whole board order | €208 | €270 |
+
+Low takes the expander as a module; high puts the chip on the board, one Extended line. The board's own small parts,
+the price of a bare board over 100 × 100 mm and all postage are `[schatting]`. The most expensive parts are the 15 key
+sockets (€34.50) and the joystick (€29.30). Sockets and lights straight on our own board would be cheaper per
+controller, but they sit on the underside and are no modules; the board task may put that to the owner with real
+numbers.
+
+## Open, and where it goes
+
+- Pad layout of the MCP23017 and ADS1115 modules: not in the shops' text, measured on the bench; it decides between
+  module and chip → S5-04
+- Whether link-local addressing works in the chosen firmware stack beside DHCP (LNK-05) → S5-04
+- The low level of a key through its diode at 3.3 V (CBX-46), and whether the lights run cleanly at 3.3 V → S5-04
+- The supply the OLED really takes with all pixels on → S5-04

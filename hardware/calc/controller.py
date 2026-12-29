@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Numbers behind specs/modules/controller.md (CBX) and head-link.md (LNK): speed steps, link timing, pins, power, cost.
+
+Run: python3 hardware/calc/controller.py
+A calculation, not a measurement. Tags as in cost.py: [page] read in a shop or datasheet on 2026-12-29,
+[schatting] an estimate. Order fees, VAT and exchange rate come from cost.py.
+"""
+import math
+
+import cost
+
+# --- Speed (CBX-20, CBX-21) -----------------------------------------------------------------------------------
+V_SLOW, V_FAST = 0.08, 60.0        # deg/s, TGT-02 and TGT-03
+KNOB_LOW = 1 / 120                 # knob at its lowest: full stick gives this share of the head's top speed
+DEAD = 0.05                        # dead zone, share of the travel; the stick returns to within 1.5 % [page]
+R_END, R_POT = 560.0, 10e3         # a resistor at both ends of each axis, so a broken wire reads outside the range (CBX-25)
+MARGIN = R_END / (2 * R_END + R_POT)
+ADC_SIDE = 3.3 / 4.096 * 32768 / 2 * (1 - 2 * MARGIN)  # ADS1115 at +-4.096 V: counts from centre to end
+
+
+def speed(travel, knob):
+    """Stick travel 0..1 to deg/s: nothing in the dead zone, then linear to the speed the knob allows (knob 0..1, log)."""
+    x = max(0.0, (travel - DEAD) / (1 - DEAD))
+    return x * V_FAST * KNOB_LOW ** (1 - knob)
+
+
+def check_speed():
+    linear = V_FAST / 2000
+    print(f"range {V_FAST / V_SLOW:.0f}:1; without a knob one of 2000 steps is {linear:.3f} deg/s, "
+          f"so {V_SLOW} deg/s is step {V_SLOW / linear:.1f}")
+    travel = DEAD + (1 - DEAD) * V_SLOW / speed(1, 0)
+    step = speed(1, 0) / (ADC_SIDE * (1 - DEAD))
+    print(f"knob low: full stick {speed(1, 0):.2f} deg/s, {V_SLOW} deg/s at {travel:.0%} of the travel, one ADC count {step:.6f} deg/s")
+    print(f"a healthy stick reads {MARGIN:.1%} to {1 - MARGIN:.1%} of the supply")
+    assert MARGIN >= 0.05, "no room to tell a broken wire from a full stick (CBX-25)"
+    assert speed(DEAD, 1) == 0 and math.isclose(speed(1, 1), V_FAST)
+    assert travel >= DEAD + 0.10, "the slowest speed is too close to the dead zone (CBX-21)"
+    assert step <= V_SLOW / 20, "the slowest speed has fewer than 20 steps (CBX-20)"
+
+
+# --- Link timing (LNK-10, LNK-11, LNK-21, CBX-13) ---------------------------------------------------------------
+MOVE_MS, TTL_MS = 40, 250          # repeat of a move command, and its lifetime
+STATUS_REST_MS, LOST_MS, UI_MS = 500, 1500, 100
+
+
+def check_timing():
+    print(f"move every {MOVE_MS} ms, lifetime {TTL_MS} ms: {TTL_MS // MOVE_MS - 1} lost in a row do no harm; "
+          f"at {V_FAST:.0f} deg/s the head runs on at most {V_FAST * TTL_MS / 1000:.0f} deg before it starts to brake")
+    assert TTL_MS // MOVE_MS - 1 >= 4
+    print(f"lost head: shown within {LOST_MS + UI_MS} ms, after {LOST_MS // STATUS_REST_MS} missed messages")
+    assert LOST_MS + UI_MS <= 2000 and LOST_MS // STATUS_REST_MS >= 3
+
+
+# --- Pins (CBX-40) ----------------------------------------------------------------------------------------------
+FREE = {1, 2, 15, 16, 17, 18, 38, 39, 40, 41, 42, 47, 48}   # on the header, no strap, not used on the board
+PINS = {"SPEED_ADC": 1, "STOP_N": 15, "KEY_INT_N": 16, "SDA_IO": 17, "SCL_IO": 18, "ENC_A": 38, "ENC_B": 39,
+        "ENC_SW_N": 40, "SDA_OLED": 41, "SCL_OLED": 42, "LED_DATA": 47, "STICK_SW_N": 48}
+
+
+def check_pins():
+    used = set(PINS.values())
+    print(f"pins: {len(used)} used of {len(FREE)} clean ones, spare {sorted(FREE - used)}")
+    assert used <= FREE and len(used) == len(PINS) and PINS["SPEED_ADC"] <= 10
+
+
+# --- Power (CBX-43) ---------------------------------------------------------------------------------------------
+LOAD_3V3 = {"ESP32-S3, WiFi sending [page]": 340, "W5500 [page]": 132, "OLED, all pixels on [schatting]": 300,
+            "15 key lights, capped in firmware": 130, "stick, ADC, expander [schatting]": 20}
+
+
+def check_power():
+    total = sum(LOAD_3V3.values())
+    at_5v = total * 3.3 / 5 / 0.9
+    print(f"power: {total} mA at 3.3 V, {at_5v:.0f} mA at 5 V with a converter of 90 % [schatting]")
+    assert at_5v <= 900, "over CBX-43"
+
+
+# --- Screen (CBX-41) --------------------------------------------------------------------------------------------
+def check_screen():
+    ms = 256 * 64 / 2 * 9 / 400e3 * 1000        # 4 bits a pixel, 9 clocks a byte
+    print(f"screen: a full picture takes {ms:.0f} ms at 400 kHz, so it has a bus of its own")
+    assert ms > MOVE_MS
+
+
+# --- Cost (CBX-44, CBX-45) --------------------------------------------------------------------------------------
+PARTS = [  # what, number, euro each including VAT, tag
+    ("Waveshare ESP32-S3-ETH", 1, 17.00, "[page]"), ("OLED 3.12 inch 256 x 64", 1, 16.50, "[page]"),
+    ("Joystick JH-D400X-R4", 1, 29.30, "[page]"), ("NeoKey socket breakout", 15, 2.30, "[page]"),
+    ("Silent switch", 15, 0.69, "[page]"), ("ADS1115 module", 1, 5.60, "[page]"),
+    ("MCP23017 module", 1, 7.90, "[page]"), ("Rotary encoder", 1, 0.75, "[page]"),
+    ("Potentiometer 10 k", 1, 0.80, "[page]"), ("Knob", 2, 0.75, "[page]"),
+    ("USB-C supply 5 V 2 A", 1, 5.90, "[page]"), ("Headers, plugs, wire", 1, 5.00, "[schatting]"),
+    ("Filament, inserts, screws, feet", 1, 9.00, "[schatting]")]
+POSTAGE = (20.0, 35.0)             # [schatting] four shops
+PCB = (8.0, 30.0)                  # [schatting] five bare 2-layer boards larger than 100 x 100 mm
+SMALL_PARTS, JOINTS = 1.50, 80     # [schatting] dollars and joints per board: resistors, capacitors, one diode
+EXPANDER = 1.72                    # [page] MCP23017-E/SO, C47023, when the chip replaces its module
+
+
+def order_eur(assembled):
+    """Low and high price of one JLC order of five boards. Low: the expander is a module; high: a chip, one Extended line."""
+    result = []
+    for i, chip in enumerate((0, 1)):
+        usd = (cost.SETUP + cost.STENCIL + (JOINTS + 28 * chip) * assembled * cost.PER_JOINT + chip * cost.EXTENDED_FEE
+               + (SMALL_PARTS + chip * EXPANDER) * assembled + PCB[i] + cost.SHIPPING[i])
+        result.append(usd * (1 + cost.VAT) * cost.USD_EUR + cost.IMPORT_EUR[i])
+    return result
+
+
+def check_cost():
+    for what, n, price, tag in PARTS:
+        print(f"  {n:2d} x {what:32s} {n * price:6.2f} {tag}")
+    parts = sum(n * price for _, n, price, _ in PARTS)
+    two, five = order_eur(2), order_eur(cost.BOARDS)
+    print(f"board order, five boards of which two assembled as Rev B was: EUR {two[0]:.0f} to {two[1]:.0f}; "
+          f"all five assembled: EUR {five[0]:.0f} to {five[1]:.0f}; limit proposed {cost.LIMIT_EUR:.0f}")
+    print(f"one controller: parts EUR {parts:.2f} and postage {POSTAGE[0]:.0f} to {POSTAGE[1]:.0f}: "
+          f"EUR {parts + POSTAGE[0]:.0f} to {parts + POSTAGE[1]:.0f}; "
+          f"with the whole board order EUR {parts + POSTAGE[0] + two[0]:.0f} to {parts + POSTAGE[1] + two[1]:.0f}")
+    assert two[1] <= cost.LIMIT_EUR
+
+
+if __name__ == "__main__":
+    for check in (check_speed, check_timing, check_pins, check_power, check_screen, check_cost):
+        check()
+    print("controller calc ok")
