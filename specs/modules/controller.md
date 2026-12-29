@@ -166,8 +166,8 @@ Heads have letters and presets have numbers, so "B, 3" cannot be misread.
 - **CBX-43 Power.** One USB-C plug feeds everything, at most 900 mA at 5 V; by calculation 676 mA with the key lights
   capped at 130 mA. The board adds a Schottky diode from VBUS to VSYS beside the module's own. The first power-up is
   current-limited. *Calc; owner measures.*
-- **CBX-44 Cost of the board.** One JLC order of five boards stays under the limit, **proposed: €100** with shipping
-  and tax, as COST-01. *Calc.*
+- **CBX-44 Cost of the board.** One JLC order of five boards costs at most **€100**, shipping and tax included, as
+  COST-01 (owner, 2026-12-29). *Calc.*
 - **CBX-45 Cost of one controller.** The estimate below is updated with the real prices before anything is bought.
   *Calc.*
 - **CBX-46 Levels.** Everything runs at 3.3 V, the key lights too, so no level shifter. A key's diode is in series
@@ -243,9 +243,11 @@ Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
 | USB-C supply 5 V 2 A | 1 | BerryBase 8012843 | €5.90 | 61 | 5 V 3 A, 45040, €11.90, 42 |
 | Headers, plugs, wire; filament, inserts, screws, feet | | | €14 `[schatting]` | | |
 
-The joystick has the thinnest supply: one shop with two pieces. It is the first part to buy for the bench, and the
-housing takes its sizes from the real part. Its sheet (2020-06-15): panel hole Ø41, four holes at 32.5 × 32.5 mm, 33.5
-mm deep below the panel, 300 000 movements. Adafruit's strip of four such sockets (NeoKey 1x4) was sold out at both
+**The owner already has a joystick** with three axes, bought on AliExpress for about €10 (chat, 2026-12-29). That one goes
+in his panel. Its type is not known, so until he measures it (panel hole, screw holes, depth, resistance, how far it
+returns to its centre) the sizes and the 1.5 % here are ASSUMED from the JH-D400X-R4, the one to buy for anybody else.
+Of that one a single shop had two pieces. Its sheet (2020-06-15): panel hole Ø41, four holes at 32.5 × 32.5 mm, 33.5 mm
+deep below the panel, 300 000 movements. Adafruit's strip of four such sockets (NeoKey 1x4) was sold out at both
 shops read, hence single sockets.
 
 ## Cost
@@ -258,6 +260,8 @@ shops read, hence single sockets.
 | the same with all five assembled | €49 | €101 |
 | One controller: parts €144.10 and postage from four shops | €164 | €179 |
 | The first controller with the whole board order | €208 | €270 |
+| The owner's own, with the joystick he has: parts €114.80 and postage | €135 | €150 |
+| the same with the whole board order | €179 | €240 |
 
 Low takes the expander as a module; high puts the chip on the board, one Extended line. The board's own small parts,
 the price of a bare board over 100 × 100 mm and all postage are `[schatting]`. The most expensive parts are the 15 key
@@ -267,6 +271,7 @@ numbers.
 
 ## Open, and where it goes
 
+- The owner's joystick measured: sizes, resistance, sweep and return to centre (CBX-06, CBX-22, CBX-25) → S5-04
 - Pad layout of the MCP23017 and ADS1115 modules: not in the shops' text, measured on the bench; it decides between
   module and chip → S5-04
 - Whether link-local addressing works in the chosen firmware stack beside DHCP (LNK-05) → S5-04

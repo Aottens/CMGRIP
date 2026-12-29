@@ -89,7 +89,7 @@ A new code base. The old firmware in `PTZ-head` is reference only.
   arrive together, and soft limits. Pure logic, tested on the host.
 - FW-03 Absolute position at boot when the encoder sits on the output axis; homing via a home input or stall otherwise.
   Which applies is configuration per axis.
-- FW-04 Presets: store and recall named positions, kept across power loss.
+- FW-04 Presets: store and recall positions by number, kept across power loss. No names (owner, 2026-12-29).
 - FW-05 Control sources run side by side behind one command interface: OSC first. VISCA over IP, ESP-NOW, Art-Net and sACN, and Pelco-D over IP follow. **[OPEN: order]**
 - FW-06 Feedback: position, state and faults to whoever controls the head.
 - FW-07 Safety: a watchdog stops motion on lost control, a failed sensor read, a driver fault or bad input voltage.

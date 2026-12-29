@@ -23,9 +23,8 @@ Rev A is under the git tag `rev-a`; `hardware/` now holds Rev B.
 **The first design is reference** (S1-41): base and pan on Ø174 (`mechanica/base/base-spec.md`, `specs/modules/pan.md`) and the tilt stage in form F174S (`specs/modules/tilt.md`) were modelled and blind reviewed eight times, never printed. Their calculations and ratios are kept (`specs/modules/head-v2.md`, "Kept from the first design"), their findings are rules (`specs/modules/pitfalls.md`); their layouts, build scripts and fit tests are not built on.
 
 **A controller is specified** (S5-01, 2026-12-29): `specs/modules/controller.md` for the desk panel and
-`specs/modules/head-link.md` for the OSC link that heads, panel and Companion share. Both wait for the owner's approval
-in the PR. Nothing is bought or built. After approval S5-02 (a simulated head on the Mac) and S5-03 (block models) need no
-hardware.
+`specs/modules/head-link.md` for the OSC link that heads, panel and Companion share. Merging its PR
+approves both. **It waits until the head is finished** (owner, 2026-12-29): the head comes first, slice 5 follows.
 
 The research phase goes on beside it: findings in `docs/research/README.md`. R-T1 and R-T2 can still overturn part choices
 (the sensor, the belt ratio).
@@ -53,8 +52,6 @@ written as a trial: `docs/briefs/S1-07.md` (run, with its report) and `docs/brie
 - none
 
 ## Owner decisions open
-- Controller: the limit per JLC order (proposed: €100, as COST-01); when buying and building starts (proposed: once pan and
-  tilt move); presets with numbers only, where FW-04 says "named" (`head-link.md`).
 - Tilt: what carries the camera in position L, if head v2 keeps it; proposed, not designed: an Arca rail of 118 mm or IDEA-06's cradle.
 - Confirm the phase of IDEA-06 (a machined cradle): after a loaded print.
 - The remaining **[OPEN]** lines in `specs/PRD.md`.

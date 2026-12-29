@@ -134,7 +134,7 @@ share, **calc** is `hardware/calc/controller.py`, **owner** is a run on real har
 
 - **LNK-50** Everything works with Companion's generic OSC module and no code of our own, as in the table below.
   *Owner, with Companion and the simulator.*
-- **LNK-51 No password.** Whoever is on the network can drive a head, as with any OSC device. So the link only moves,
+- **LNK-51 No password** (accepted by the owner, 2026-12-29). Whoever is on the network can drive a head, as with any OSC device. So the link only moves,
   stops, names and stores. It cannot change limits, network settings or firmware: those have their own, protected way
   in (FW-08, FW-09). *Host: the list of addresses is closed.*
 
@@ -153,7 +153,7 @@ lifetime: short is safer, but the button then stops while still held.
 
 | PRD | Served by |
 | --- | --- |
-| FW-04 presets kept over power loss | LNK-30, LNK-31, LNK-32. "Named" is not in version 1: presets have numbers, as the controller shows them |
+| FW-04 presets kept over power loss | LNK-30, LNK-31, LNK-32. Numbers only, no names (owner, 2026-12-29) |
 | FW-05 control sources side by side, OSC first | LNK-01, LNK-02, LNK-40, LNK-50 |
 | FW-06 feedback of position, state, faults | LNK-20, LNK-21, LNK-22 |
 | FW-07 stops on lost control or a fault | LNK-11, LNK-12, LNK-22, LNK-33 |

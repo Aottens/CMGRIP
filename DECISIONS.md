@@ -4,6 +4,22 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The controller follows the head
+
+**Decision:** The owner, in chat after reading the proposal of S5-01: nothing for the controller is bought or built before
+the head is finished ("die heeft prio, dit is het vervolg"); at most €100 per JLC order, as COST-01; presets have a number and
+no name; the link has no password. He already has a joystick with three axes, about €10 on AliExpress, and it goes
+in his panel.
+
+**Alternatives considered:** Starting once pan and tilt move, or with the simulator and block models now, as S5-01
+proposed. Names for presets, as FW-04 asked until today.
+
+**Reasoning:** One thing at a time, and the head is the thing. The price of no password: anybody on the same network can
+drive a head, but not reach its settings or firmware (LNK-51).
+
+**Reversal trigger:** the head's own firmware needs the simulator to test its link (S4-04): then S5-02 goes first. The
+joystick turns out not to fit CBX-22 or CBX-25 on the bench: then the JH-D400X-R4.
+
 ## 2026-12-29 — The head link: OSC in which every movement has a lifetime
 
 **Decision:** Heads, controller, simulator and Companion share one link, `specs/modules/head-link.md`: OSC over UDP on

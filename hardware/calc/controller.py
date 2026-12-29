@@ -113,10 +113,13 @@ def check_cost():
     parts = sum(n * price for _, n, price, _ in PARTS)
     two, five = order_eur(2), order_eur(cost.BOARDS)
     print(f"board order, five boards of which two assembled as Rev B was: EUR {two[0]:.0f} to {two[1]:.0f}; "
-          f"all five assembled: EUR {five[0]:.0f} to {five[1]:.0f}; limit proposed {cost.LIMIT_EUR:.0f}")
+          f"all five assembled: EUR {five[0]:.0f} to {five[1]:.0f}; limit {cost.LIMIT_EUR:.0f}")
     print(f"one controller: parts EUR {parts:.2f} and postage {POSTAGE[0]:.0f} to {POSTAGE[1]:.0f}: "
           f"EUR {parts + POSTAGE[0]:.0f} to {parts + POSTAGE[1]:.0f}; "
           f"with the whole board order EUR {parts + POSTAGE[0] + two[0]:.0f} to {parts + POSTAGE[1] + two[1]:.0f}")
+    own = parts - next(price for what, _, price, _ in PARTS if what.startswith("Joystick"))
+    print(f"the owner's, with the stick already in the house: parts EUR {own:.2f}: EUR {own + POSTAGE[0]:.0f} to {own + POSTAGE[1]:.0f}; "
+          f"with the whole board order EUR {own + POSTAGE[0] + two[0]:.0f} to {own + POSTAGE[1] + two[1]:.0f}")
     assert two[1] <= cost.LIMIT_EUR
 
 
