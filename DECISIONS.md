@@ -4,6 +4,25 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The controller's back: two close openings, no shared recess, and a foot with a straight front
+
+**Decision (S5-11):**
+1. USB-C and Ethernet each have an opening of their own in the flat rear wall, face flush within 0.3 mm, 0.3 mm of gap round it, middles at
+   one height. The owner turned the shared recess down ("niet chique").
+2. The USB-C breakout is the Pololu 3411 in place of the Adafruit 4090. It lies on a printed saddle; the wall is 0.8 mm round its
+   socket, thinned from the inside. The rear board stands 6 mm over the floor in place of 4, so a finger fits under the network plug.
+3. The foot's front stands straight, 8 mm behind the deck's edge, with the largest bevel along the bottom that fits (owner, 2026-12-29): 5.0 mm
+   at 45°. In the 3D design it leaned in by 15 mm, and the main board stuck 5.5 to 6.6 mm through it. The main board's lower edge and the
+   front screw's hole hold the bevel at 5.0.
+
+**Alternatives considered:** the Adafruit 4090: its socket sticks out 0.2 mm, so its board would show in the opening. One recess: turned down.
+For the front: keeping the lean needs a smaller main board (S5-10) or a higher deck.
+
+**Reasoning:** the calculation in `mechanica/controller/housing_geom.py` holds each number, and the 3D design is written from it without an overlap.
+
+**Reversal trigger:** the owner's network jack measures more than 13.5 mm high or 16.1 wide, the 0.8 mm wall shows from outside in a print, or
+the Pololu board cannot be bought.
+
 ## 2026-12-29 — The controller: an ordinary ESP32-WROOM board, and a rear board for USB-C and Ethernet
 
 **Decision (owner asked for it on PR #63; the owner approves by merging):** this overturns the ESP32 board and the connectors of

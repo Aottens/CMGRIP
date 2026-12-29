@@ -16,6 +16,7 @@ CORNER_R = 9.0
 BAND, LINE = 11.0, 2.0             # visible black edge, and the white line under it
 FOOT_IN = 8.0                      # the dark foot is set back this far at the front and the sides
 FOOT_IN_REAR = 2.0
+FOOT_BEVEL = 5.0                   # the foot's front stands straight; its lowest part leans in at 45 degrees, as large as fits (owner, 2026-12-29; CBX-78)
 
 PITCH_X, PITCH_Y = 19.05, 21.6     # key module 19.05 x 21.59 (controller-board.md), so rows are 21.6 apart
 CAP_X, CAP_Y, CAP_OUT = 17.0, 19.5, 3.5  # printed cap, and how far it stands out of the deck

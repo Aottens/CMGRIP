@@ -15,9 +15,10 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "calc")]
+sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "calc"), os.path.join(HERE, "..", "..", "mechanica", "controller")]
 import board_geom as g  # noqa: E402
 import controller as calc  # noqa: E402
+import housing_geom as housing  # noqa: E402
 import pcbnew  # noqa: E402
 
 PCB = os.path.join(HERE, "ptz-controller.kicad_pcb")
@@ -256,6 +257,13 @@ def cbb_26_drc(path=PCB):
         check(not d[part], f"CBB-26 DRC: {len(d[part])} {part.replace('_', ' ')} {kinds or ''}")
 
 
+def cbx_75_supports():
+    """The key supports push from below: no lead, via or hole may lie over one."""
+    near = [f"{r}.{p.GetNumber()}" for r, fp in FPS.items() for p in fp.Pads() if p.HasHole() for at in housing.REST
+            if math.dist(at, uv(p.GetPosition())) - max(p.GetSize(pcbnew.B_Cu).x, p.GetSize(pcbnew.B_Cu).y) / 2e6 < housing.REST_D / 2 + 0.5]
+    check(not near, f"CBX-75 no solder joint within 0.5 mm of the {len(housing.REST)} supports under the board" + (f": {near}" if near else ""))
+
+
 def cbb_15_price():
     size = (math.ceil(g.U1 - g.U0), math.ceil(g.V1 - g.V0))
     check(size == calc.PCB_SIZE, f"CBB-15 the price in calc/controller.py is for {calc.PCB_SIZE[0]} x {calc.PCB_SIZE[1]} mm")
@@ -284,7 +292,7 @@ if __name__ == "__main__":
         if not os.path.exists(path):
             sys.exit(f"controller layout RED: there is no {os.path.basename(path)}")
     load()
-    for n, f in sorted((n, f) for n, f in list(globals().items()) if n.startswith("cbb_")):
+    for n, f in sorted((n, f) for n, f in list(globals().items()) if n.startswith(("cbb_", "cbx_"))):
         f()
     print("\nrear board")
     load(REAR)

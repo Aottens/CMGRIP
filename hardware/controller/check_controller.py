@@ -176,12 +176,12 @@ def cbb_27_lead():
 
 
 def cbb_28_rear():
-    """WIZ850io datasheet V1.0 p5-6: GND GND MOSI SCLK SCNn INTn, GND 3.3V 3.3V NC RSTn MISO. Adafruit 4090, board file:
-    CC2 SBU1 D+ D- CC1 SBU2 VBUS GND, seen from above with the socket up."""
+    """WIZ850io datasheet V1.0 p5-6: GND GND MOSI SCLK SCNn INTn, GND 3.3V 3.3V NC RSTn MISO. Pololu 3411, its photo
+    and drawing: GND SBU2 SBU1 CC2 CC1 D+ D- VBUS, seen from above with the socket up."""
     d = {}
     setp(d, "A501", {1: "GND", 2: "GND", 3: "ETH_MOSI", 4: "ETH_SCK", 5: "ETH_CS_N", 6: "ETH_INT_N",
                      7: "GND", 8: "+3V3_ETH", 9: "+3V3_ETH", 10: None, 11: "ETH_RST_N", 12: "ETH_MISO"})
-    setp(d, "A502", {1: None, 2: None, 3: "USB_DP", 4: "USB_DN", 5: None, 6: None, 7: "VBUS", 8: "GND"})
+    setp(d, "A502", {1: "GND", 2: None, 3: None, 4: None, 5: None, 6: "USB_DP", 7: "USB_DN", 8: "VBUS"})
     setp(d, "J501", dict(enumerate(LEAD, 1)))
     setp(d, "J502", {1: "VBUS", 2: "GND"})
     setp(d, "J503", {1: "VBUS", 2: "USB_DN", 3: "USB_DP", 4: "GND"})     # the order of the wires in a USB lead: red, white, green, black

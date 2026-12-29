@@ -89,14 +89,16 @@ chip select, interrupt and reset. Soldered on its own pins, so that the jack sta
 | Name | GND | MOSI | SCLK | SCNn | INTn | GND | 3.3V | NC | RSTn | MISO |
 | Net | `GND` | `ETH_MOSI` | `ETH_SCK` | `ETH_CS_N` | `ETH_INT_N` | `GND` | `+3V3_ETH` | open | `ETH_RST_N` | `ETH_MISO` |
 
-**A502, on the rear board: Adafruit 4090, USB-C breakout** (Adafruit's board file, rev B, read 2026-12-29). 20.32 × 13.97 mm, one row of 8,
-two 2.5 mm holes. It has 5.1 kΩ on both CC pins, without which a USB-C charger gives nothing over a C-to-C cable; the cheaper breakout at
-TinyTronics (004263) does not have them. Any breakout with those two resistors can be wired to the same four pads.
+**A502, on the rear board: Pololu 3411, USB-C breakout usb07b** (Pololu's drawing of 30 July 2020 and its photo, read 2026-12-29). 20.3 × 12.7 mm,
+board 1.02 mm; the socket sticks out 1.0 mm over the edge, so its face can lie flush with a printed wall (CBX-70). The Adafruit 4090 of the first
+layout sticks out 0.2 mm and cannot. One row of 8, 1.27 mm from the rear edge; two 2.18 mm holes for M2. It has 5.1 kΩ on both CC
+pins, without which a USB-C charger gives nothing over a C-to-C cable; the cheaper breakout at TinyTronics (004263) does not have them. Pads
+seen from above with the socket up, from left to right:
 
 | Pad | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Name | CC2 | SBU1 | D+ | D− | CC1 | SBU2 | VBUS | GND |
-| Net | open | open | `USB_DP` | `USB_DN` | open | open | `VBUS` | `GND` |
+| Name | GND | SBU2 | SBU1 | CC2 | CC1 | D+ | D− | VBUS |
+| Net | `GND` | open | open | open | open | `USB_DP` | `USB_DN` | `VBUS` |
 
 **STOP and A302 to A315: Adafruit NeoKey socket breakout 4978** (Adafruit's board file in Adafruit-NeoKey-Breakout-PCB, read 2026-12-29).
 19.05 × 21.59 mm, corners R2.5; two rows of 5, 2.54 mm pitch, 17.78 mm apart, the switch in the middle between them. Seen from the
@@ -214,13 +216,13 @@ C301 sits at U301. The owner fits the rest; TinyTronics, read on its own pages o
 | J102, J501 | the same, 8-pin, 004257; its loose ends go into J501 | 1 | €1.20 | 100+ |
 | J101, J502 | JST-PH 2-pin, board part with its plug and cable | 1 | €0.60 `[schatting]` | to look up |
 | J503 | USB-A to angled micro-USB lead, cut: BerryBase MicoUSB90blk | 1 | €1.60 | 98 |
-| A502 | Adafruit 4090, BerryBase ADA4090; two M2 × 6 spacers with screws, and its pins straight through | 1 | €3.25 | **0 on 2026-12-29** |
+| A502 | Pololu 3411, exp-tech.de; on a printed saddle with four M2 × 6 pan head screws, pads 1, 6, 7 and 8 joined to the board by straight wire | 1 | €3.27 | 6, both from a search listing: the shop's page did not open |
 
 JST-XH and not the PH of Rev B: this set comes with its wires already crimped, and loose PH headers were hard to get for Rev B.
 
 ## The boards
 
-**Main board:** 128 × 93.9 mm, parallel to the key field and 25.84 mm under its top. **Rear board:** 51.4 × 34 mm, level, on 4 mm posts on the floor,
+**Main board:** 128 × 93.9 mm, parallel to the key field and 25.84 mm under its top. **Rear board:** 51.4 × 34 mm, level, on 6 mm posts on the floor,
 at X 33 to 84.4 and against the rear wall. `hardware/controller/board_geom.py` holds outlines, holes,
 heights and the modules' places, takes the controls from `mechanica/controller/panel_geom.py`, and checks CBB-18 to CBB-21.
 `hardware/controller/check_layout.py` checks both board files against both. Coordinates of the main board: u as the panel's X, v up the
@@ -231,7 +233,7 @@ slope; of the rear board: the panel's own X and Y.
 | CBB-17 | CBX-42 | The 14 keys of the field within 0.05 mm of their place, seen square to the 6° slope; outline, holes and the ESP32 board as in `board_geom.py` | layout |
 | CBB-18 | CBX-42 | Board, parts, modules and plugs at least 5.0 mm from the body of the stick, which is ASSUMED 40.4 mm wide | geometry, layout |
 | CBB-19 | CBX-42 | To the inside of a 2.4 mm wall: the board at least 1.5 mm, the front key modules 0.2 mm; every lead under the board at least 1.0 mm above a 2.4 mm floor | geometry, layout |
-| CBB-20 | CBX-05 | USB-C and Ethernet lie level and side by side: faces in one line just inside the rear wall, middles at most 2.0 mm apart in height. The rear board at least 1.0 mm from wall and main board, 15.0 mm from the stick for its wires; its modules at least 1.0 mm under knobs and STOP | geometry, layout |
+| CBB-20 | CBX-05, 70 | USB-C and Ethernet lie level and side by side: faces in one line, flush with the outside of the rear wall (0 to 0.3 mm behind it), middles at most 0.3 mm apart in height. The rear board at least 1.0 mm from wall and main board, 15.0 mm from the stick for its wires; its modules at least 1.0 mm under knobs and STOP | geometry, layout |
 | CBB-21 | CBX-42 | At least 1.0 mm between the bodies of knobs, screen and deck above, and the ESP32 board, its angled USB plug and all plugs with their wires below; parts under a module at most 3.0 mm high | geometry, layout |
 | CBB-22 | CBX-53 | Under the ESP32 board's antenna, and 5 mm beyond its end, no copper on either side, no part and no hole | layout |
 | CBB-23 | CBX-42 | All SMD on the top side; test points and JP301 not under a module; no pad, track or via within 3.5 mm of the middle of a mounting hole, on either board | layout |
@@ -243,8 +245,9 @@ slope; of the rear board: the panel's own X and Y.
 
 **Heights,** from the deck down: the cap stands 3.5 mm out; its roof (at least 1.5) and the switch (15.2, Cherry MX1A drawing) put the key
 module's face 13.2 mm deep; module 1.6, sockets 11.04 (8.5 and 2.54), board 1.6, leads 1.7. The front leads end 1.3 mm above the floor, so a
-taller socket does not fit. On the rear board, from the floor up: post 4.0, board 1.6; then the network module on its header (2.54) with a jack
-of 13.5, and the USB-C board on 6 mm spacers. Their middles come 0.3 mm apart in height.
+taller socket does not fit. On the rear board, from the floor up: post 6.0, board 1.6; then the network module on its header (2.54) with a jack
+of 13.5, and the USB-C board on a printed saddle of 8.25 mm, which brings both middles to 20.9 mm above the table. The post leaves 14.1 mm
+under the jack for a finger at the plug's clip.
 
 **Assumed until the parts are in the house** (S5-04): the row distance and length of the owner's ESP32 boards, the size of the angled micro-USB plug and which way
 it bends, height of the sockets and of the jack, thickness of module boards, and how deep pot, encoder and screen hang. Each is a named
@@ -252,10 +255,9 @@ number in `board_geom.py`.
 
 **The stick is ASSUMED.** The board keeps 6.3 mm from it, so a body up to 53 mm wide in the same place still clears the board.
 
-**For the housing (S5-06):** five 3.2 mm holes in the main board; the bosses come from above, between the modules, and are at most 7 mm thick. The front key rows stand
-up to 36 mm from the nearest hole, so the floor needs ribs under them. The front key modules leave 0.24 mm to the foot's wall: make that wall thinner there.
-The rear board has three 3.2 mm holes and rests on a post without a screw under its fourth corner, where the network module covers it. The
-rear wall needs an opening for each plug's own body.
+**In the housing** (CBX-70 to CBX-77, `mechanica/controller/housing_geom.py`): the bosses of the main board come from above, between the modules, and are at most
+7 mm thick; the floor carries a post under each hole and a support under each front key. The rear board has three 3.2 mm holes and rests on a post without a
+screw under its fourth corner. Two more holes of 2.6 mm hold the saddle under the USB-C board from below, with 0.3 mm of play to line it up with the wall.
 
 ## Open, and where it goes
 
@@ -263,6 +265,6 @@ rear wall needs an opening for each plug's own body.
 - The owner's joystick: separate or shared supply wires, and its resistance → S5-04
 - Sizes marked ASSUMED in `board_geom.py`, on the parts themselves → S5-04
 - The owner's ESP32 boards on the paper print: 30 pins, 25.4 mm between the rows → S5-04
-- The Adafruit 4090 was sold out at BerryBase; find a shop, or another breakout with the two resistors → S5-04
+- Price and stock of the Pololu 3411 on the shop's own page, before anything is bought → S5-04
 - Heat of U101 with the whole screen lit, by calculation up to 119 °C inside with little copper → S5-04, measured
-- Room at the rear for both plugs and a finger at the clip (CBX-05) → S5-06
+- Height of the owner's network jack and width of a network plug's boot, both ASSUMED, set the opening and the finger's room → S5-04

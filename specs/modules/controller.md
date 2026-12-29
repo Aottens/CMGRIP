@@ -70,9 +70,9 @@ Heads have letters and presets have numbers, so "B, 3" cannot be misread.
 - **CBX-04 Printable.** No part is over 220 × 220 mm on the bed. A shell may be split and joined where that prints
   or builds better (owner, 2026-12-29); a seam in sight follows an edge or the fold. Roofs lean at 45° instead of bridging, and no visible
   face rests on supports. *Geometry; owner's print.*
-- **CBX-05 At the back.** USB-C and the Ethernet jack come out at the rear, level and side by side (owner, 2026-12-29), from a small
-  board of their own, in one recess with a 45° roof. Room for each mating plug and for a finger on the Ethernet clip is a
-  numbered minimum in the housing's spec. *Geometry.*
+- **CBX-05 At the back.** USB-C and the Ethernet jack come out at the rear, level and side by side, each in a close opening of
+  its own in the flat rear wall, with its face flush with that wall: no shared recess (owner, 2026-12-29). They sit on a small
+  board of their own. Numbers: CBX-70 to CBX-73. *Geometry; owner's print.*
 - **CBX-06 It stays put.** Full force on the stick (260 gf, joystick's sheet) neither tips nor slides the panel on a
   smooth table. The housing's spec sets weight, feet and stance by calculation. *Calculation in the housing task;
   owner.*
@@ -85,7 +85,8 @@ middle, Y away from the user, Z up from the table; positions are where a control
 
 - Outside 218 × 128.4 mm; 31.5 mm high in front, 40.7 at the fold, 55.5 at the rear; about 92 with the stick `[schatting]`.
 - The key field slopes 6°, the screen side behind the fold 20°. Corners R9, edge 11 mm high, white line 2 mm.
-- The foot is set back 8 mm in front and at the sides, 2 mm at the rear.
+- The foot is set back 8 mm in front and at the sides, 2 mm at the rear. Its front stands straight, with a bevel of 5.0 mm at 45° along
+  the bottom, so the panel still seems to float: the largest that fits (owner, 2026-12-29; CBX-78).
 
 | Control | X | Y | On |
 | --- | --- | --- | --- |
@@ -99,6 +100,32 @@ middle, Y away from the user, Z up from the table; positions are where a control
 
 Preset rows are 21.6 mm apart, because the key module is 21.59 mm deep. The stick is ASSUMED to be a JH-D400X-R4 until
 the owner's own is measured (S5-04): a deeper one raises the deck, since 2.9 mm is left for the floor under it.
+
+### Housing
+
+`mechanica/controller/housing_geom.py` checks these; it takes its numbers from `panel_geom.py` and `hardware/controller/board_geom.py`.
+The 3D design is written from the same numbers by `mechanica/controller/design_3d.py`.
+
+- **CBX-70 Flush and even.** Each connector's face lies 0 to 0.3 mm behind the outside of the rear wall, with an even gap of 0.2 to
+  0.4 mm round it, and both middles are at one height within 0.3 mm. From behind no screw or module shows; a connector's own
+  board stays behind the wall, the USB-C one at least 0.2 mm behind the thin part of it. *Geometry; owner's print.*
+- **CBX-71 Room for both plugs.** The largest USB-C plug (12.35 × 6.5 mm) and a network plug with its boot (16 mm wide, ASSUMED) go
+  in fully side by side: at least 5.0 mm between them, 3.0 mm to the table and 3.0 mm to the deck's edge. *Geometry; owner.*
+- **CBX-72 A finger at the clip.** At least 14.0 mm free under the network jack, down to the table, for the finger that presses the plug's clip.
+  *Geometry; owner's print.*
+- **CBX-73 Walls round the openings.** At least 0.8 mm (two printed lines) round the USB-C socket, thinned from the inside only and under a 45°
+  roof; the full 2.4 mm elsewhere, at least 3.0 mm wide between both openings. *Geometry.*
+- **CBX-74 Front keys clear of the wall.** At least 0.5 mm, as printed, between the front key modules and the foot's wall. The wall is thinner there from
+  the inside, never under 2.0 mm. *Geometry; owner's print.*
+- **CBX-75 Keys do not sag.** The middle of each front key is at most 5.0 mm, of any key at most 20.0 mm, from a support or screw post under the board.
+  Supports end 0.2 mm under the board and touch no solder joint. *Geometry, layout.*
+- **CBX-76 Fastened from below.** A post under each of the eight board holes and under the rear board's fourth corner, clear of every pin by 0.5 mm. Every screw
+  goes in from the underside; the leads to the main board are clamped on the rear board, so a pull does not reach the solder.
+  *Geometry; the 3D design.*
+- **CBX-77 Nothing overlaps.** The 3D design holds both boards with every module, plug and lead at its place in `board_geom.py`, and its
+  overlap check between all parts finds nothing. *The 3D design's own check.*
+- **CBX-78 The bevel at the foot's front.** As large as fits: between the inside of its 2.4 mm wall and the main board's lower edge at least 1.0 mm, and
+  the front keys' leads at least 0.5 mm; at least 0.8 mm of flat underside left between the bevel and the front screw's hole. *Geometry.*
 
 ### Use and heads
 
@@ -254,7 +281,7 @@ Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
 | --- | --- | --- | --- | --- | --- |
 | ESP32-WROOM-32 devkit, 30 pins | 1 | TinyTronics 001443 | €9.00 | 1000+ | the fallback above; the owner has three |
 | W5500 network module, WIZ850io kind | 1 | TinyTronics 001759 | €9.00 | 50+ | WIZnet's own WIZ850io, as on Rev B |
-| USB-C breakout with 5.1 kΩ on both CC pins, Adafruit 4090 | 1 | BerryBase ADA4090 | €3.25 | **0** | any breakout with those two resistors |
+| USB-C breakout with 5.1 kΩ on both CC pins, Pololu 3411 | 1 | exp-tech.de | €3.27 `[search listing]` | 6 `[search listing]` | none found whose socket also sticks out 1 mm; Adafruit 4090 (0.2 mm) was at 0 |
 | USB-A to angled micro-USB lead, to cut | 1 | BerryBase MicoUSB90blk | €1.60 | 98 | any angled micro-USB lead with data wires |
 | Joystick JH-D400X-R4, 3 × 10 kΩ and button | 1 | plexishop.it | €29.30 | 2, more in 4 to 7 days | APEM HF-33S10, Hall sensor, Mouser, €211.09 without VAT, 6 |
 | OLED 3.12", 256 × 64, white, SSD1362, I2C, 100 × 30 mm | 1 | TinyTronics 005279 | €16.50 | 50+ | OLED 2.08", 256 × 64, SH1122, 004964, €12.50, 50+ (narrower than four keys) |
@@ -285,9 +312,9 @@ shops read, hence single sockets.
 | --- | --- | --- |
 | JLC order, five main boards of which two assembled, and five bare rear boards | €55 | €78 |
 | the same with all five assembled | €67 | €89 |
-| One controller: parts €152.35 and postage from four shops | €172 | €187 |
+| One controller: parts €152.37 and postage from four shops | €172 | €187 |
 | The first controller with the whole board order | €228 | €265 |
-| The owner's own, with the joystick and an ESP32 board from the house: parts €114.05 and postage | €134 | €149 |
+| The owner's own, with the joystick and an ESP32 board from the house: parts €114.07 and postage | €134 | €149 |
 | the same with the whole board order | €189 | €227 |
 
 The order is counted from the schematic's own parts list (`hardware/controller/bom.csv`, S5-05): 12 lines, one of them Extended.

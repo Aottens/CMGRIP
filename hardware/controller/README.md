@@ -18,7 +18,8 @@ The boards are the other way round: each `.kicad_pcb` is the truth and no script
    Freerouting, `ground` for the ground vias, `paper` for `print-1op1.pdf`. Its first lines show how, also for the rear board.
 3. `check_layout.py`, also with KiCad's Python: both boards against the form, the spec and the schematics, and DRC.
 
-`board-in-panel.png` shows both boards in the panel, and the rear side, drawn from the numbers of `board_geom.py`.
+`board-in-panel.png` shows the 3D design: top, back, inside and two sections. `mechanica/controller/design_3d.py` writes it from both
+board files; run that again after a change of a board.
 
 The GPIO of each net is in `PINS` in `hardware/calc/controller.py`, nowhere else. `jlc_parts.json` holds JLC's prices and stock as
 read on 2026-12-29; delete it to read them again.

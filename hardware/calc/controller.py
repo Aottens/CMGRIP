@@ -122,7 +122,7 @@ def check_screen():
 # --- Cost (CBX-44, CBX-45) --------------------------------------------------------------------------------------
 PARTS = [  # what, number, euro each including VAT, tag
     ("ESP32-WROOM-32 devkit, 30 pins", 1, 9.00, "[page]"), ("W5500 module, WIZ850io kind", 1, 9.00, "[page]"),
-    ("USB-C breakout ADA4090", 1, 3.25, "[page]"), ("Micro-USB lead, angled, to cut", 1, 1.60, "[page]"), ("OLED 3.12 inch 256 x 64", 1, 16.50, "[page]"),
+    ("USB-C breakout Pololu 3411", 1, 3.27, "[schatting]"), ("Micro-USB lead, angled, to cut", 1, 1.60, "[page]"), ("OLED 3.12 inch 256 x 64", 1, 16.50, "[page]"),
     ("Joystick JH-D400X-R4", 1, 29.30, "[page]"), ("NeoKey socket breakout", 15, 2.30, "[page]"),
     ("Silent switch", 15, 0.69, "[page]"), ("ADS1115 module", 1, 5.60, "[page]"),
     ("Rotary encoder", 1, 0.75, "[page]"),

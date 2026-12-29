@@ -112,7 +112,7 @@
 				)
 			)
 		)
-		(symbol "controller:USB_C_Adafruit_4090"
+		(symbol "controller:USB_C_Pololu_3411"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -125,7 +125,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "USB_C_Adafruit_4090"
+			(property "Value" "USB_C_Pololu_3411"
 				(at -7.62 -13.97 0)
 				(effects
 					(font
@@ -161,7 +161,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "USB_C_Adafruit_4090_0_1"
+			(symbol "USB_C_Pololu_3411_0_1"
 				(rectangle
 					(start -7.62 10.16)
 					(end 7.62 -12.7)
@@ -174,11 +174,11 @@
 					)
 				)
 			)
-			(symbol "USB_C_Adafruit_4090_1_1"
+			(symbol "USB_C_Pololu_3411_1_1"
 				(pin passive line
 					(at -10.16 7.62 0)
 					(length 2.54)
-					(name "CC2"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -196,7 +196,7 @@
 				(pin passive line
 					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "SBU1"
+					(name "SBU2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -214,7 +214,7 @@
 				(pin passive line
 					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "D+"
+					(name "SBU1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -232,7 +232,7 @@
 				(pin passive line
 					(at -10.16 0 0)
 					(length 2.54)
-					(name "D-"
+					(name "CC2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -268,7 +268,7 @@
 				(pin passive line
 					(at -10.16 -5.08 0)
 					(length 2.54)
-					(name "SBU2"
+					(name "D+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -286,7 +286,7 @@
 				(pin passive line
 					(at -10.16 -7.62 0)
 					(length 2.54)
-					(name "VBUS"
+					(name "D-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -304,7 +304,7 @@
 				(pin passive line
 					(at -10.16 -10.16 0)
 					(length 2.54)
-					(name "GND"
+					(name "VBUS"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1444,7 +1444,7 @@
 		)
 	)
 	(symbol
-		(lib_id "controller:USB_C_Adafruit_4090")
+		(lib_id "controller:USB_C_Pololu_3411")
 		(at 76.2 71.12 0)
 		(unit 1)
 		(body_style 1)
@@ -1465,7 +1465,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "USB-C breakout 4090"
+		(property "Value" "USB-C breakout 3411"
 			(at 68.58 85.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1476,7 +1476,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "controller:USB_C_Adafruit_4090"
+		(property "Footprint" "controller:USB_C_Pololu_3411"
 			(at 76.2 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1500,7 +1500,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Adafruit 4090 on two M2 x 6 spacers; it has 5.1k on both CC pins"
+		(property "Description" "Pololu 3411 on a printed saddle; it has 5.1k on both CC pins"
 			(at 76.2 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1569,85 +1569,85 @@
 			)
 		)
 	)
-	(no_connect
-		(at 66.04 63.5)
-		(uuid "3ad73298-1ce2-5af6-9a83-64031542bdbc")
+	(wire
+		(pts
+			(xy 66.04 63.5)
+			(xy 63.5 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76cffa87-a8c7-548f-8252-799d6099e104")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 63.5 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "9f1f42f3-f7c6-53f5-b7af-8a27876dcbdb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 63.5 63.5 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(no_connect
 		(at 66.04 66.04)
 		(uuid "e47a8abb-b4dd-5b87-9608-ef5be99c0681")
 	)
-	(wire
-		(pts
-			(xy 66.04 68.58)
-			(xy 63.5 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91c71a12-d952-5923-b09d-cefc41dd5b35")
+	(no_connect
+		(at 66.04 68.58)
+		(uuid "b0ef41a8-63da-595f-80be-081aae9ad096")
 	)
-	(global_label "USB_DP"
-		(shape passive)
-		(at 63.5 68.58 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "3fc859c7-c13c-5e81-89b2-a25462368eff")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.5 68.58 0)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 66.04 71.12)
-			(xy 63.5 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6bddc767-c8b4-5f24-8aab-75309d0268a1")
-	)
-	(global_label "USB_DN"
-		(shape passive)
-		(at 63.5 71.12 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "14a10ae5-e9c1-5a78-9b83-019cfe9a25b0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 63.5 71.12 0)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(hide yes)
-			)
-		)
+	(no_connect
+		(at 66.04 71.12)
+		(uuid "106ab11a-352a-5fdf-b14f-9d0ba3258b32")
 	)
 	(no_connect
 		(at 66.04 73.66)
 		(uuid "93088f5a-2486-5d68-b9c7-c2f25ef524f1")
 	)
-	(no_connect
-		(at 66.04 76.2)
-		(uuid "40347cd6-08cd-5dc2-ba77-24df8c4e9a55")
+	(wire
+		(pts
+			(xy 66.04 76.2)
+			(xy 63.5 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "076fe9d2-a62f-5204-99c5-492eca51b193")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 63.5 76.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "17cf53a6-4421-5dee-8828-c70adf9e75f6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 63.5 76.2 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -1660,7 +1660,7 @@
 		)
 		(uuid "1927d810-9427-5dd7-b021-fcc869f36c66")
 	)
-	(global_label "VBUS"
+	(global_label "USB_DN"
 		(shape passive)
 		(at 63.5 78.74 180)
 		(fields_autoplaced yes)
@@ -1692,7 +1692,7 @@
 		)
 		(uuid "0d7e86a5-8b15-5ef4-a8b6-04cb29c02154")
 	)
-	(global_label "GND"
+	(global_label "VBUS"
 		(shape passive)
 		(at 63.5 81.28 180)
 		(fields_autoplaced yes)

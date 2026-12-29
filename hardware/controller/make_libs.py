@@ -105,13 +105,14 @@ footprint("NeoKey_4978", "Socket for an Adafruit NeoKey socket breakout 4978, 2 
           [(-5.08, 8.89, 5.08, 8.89), (-5.08, -8.89, 5.08, -8.89)], (7.0, 8.89), (0, 0),
           marks=(-8.0, -9.4, 8.0, 9.4))       # inside: neighbours touch, and the front row reaches over the board's edge
 
-# --- Adafruit 4090, USB-C breakout: Adafruit's board file, rev B. 20.32 x 13.97 mm, one row of 8 at 2.54 mm, 2.54 mm from the edge
-# opposite the socket; two 2.5 mm holes 2.54 mm from the socket's edge, for M2 screws. Seen from above with the socket up (-y), pad 1 is left.
-pads = [tht(i + 1, i * P, 0) for i in range(8)] + [hole(1.27, -8.89, 2.2), hole(16.51, -8.89, 2.2)]
-body = (-1.27, -11.43, 19.05, 2.54)
-footprint("USB_C_Adafruit_4090", "Adafruit 4090 USB-C breakout on two M2 x 6 spacers, 1 x 8 pins: CC2 SBU1 D+ D- CC1 SBU2 VBUS GND; "
+# --- Pololu 3411, USB-C breakout usb07b: Pololu's drawing of 2020-07-30. 20.32 x 12.7 mm, one row of 8 at 2.54 mm, 1.27 mm from the edge
+# opposite the socket, which sticks out 0.99 mm. Seen from above with the socket up (-y), pad 1 is left. It lies on a printed saddle,
+# held from below by two M2 screws through 2.6 mm holes, which leave 0.3 mm to line it up with the wall.
+pads = [tht(i + 1, i * P, 0) for i in range(8)] + [hole(1.27, -4.6, 2.6), hole(16.51, -4.6, 2.6)]
+body = (-1.27, -12.42, 19.05, 1.27)
+footprint("USB_C_Pololu_3411", "Pololu 3411 USB-C breakout (usb07b) on a printed saddle, 1 x 8 pins: GND SBU2 SBU1 CC2 CC1 D+ D- VBUS; "
           "the socket opens away from the pins", body, pads, [(0, 0, 7 * P, 0)], (-1.9, 0), (8.89, -4.0),
-          rect(4.42, -11.43, 13.36, -4.08, "F.Fab", 0.1), marks=(-1.27, -10.1, 19.05, 2.54))
+          rect(4.42, -12.42, 13.36, -5.12, "F.Fab", 0.1), marks=(-1.27, -8.5, 19.05, 1.27))
 
 # --- wires soldered to the board, each first through a hole beside its pad, so a pull does not reach the solder
 for n in (2, 4, 8):
