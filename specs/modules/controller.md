@@ -278,7 +278,7 @@ Prices include VAT unless noted; read on the shop's own page on 2026-12-29.
 | --- | --- | --- | --- | --- | --- |
 | ESP32-WROOM-32 devkit, 30 pins | 1 | TinyTronics 001443 | €9.00 | 1000+ | the fallback above; the owner has three |
 | W5500 network module, WIZ850io kind | 1 | TinyTronics 001759 | €9.00 | 50+ | WIZnet's own WIZ850io, as on Rev B |
-| USB-C breakout with 5.1 kΩ on both CC pins, Adafruit 4090 | 1 | BerryBase ADA4090 | €3.25 | **0** | any breakout with those two resistors |
+| USB-C breakout with 5.1 kΩ on both CC pins, Pololu 3411 | 1 | exp-tech.de | €3.27 `[search listing]` | 6 `[search listing]` | none found whose socket also sticks out 1 mm; Adafruit 4090 (0.2 mm) was at 0 |
 | USB-A to angled micro-USB lead, to cut | 1 | BerryBase MicoUSB90blk | €1.60 | 98 | any angled micro-USB lead with data wires |
 | Joystick JH-D400X-R4, 3 × 10 kΩ and button | 1 | plexishop.it | €29.30 | 2, more in 4 to 7 days | APEM HF-33S10, Hall sensor, Mouser, €211.09 without VAT, 6 |
 | OLED 3.12", 256 × 64, white, SSD1362, I2C, 100 × 30 mm | 1 | TinyTronics 005279 | €16.50 | 50+ | OLED 2.08", 256 × 64, SH1122, 004964, €12.50, 50+ (narrower than four keys) |
@@ -309,9 +309,9 @@ shops read, hence single sockets.
 | --- | --- | --- |
 | JLC order, five main boards of which two assembled, and five bare rear boards | €55 | €78 |
 | the same with all five assembled | €67 | €89 |
-| One controller: parts €152.35 and postage from four shops | €172 | €187 |
+| One controller: parts €152.37 and postage from four shops | €172 | €187 |
 | The first controller with the whole board order | €228 | €265 |
-| The owner's own, with the joystick and an ESP32 board from the house: parts €114.05 and postage | €134 | €149 |
+| The owner's own, with the joystick and an ESP32 board from the house: parts €114.07 and postage | €134 | €149 |
 | the same with the whole board order | €189 | €227 |
 
 The order is counted from the schematic's own parts list (`hardware/controller/bom.csv`, S5-05): 12 lines, one of them Extended.

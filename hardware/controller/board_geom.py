@@ -48,7 +48,8 @@ WALL, FLOOR = 2.4, panel.FLOOR_MIN
 DECK_T = 2.5                        # [ASSUMED]
 IN_X = panel.WIDTH / 2 - panel.FOOT_IN - WALL
 IN_FRONT = panel.FRONT_Y + panel.FOOT_IN + WALL
-IN_REAR = panel.REAR_Y - panel.FOOT_IN_REAR - WALL
+OUT_REAR = panel.REAR_Y - panel.FOOT_IN_REAR
+IN_REAR = OUT_REAR - WALL
 STICK = (panel.FIELD["stick"][0], panel.FIELD["stick"][1] / C)      # middle of the stick's body on the board
 # body under the deck: half its width, half its length along the slope, and its depth from the deck's top with solder lugs or
 # wires; the largest candidate of each [ASSUMED]
@@ -60,18 +61,20 @@ PLUG_UP = 15.0                      # JST-XH: 9.8 mm with its plug on (JST's she
 # --- the rear board: bare, soldered by hand, level on the floor behind the stick
 R_U0, R_U1, R_V0, R_V1 = 33.0, 84.4, 21.0, 55.0
 R_HOLES = [(36.2, 24.1), (81.2, 24.1), (81.2, 51.8)]              # 3.2 mm; the fourth corner lies under the Ethernet module and rests on a post
-POST = 4.0                          # of the housing, under it
-FACE_V = 55.8                       # both connectors end here, side by side
+POST = 6.0                          # of the housing, under it: a finger fits under the network jack (CBX-72)
+FACE_V = 58.3                       # both connectors end here, 0.1 mm behind the outside of the rear wall (CBX-70)
 ETH_U, ETH_W, ETH_L, ETH_OVER = 45.2, 23.0, 25.0, 2.7             # WIZ850io, WIZnet's datasheet p10: the jack sticks out over its board
 ETH_JACK, ETH_JACK_W = 13.5, 16.1    # height of the jack [ASSUMED], and its width, same page
 HEADER = 2.54                       # plastic of the header the Ethernet module is soldered on
-USBC_U, USBC_W, USBC_L, USBC_H = 67.4, 20.32, 13.97, 3.2          # Adafruit 4090, its board file; height of a USB-C socket
-USBC_T, USBC_OVER, USBC_WIDE = 1.6, 0.2, 8.94
-USBC_POST = 6.0                     # M2 x 6 spacers under it bring its middle level with the jack's
-SCREW = 2.0                         # head of an M2 screw
+USBC_U, USBC_W, USBC_L, USBC_OVER = 67.4, 20.32, 12.7, 0.99       # Pololu 3411 (usb07b), its drawing: the socket sticks out over its board
+USBC_T, USBC_H, USBC_WIDE = 1.02, 3.25, 8.94                      # its board, and height and width of its socket
+USBC_HOLE = (7.62, 2.54)            # its two M2 holes: from the middle, and from its front edge
+SADDLE_V = 50.48                    # two M2 screws from below through the rear board into the printed saddle that carries it
+SCREW = 1.6                         # head of an M2 pan head screw, ISO 7045
+USBC_POST = HEADER + MODULE_T + (ETH_JACK - USBC_H) / 2 - USBC_T    # height of that saddle: brings both middles level
 
 MIN = dict(stick=5.0, edge=1.5, module=0.2, floor=1.0, body=1.0, boards=1.0, wires=15.0)     # CBB-18 to CBB-21
-LEVEL = 2.0                         # CBB-20: most difference in height between the middles of the two connectors
+LEVEL = 0.3                         # CBB-20: most difference in height between the middles of the two connectors
 
 
 def world(v, d):
@@ -149,15 +152,15 @@ def connector(name):
 
 def rear_rooms():
     eth, usb = connector("ETH")[2], connector("USBC")[2]                    # upper face of each module's board
-    out = {"CBB-20 both connectors inside the rear wall": (IN_REAR - FACE_V, 0.0),
+    out = {"CBB-20 both faces inside the rear wall's outside": (OUT_REAR - FACE_V, 0.0),
            "CBB-20 rear board to the rear wall": (IN_REAR - R_V1, MIN["boards"]),
            "CBB-20 rear board to the main board": (R_U0 - U1, MIN["boards"]),
            "CBB-20 rear board to the stick's body, for the wires": (R_V0 - panel.FIELD["stick"][1] - panel.STICK_BODY / 2, MIN["wires"]),
            "CBB-20 leads of the rear board to the floor": (POST - TAIL, MIN["floor"]),
-           "CBB-20 middles of the two connectors, of 2.0 mm at most": (LEVEL - abs(eth + ETH_JACK / 2 - usb - USBC_H / 2), 0.0)}
+           f"CBB-20 left of the {LEVEL} mm between the two middles in height": (LEVEL - abs(eth + ETH_JACK / 2 - usb - USBC_H / 2), 0.0)}
     boxes = {"Ethernet jack": (ETH_U - ETH_W / 2, ETH_U + ETH_W / 2, FACE_V - ETH_L - ETH_OVER, FACE_V, eth + ETH_JACK),
-             "USB-C socket": (USBC_U - 4.5, USBC_U + 4.5, FACE_V - 7.4, FACE_V, usb + USBC_H),
-             "USB-C board": (USBC_U - USBC_W / 2, USBC_U + USBC_W / 2, FACE_V - USBC_L, FACE_V, usb + SCREW)}
+             "USB-C socket": (USBC_U - 4.5, USBC_U + 4.5, FACE_V - 7.3, FACE_V, usb + USBC_H),
+             "USB-C board": (USBC_U - USBC_W / 2, USBC_U + USBC_W / 2, FACE_V - USBC_OVER - USBC_L, FACE_V - USBC_OVER, usb + SCREW)}
     for what, (u0, u1, v0, v1, z) in boxes.items():
         for name in BODIES:
             low = body_z(name, u0, u1, v0, v1)

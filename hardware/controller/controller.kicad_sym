@@ -888,7 +888,7 @@
 			)
 		)
 	)
-	(symbol "USB_C_Adafruit_4090"
+	(symbol "USB_C_Pololu_3411"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -901,7 +901,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "USB_C_Adafruit_4090"
+		(property "Value" "USB_C_Pololu_3411"
 			(at -7.62 -13.97 0)
 			(effects
 				(font
@@ -937,7 +937,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "USB_C_Adafruit_4090_0_1"
+		(symbol "USB_C_Pololu_3411_0_1"
 			(rectangle
 				(start -7.62 10.16)
 				(end 7.62 -12.7)
@@ -950,11 +950,11 @@
 				)
 			)
 		)
-		(symbol "USB_C_Adafruit_4090_1_1"
+		(symbol "USB_C_Pololu_3411_1_1"
 			(pin passive line
 				(at -10.16 7.62 0)
 				(length 2.54)
-				(name "CC2"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -972,7 +972,7 @@
 			(pin passive line
 				(at -10.16 5.08 0)
 				(length 2.54)
-				(name "SBU1"
+				(name "SBU2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -990,7 +990,7 @@
 			(pin passive line
 				(at -10.16 2.54 0)
 				(length 2.54)
-				(name "D+"
+				(name "SBU1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1008,7 +1008,7 @@
 			(pin passive line
 				(at -10.16 0 0)
 				(length 2.54)
-				(name "D-"
+				(name "CC2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1044,7 +1044,7 @@
 			(pin passive line
 				(at -10.16 -5.08 0)
 				(length 2.54)
-				(name "SBU2"
+				(name "D+"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1062,7 +1062,7 @@
 			(pin passive line
 				(at -10.16 -7.62 0)
 				(length 2.54)
-				(name "VBUS"
+				(name "D-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1080,7 +1080,7 @@
 			(pin passive line
 				(at -10.16 -10.16 0)
 				(length 2.54)
-				(name "GND"
+				(name "VBUS"
 					(effects
 						(font
 							(size 1.27 1.27)

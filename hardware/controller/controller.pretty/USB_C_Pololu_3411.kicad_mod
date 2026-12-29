@@ -1,8 +1,8 @@
-(footprint "USB_C_Adafruit_4090"
+(footprint "USB_C_Pololu_3411"
 	(version 20241229)
 	(generator "make_libs")
 	(layer "F.Cu")
-	(descr "Adafruit 4090 USB-C breakout on two M2 x 6 spacers, 1 x 8 pins: CC2 SBU1 D+ D- CC1 SBU2 VBUS GND; the socket opens away from the pins")
+	(descr "Pololu 3411 USB-C breakout (usb07b) on a printed saddle, 1 x 8 pins: GND SBU2 SBU1 CC2 CC1 D+ D- VBUS; the socket opens away from the pins")
 	(property "Reference" "REF**"
 		(at 8.89 -4 0)
 		(layer "F.SilkS")
@@ -13,8 +13,8 @@
 			)
 		)
 	)
-	(property "Value" "USB_C_Adafruit_4090"
-		(at 8.89 3.54 0)
+	(property "Value" "USB_C_Pololu_3411"
+		(at 8.89 2.27 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -47,8 +47,8 @@
 	)
 	(attr through_hole)
 	(fp_line
-		(start -1.27 -11.43)
-		(end 19.05 -11.43)
+		(start -1.27 -12.42)
+		(end 19.05 -12.42)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -56,8 +56,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 19.05 -11.43)
-		(end 19.05 2.54)
+		(start 19.05 -12.42)
+		(end 19.05 1.27)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -65,8 +65,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 19.05 2.54)
-		(end -1.27 2.54)
+		(start 19.05 1.27)
+		(end -1.27 1.27)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -74,8 +74,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.27 2.54)
-		(end -1.27 -11.43)
+		(start -1.27 1.27)
+		(end -1.27 -12.42)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -83,8 +83,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.27 -10.1)
-		(end 0.23 -10.1)
+		(start -1.27 -8.5)
+		(end 0.23 -8.5)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -92,8 +92,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.27 -10.1)
-		(end -1.27 -8.6)
+		(start -1.27 -8.5)
+		(end -1.27 -7)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -101,8 +101,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 19.05 -10.1)
-		(end 17.55 -10.1)
+		(start 19.05 -8.5)
+		(end 17.55 -8.5)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -110,8 +110,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 19.05 -10.1)
-		(end 19.05 -8.6)
+		(start 19.05 -8.5)
+		(end 19.05 -7)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -119,8 +119,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 19.05 2.54)
-		(end 17.55 2.54)
+		(start 19.05 1.27)
+		(end 17.55 1.27)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -128,8 +128,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 19.05 2.54)
-		(end 19.05 1.04)
+		(start 19.05 1.27)
+		(end 19.05 -0.23)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -137,8 +137,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.27 2.54)
-		(end 0.23 2.54)
+		(start -1.27 1.27)
+		(end 0.23 1.27)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -146,8 +146,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.27 2.54)
-		(end -1.27 1.04)
+		(start -1.27 1.27)
+		(end -1.27 -0.23)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -201,8 +201,8 @@
 		(layer "F.CrtYd")
 	)
 	(fp_line
-		(start 4.42 -11.43)
-		(end 13.36 -11.43)
+		(start 4.42 -12.42)
+		(end 13.36 -12.42)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -210,8 +210,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 13.36 -11.43)
-		(end 13.36 -4.08)
+		(start 13.36 -12.42)
+		(end 13.36 -5.12)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -219,8 +219,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 13.36 -4.08)
-		(end 4.42 -4.08)
+		(start 13.36 -5.12)
+		(end 4.42 -5.12)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -228,8 +228,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 4.42 -4.08)
-		(end 4.42 -11.43)
+		(start 4.42 -5.12)
+		(end 4.42 -12.42)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -285,15 +285,15 @@
 		(layers "*.Cu" "*.Mask")
 	)
 	(pad "" np_thru_hole circle
-		(at 1.27 -8.89)
-		(size 2.2 2.2)
-		(drill 2.2)
+		(at 1.27 -4.6)
+		(size 2.6 2.6)
+		(drill 2.6)
 		(layers "*.Cu" "*.Mask")
 	)
 	(pad "" np_thru_hole circle
-		(at 16.51 -8.89)
-		(size 2.2 2.2)
-		(drill 2.2)
+		(at 16.51 -4.6)
+		(size 2.6 2.6)
+		(drill 2.6)
 		(layers "*.Cu" "*.Mask")
 	)
 	(embedded_fonts no)

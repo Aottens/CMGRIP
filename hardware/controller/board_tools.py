@@ -50,10 +50,13 @@ def sync(board):
         for key, value in comp["fields"].items():
             if key != "Footprint" and (not fp.HasField(key) or fp.GetFieldText(key) != value):
                 fp.SetField(key, value)
-                fp.GetFieldByName(key).SetVisible(False)
+                fp.GetField(key).SetVisible(False)
         for pad in fp.Pads():
             want = pins.get((ref, pad.GetNumber()), "")
             if pad.GetNetname() != want:
+                if not nets.has_key(want):      # an open pin that was renamed
+                    board.Add(pcbnew.NETINFO_ITEM(board, want))
+                    nets = board.GetNetsByName()
                 pad.SetNet(nets[want])
                 changed += 1
     save(board)

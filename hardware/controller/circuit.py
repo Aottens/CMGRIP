@@ -80,7 +80,7 @@ RIGHT = "VIN GND GPIO13 GPIO12 GPIO14 GPIO27 GPIO26 GPIO25 GPIO33 GPIO32 GPIO35 
 ESP = own("ESP32_DevKit_30pin", [(i + 1, n, P) for i, n in enumerate(LEFT)], [(30 - i, n, P) for i, n in enumerate(RIGHT)], "A")
 WIZ = own("WIZ850io", [(i + 1, n, P) for i, n in enumerate("GND GND MOSI SCLK SCNn INTn".split())],
           [(i + 7, n, P) for i, n in enumerate("GND 3.3V 3.3V NC RSTn MISO".split())], "A")
-USBC = own("USB_C_Adafruit_4090", [(i + 1, n, P) for i, n in enumerate("CC2 SBU1 D+ D- CC1 SBU2 VBUS GND".split())], [], "A")
+USBC = own("USB_C_Pololu_3411", [(i + 1, n, P) for i, n in enumerate("GND SBU2 SBU1 CC2 CC1 D+ D- VBUS".split())], [], "A")
 J_USB = plug("USB_LEAD", ["VBUS", "D-", "D+", "GND"])
 ADS = own("ADS1115_Module", [(i + 1, n, P) for i, n in enumerate("VDD GND SCL SDA ADDR ALRT A0 A1 A2 A3".split())], [], "A")
 KEY_PADS = ["VDD", "GND", "DIN", "SW", "K"]
@@ -202,8 +202,8 @@ c.title, c.rev, c.date = "PTZ controller rear board", "A", "2026-12-29"
 sh = c.sheet("ctl_rear", "ctl_rear")
 add("A501", "WIZ850io", WIZ, "ptz:WIZ850io", sh, what="W5500 Ethernet module, soldered on its own pins",
     nets=("GND", "GND", "ETH_MOSI", "ETH_SCK", "ETH_CS_N", "ETH_INT_N", "GND", "+3V3_ETH", "+3V3_ETH", None, "ETH_RST_N", "ETH_MISO"))
-add("A502", "USB-C breakout 4090", USBC, "controller:USB_C_Adafruit_4090", sh, what="Adafruit 4090 on two M2 x 6 spacers; it has 5.1k on both CC pins",
-    nets=(None, None, "USB_DP", "USB_DN", None, None, "VBUS", "GND"))
+add("A502", "USB-C breakout 3411", USBC, "controller:USB_C_Pololu_3411", sh, what="Pololu 3411 on a printed saddle; it has 5.1k on both CC pins",
+    nets=("GND", None, None, None, None, "USB_DP", "USB_DN", "VBUS"))
 add("J501", "to J102", J_LEAD, "controller:Wires_8", sh, nets=LEAD_NETS, what="Lead of the main board's J102, soldered")
 add("J502", "to J101", J_POWER, "controller:Wires_2", sh, nets=("VBUS", "GND"), what="Lead of the main board's J101, soldered")
 add("J503", "to the ESP32 board", J_USB, "controller:Wires_4", sh, nets=("VBUS", "USB_DN", "USB_DP", "GND"),
