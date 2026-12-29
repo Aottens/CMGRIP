@@ -71,7 +71,7 @@ Heads have letters and presets have numbers, so "B, 3" cannot be misread.
   or builds better (owner, 2026-12-29); a seam in sight follows an edge or the fold. Roofs lean at 45° instead of bridging, and no visible
   face rests on supports. *Geometry; owner's print.*
 - **CBX-05 At the back.** USB-C and the Ethernet jack come out at the rear, where the ESP32 board has both at one end,
-  on opposite faces: Ethernet above, USB-C below, in one recess with a 45° roof. Room for each mating plug and for a finger on the Ethernet clip is a numbered minimum in the
+  on opposite faces: USB-C above, Ethernet below (turned over in S5-09, because the jack would stand in the knobs), in one recess with a 45° roof. Room for each mating plug and for a finger on the Ethernet clip is a numbered minimum in the
   housing's spec. *Geometry.*
 - **CBX-06 It stays put.** Full force on the stick (260 gf, joystick's sheet) neither tips nor slides the panel on a
   smooth table. The housing's spec sets weight, feet and stance by calculation. *Calculation in the housing task;

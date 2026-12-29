@@ -86,6 +86,7 @@ J_POT = plug("XH_3_POT", ["H", "W", "L"])
 J_SW = plug("XH_2_SWITCH", ["SW", "GND"])
 J_OLED = plug("XH_5_OLED", ["GND", "VCC", "SCL", "SDA", "RES"])
 J_ENC = plug("XH_4_ENCODER", ["A", "GND", "B", "SW"])
+J_STOP = plug("XH_6_STOP_KEY", KEY_PADS + ["DOUT"])      # wires 1 to 5 to pads 1 to 5 of the key module, wire 6 to its pad 8
 
 # KiCad's MCP23017 against the spec's table (Microchip DS20001952D, table 2-1, SOIC)
 MCP_PINS = {**{i + 1: f"GPB{i}" for i in range(8)}, **{i + 21: f"GPA{i}" for i in range(8)},
@@ -99,7 +100,7 @@ sh = c.sheet("ctl_core", "ctl_core")
 GPIO_NET = {f"GPIO{g}": net for net, g in PINS.items()}
 assert len(GPIO_NET) == len(PINS) and set(GPIO_NET) <= set(LEFT + RIGHT), "PINS must give each net its own GPIO on the header"
 FIXED = {"GND": "GND", "VBUS": "VBUS", "VSYS": "VSYS", "3V3": "+3V3"}       # 3V3_EN, RUN and unused GPIOs stay open
-esp = add("A101", "ESP32-S3-ETH", ESP, "controller:Waveshare_ESP32-S3-ETH", sh, what="Waveshare ESP32-S3-ETH on two 1x20 sockets, Ethernet jack up")
+esp = add("A101", "ESP32-S3-ETH", ESP, "controller:Waveshare_ESP32-S3-ETH", sh, what="Waveshare ESP32-S3-ETH on two 1x20 sockets, USB-C up, Ethernet jack down behind the board's edge")
 for num, (name, *_) in ESP.pins.items():
     esp.net(num, FIXED.get(name, GPIO_NET.get(name)))
 add("D101", "SS34", S["DS"], "Diode_SMD:D_SMA", sh, "C8678", "SS34", nets=("VSYS", "VBUS"))     # pad 1 is the cathode
@@ -111,7 +112,7 @@ res("R103", "4.7k", "SCL_IO", "+3V3", sh)
 TESTPOINTS = ["VBUS", "VSYS", "+3V3", "GND", "GND", "SDA_IO", "SCL_IO", "SDA_OLED", "SCL_OLED", "STOP_N", "LED_DATA", "PERIPH_RST_N"]
 for i, net in enumerate(TESTPOINTS):
     add(f"TP{101 + i}", net, S["TP"], "TestPoint:TestPoint_Pad_D1.5mm", sh, nets=(net,))
-c.note(sh, 20, 24, "ESP32 board on sockets, its jack up and USB-C down. USB feeds VBUS; D101 lies beside the module's own diode to VSYS.\n"
+c.note(sh, 20, 24, "ESP32 board on sockets, USB-C up and its jack down behind the board's edge. USB feeds VBUS; D101 lies beside the module's own diode to VSYS.\n"
                    "The module makes +3V3 from VSYS. R101 holds expander and screen in reset until the firmware lets go.")
 
 # ------------------------------------------------------------------ stick, focus knob, ADC (CBB-03, 04)
@@ -143,7 +144,8 @@ u.connect(**{"V_{DD}": "+3V3", "V_{SS}": "GND", "SCK": "SCL_IO", "SDA": "SDA_IO"
 u.nc("NC", "INTB", "GPA7", "GPB7")                 # GPA7 and GPB7 are outputs only
 for port, (_, net) in zip(PORTS, KEYS[1:]):
     u.net(port, net)
-for i, (name, net) in enumerate(KEYS, 1):          # one chain of lights, STOP first
+xh("J301", J_STOP, sh, ("LED_V", "GND", "LED_D1", "STOP_N", "GND", "LED_D2"), "STOP, a NeoKey module on a cable: it lies on the screen side, out of the board's plane")
+for i, (name, net) in enumerate(KEYS[1:], 2):      # one chain of lights, STOP first
     add(f"A{300 + i}", "NeoKey 4978", NEOKEY, "controller:NeoKey_4978", sh, what=f"Key {name}, NeoKey socket breakout on two 1x5 sockets",
         nets=("LED_V", "GND", f"LED_D{i}", net, "GND", "LED_V", "GND", f"LED_D{i + 1}" if i < 15 else None, net, "GND"))
 res("R301", "10k", "STOP_N", "+3V3", sh)           # STOP has its own GPIO and pull-up; the other keys use the expander's
@@ -152,7 +154,7 @@ cap("C301", "100 nF 50 V", "+3V3", "GND", sh)
 cap("C302", "22 µF 25 V", "LED_V", "GND", sh)
 add("JP301", "3V3 | VSYS", S["JP3"], "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm", sh, nets=("+3V3", "LED_V", "VSYS"),
     what="Supply of the key lights: 3.3 V as delivered, cut and bridge to VSYS")
-c.note(sh, 20, 24, "A301 is STOP: its own GPIO and pull-up R301, and first in the chain of lights. A302 to A315: heads A to D, head layer, presets 1 to 8,\n"
+c.note(sh, 20, 24, "J301 is the cable to STOP: its own GPIO and pull-up R301, and first in the chain of lights. A302 to A315: heads A to D, head layer, presets 1 to 8,\n"
                    "preset layer, on the expander, which pulls them up itself. Each key pulls its net to ground through the diode on its module.\n"
                    "The lights run on 3.3 V as delivered (JP301 pads 1 and 2 closed); JP301 can move them to VSYS.")
 

@@ -84,10 +84,11 @@ def cbb_04_focus():
 
 
 def cbb_05_stop():
-    d = {("A301", "4"): "STOP_N", ("A301", "9"): "STOP_N", ("A301", "5"): "GND", ("A301", "10"): "GND"}
+    d = {}
+    setp(d, "J301", {1: "LED_V", 2: "GND", 3: "LED_D1", 4: "STOP_N", 5: "GND", 6: "LED_D2"})     # the cable to STOP's own module
     d[("A101", next(str(p) for p, n in A101.items() if n == PINS["STOP_N"]))] = "STOP_N"
     two(d, "R301", "STOP_N", "+3V3", "10k")
-    rb.NET_ONLY["cbb_05_stop"] = [("STOP_N", {"A101", "A301", "R301", "TP110"})]
+    rb.NET_ONLY["cbb_05_stop"] = [("STOP_N", {"A101", "J301", "R301", "TP110"})]
     return d
 
 
@@ -112,7 +113,7 @@ def cbb_06_keys():
 def cbb_07_lights():
     d = {}
     two(d, "R302", "LED_DATA", "LED_D1", "330")
-    for i in range(1, 16):
+    for i in range(2, 16):              # the first light, STOP's, is on J301 (CBB-05)
         ref = f"A{300 + i}"
         same(d, ref, (1, 6), "LED_V")
         same(d, ref, (2, 7), "GND")
@@ -165,8 +166,8 @@ def cbb_12_test_points():
 rb.FUNCS = sorted((n, f) for n, f in list(globals().items()) if n.startswith("cbb_"))
 
 # ---------------------------------------------------------------- CBB-13: what each part is, from the spec's parts table
-MODULES = {"A101": "Waveshare_ESP32-S3-ETH", "A201": "ADS1115_Module", **{f"A{300 + i}": "NeoKey_4978" for i in range(1, 16)}}
-PLUGS = {**{f"J20{n}": 3 for n in range(1, 5)}, "J205": 2, "J401": 5, "J402": 4, "J403": 3}
+MODULES = {"A101": "Waveshare_ESP32-S3-ETH", "A201": "ADS1115_Module", **{f"A{300 + i}": "NeoKey_4978" for i in range(2, 16)}}
+PLUGS = {**{f"J20{n}": 3 for n in range(1, 5)}, "J205": 2, "J301": 6, "J401": 5, "J402": 4, "J403": 3}
 LCSC = {"C47023": "U301", "C8678": "D101", "C23204": "R211 R212 R221 R222 R231 R232 R241 R242", "C22935": "R213 R223 R233 R243 R407",
         "C25804": "R101 R301 R403 R404 R405", "C23162": "R102 R103 R401 R402", "C23138": "R302", "C21190": "R406",
         "C57112": "C211 C221 C231 C241", "C14663": "C102 C301 C402 C403", "C45783": "C101 C302", "C15850": "C401"}

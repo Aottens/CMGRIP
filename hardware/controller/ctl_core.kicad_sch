@@ -1569,7 +1569,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Waveshare ESP32-S3-ETH on two 1x20 sockets, Ethernet jack up"
+		(property "Description" "Waveshare ESP32-S3-ETH on two 1x20 sockets, USB-C up, Ethernet jack down behind the board's edge"
 			(at 76.2 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5090,7 +5090,7 @@
 			)
 		)
 	)
-	(text "ESP32 board on sockets, its jack up and USB-C down. USB feeds VBUS; D101 lies beside the module's own diode to VSYS.\nThe module makes +3V3 from VSYS. R101 holds expander and screen in reset until the firmware lets go."
+	(text "ESP32 board on sockets, USB-C up and its jack down behind the board's edge. USB feeds VBUS; D101 lies beside the module's own diode to VSYS.\nThe module makes +3V3 from VSYS. R101 holds expander and screen in reset until the firmware lets go."
 		(exclude_from_sim no)
 		(at 20 24 0)
 		(effects

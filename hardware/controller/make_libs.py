@@ -73,13 +73,13 @@ def footprint(name, descr, body, pads, rows, pin1, ref_at, extra=()):
 
 # --- Waveshare ESP32-S3-ETH: drawing on docs.waveshare.com/ESP32-S3-ETH. 21.00 x 72.80 mm, two rows of 20 at 2.54 mm,
 # 17.78 mm apart and centred in the width; pads 1 and 40 lie 19.87 mm from the USB end.
-# Seen from above with the Ethernet jack towards the viewer: USB end at -y, pad 1 at the origin, pad 40 opposite it.
+# Seen from above with USB-C towards the viewer and the jack down: USB end at -y, pad 40 at the origin, pad 1 opposite it.
 W, L, ROW, USB = 21.00, 72.80, 17.78, 19.87
-pads = [tht(i + 1, 0, i * P) for i in range(20)] + [tht(40 - i, ROW, i * P) for i in range(20)]
+pads = [tht(40 - i, 0, i * P) for i in range(20)] + [tht(i + 1, ROW, i * P) for i in range(20)]
 body = (-(W - ROW) / 2, -USB, ROW + (W - ROW) / 2, L - USB)
-footprint("Waveshare_ESP32-S3-ETH", "Socket for a Waveshare ESP32-S3-ETH, 2 x 20 pins, rows 17.78 mm apart, Ethernet jack up. "
-          "1 = GPIO20 and 40 = VBUS at the USB end; the ceramic antenna is at the other end", body, pads,
-          [(0, 0, 0, 19 * P), (ROW, 0, ROW, 19 * P)], (-2.3, 0), (ROW / 2, 19 * P / 2),
+footprint("Waveshare_ESP32-S3-ETH", "Socket for a Waveshare ESP32-S3-ETH, 2 x 20 pins, rows 17.78 mm apart, USB-C up and the jack down, "
+          "behind the edge of the board. 1 = GPIO20 and 40 = VBUS at the USB end; the ceramic antenna is at the other end", body, pads,
+          [(0, 0, 0, 19 * P), (ROW, 0, ROW, 19 * P)], (ROW + 1.35, -1.35), (ROW / 2, 19 * P / 2),
           [fab_text("USB", ROW / 2, body[1] + 2.0), fab_text("ANTENNA", ROW / 2, body[3] - 2.0)])
 
 # --- ADS1115 module: BerryBase's product photo, about 28.3 x 18 mm, one row of 10 at 2.54 mm centred in the length,
