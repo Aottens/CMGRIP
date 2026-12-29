@@ -4,6 +4,22 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-29 — The controller's outer form: a folded black deck, the screen side a little steeper
+
+**Decision (owner, S5-03):** form A, worked out: one black deck that slopes 6° under the keys and stick and 20° under
+screen, knobs and STOP, a thin white line under its edge and a dark foot set back below it. 218 × 128 mm. Numbers in
+`mechanica/controller/panel_geom.py`. A shell may be split and joined; it need not print in one piece.
+
+**Alternatives considered:** the first form A, a flat wedge with a white deck: "te dinky toy". Form B, a round panel, and
+form C, a low deck with a raised screen bar: "foeilelijk". The setup knob beside STOP: seated, the stick hid it, so it
+changed places with the place for a focus knob.
+
+**Reasoning:** the owner finds this one much nicer. The stick is large for the panel, but the owner accepts that: panels of
+this kind all have it.
+
+**Reversal trigger:** the owner's joystick is deeper than 33.5 mm or its flange larger (S5-04): then the deck rises or the
+stick moves. The stick tips the panel by calculation (CBX-06, S5-06): then the foot grows or gets weight.
+
 ## 2026-12-29 — The controller board: the expander is a chip, wires go on XH plugs, and a reset takes the last pin
 
 **Decision (S5-05, spec `specs/modules/controller-board.md`):**

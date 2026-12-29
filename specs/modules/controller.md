@@ -60,22 +60,45 @@ Heads have letters and presets have numbers, so "B, 3" cannot be misread.
 
 ### Form
 
-- **CBX-01 Family.** A desk panel that looks like it belongs to the head: black shells with warm white, a white deck
-  set back 0.8 mm between the black so a shadow line runs round, a 6 mm chamfer on the top edge and 3 mm at the foot,
-  walls of 3 mm, corners round in the scale of the head's arm, the same matt PETG. These sizes are the head's; the
-  form models may scale them. *Owner, on the models.*
+- **CBX-01 Family.** A desk panel that looks like it belongs to the head: a black folded deck in the head's matt PETG,
+  a thin white line under its edge, a dark foot set back below it, and only the four head keys in warm white. Sizes:
+  "The form" below. *Owner, on the models: picked 2026-12-29.*
 - **CBX-02 Form first.** The owner picks the outer form from at least three block models, with joystick, keys and
   screen at true size, before a board or housing is laid out. *Owner.*
 - **CBX-03 No screws in sight.** From above and from the front no screw, insert or hole is visible. The joystick and
   modules are fixed from below; screws go in from the underside into heat-set inserts. *Geometry, owner.*
-- **CBX-04 Printable.** No part is over 220 × 220 mm on the bed. Roofs lean at 45° instead of bridging, and no visible
+- **CBX-04 Printable.** No part is over 220 × 220 mm on the bed. A shell may be split and joined where that prints
+  or builds better (owner, 2026-12-29); a seam in sight follows an edge or the fold. Roofs lean at 45° instead of bridging, and no visible
   face rests on supports. *Geometry; owner's print.*
 - **CBX-05 At the back.** USB-C and the Ethernet jack come out at the rear, where the ESP32 board has both at one end,
-  on opposite faces. Room for each mating plug and for a finger on the Ethernet clip is a numbered minimum in the
+  on opposite faces: Ethernet above, USB-C below, in one recess with a 45° roof. Room for each mating plug and for a finger on the Ethernet clip is a numbered minimum in the
   housing's spec. *Geometry.*
 - **CBX-06 It stays put.** Full force on the stick (260 gf, joystick's sheet) neither tips nor slides the panel on a
   smooth table. The housing's spec sets weight, feet and stance by calculation. *Calculation in the housing task;
   owner.*
+
+### The form
+
+Picked by the owner on 2026-12-29 (S5-03). `mechanica/controller/panel_geom.py` holds every number and checks them; housing
+(S5-06) and board (S5-09) read their positions there. Picture: `mechanica/controller/form.png`. X runs right from the
+middle, Y away from the user, Z up from the table; positions are where a control's axis meets the deck, in mm.
+
+- Outside 218 × 128.4 mm; 31.5 mm high in front, 40.7 at the fold, 55.5 at the rear; about 92 with the stick `[schatting]`.
+- The key field slopes 6°, the screen side behind the fold 20°. Corners R9, edge 11 mm high, white line 2 mm.
+- The foot is set back 8 mm in front and at the sides, 2 mm at the rear.
+
+| Control | X | Y | On |
+| --- | --- | --- | --- |
+| Head keys A to D, layer key | −86.5 to −10.3, every 19.05 | 2.6 | field |
+| Presets 1 to 4, layer key | the same | −26.4 | field |
+| Presets 5 to 8 | −86.5 to −29.35 | −48.0 | field |
+| Joystick | 58.0 | −22.0 | field |
+| Screen, glass 93.2 × 27 | −48.4 | 37.9 | screen side |
+| Speed knob, setup knob, place for focus | 17.5, 36.0, 54.5 | 37.9 | screen side |
+| STOP, cap 22 × 22 | 84.0 | 37.9 | screen side |
+
+Preset rows are 21.6 mm apart, because the key module is 21.59 mm deep. The stick is ASSUMED to be a JH-D400X-R4 until
+the owner's own is measured (S5-04): a deeper one raises the deck, since 2.9 mm is left for the floor under it.
 
 ### Use and heads
 

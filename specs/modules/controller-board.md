@@ -187,6 +187,9 @@ JST-XH and not the PH of Rev B: this set comes with its wires already crimped, a
 - Copper-free under the ESP32 board's ceramic antenna, at the end away from USB.
 - The height of the sockets: USB-C and its plug lie between the ESP32 board and the carrier; the key modules carry their
   switch sockets on their underside.
+- The form (S5-03) is in `mechanica/controller/panel_geom.py`: 14 keys lie in the 6° key field, rows 21.6 mm apart.
+- STOP lies on the 20° screen side, out of the board's plane. Its key module (A301) needs a plug and a short cable
+  instead of the header, so the schematic changes with the layout.
 - Mounting holes; pin 1, polarity, voltage, port names, board name with revision and date on the silkscreen (CBX-42).
 
 ## Open, and where it goes
