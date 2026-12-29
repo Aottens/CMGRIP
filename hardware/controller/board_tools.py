@@ -150,8 +150,14 @@ def ses(board, path):
 
 
 def paper(path):
-    """The board at true size with a ruler along two sides, and the stick's body beside it. For the owner, so in Dutch."""
-    board = pcbnew.LoadBoard(PCB)
+    """Both boards at true size with a ruler along two sides, and the stick's body beside them. For the owner, so in Dutch."""
+    board, rear = pcbnew.LoadBoard(PCB), pcbnew.LoadBoard(os.path.join(HERE, "rear", "ptz-controller-rear.kicad_pcb"))
+    KEEP.append(rear)
+    for new in [*(fp.Duplicate(False).Cast() for fp in rear.GetFootprints()), *(d.Duplicate().Cast() for d in rear.GetDrawings())]:
+        for pad in new.Pads() if new.GetClass() == "FOOTPRINT" else []:
+            pad.SetNetCode(0)
+        KEEP.append(new)
+        board.Add(new)          # it lies beside the main board, as in the panel
     out = os.path.join(tempfile.mkdtemp(), "paper.kicad_pcb")
 
     def at(u, v):
@@ -176,7 +182,7 @@ def paper(path):
         board.Add(t)
     for fp in board.GetFootprints():
         fp.Value().SetVisible(False)
-        if fp.GetReference().startswith("J"):           # a plug has its name printed there
+        if fp.GetReference().startswith(("J", "TP")):   # a plug and a test point have their name printed there
             fp.Reference().SetVisible(False)
         for item in list(fp.GraphicalItems()):          # the makers' own texts on the fab layer; moved to a layer that is not printed
             if item.GetClass() == "PCB_TEXT" and item.GetLayer() == pcbnew.F_Fab:
@@ -191,9 +197,9 @@ def paper(path):
             text(str(i), g.U0 - 17, g.V0 + i, 1.5)
     line((u0, v0), (u0 + 100, v0))
     line((g.U0 - 12, g.V0), (g.U0 - 12, g.V0 + 100))
-    text("Printplaat van de bediening, 1:1. Proefversie, niet bestellen.", g.U0, g.V1 + 31, 3.0)
-    text("Print op 100 % (werkelijke grootte). Meet beide linialen na: van 0 tot 100 is precies 100 mm.", g.U0, g.V1 + 25)
-    text("Leg dan de onderdelen erop: elk pootje op zijn gat, elke module binnen zijn hoekjes.", g.U0, g.V1 + 21)
+    text("Printplaten van de bediening, 1:1. Proefversie, niet bestellen.", g.U0, g.V1 + 36, 3.0)
+    text("Print op 100 % (werkelijke grootte). Meet beide linialen na: van 0 tot 100 is precies 100 mm.", g.U0, g.V1 + 30)
+    text("Leg dan de onderdelen erop: elk pootje op zijn gat, elke module binnen zijn hoekjes.", g.U0, g.V1 + 26)
     h = g.panel.STICK_BODY / 2
     (u, v) = g.STICK
     for a, b in (((-h, -h), (h, -h)), ((h, -h), (h, h)), ((h, h), (-h, h)), ((-h, h), (-h, -h))):
