@@ -28,7 +28,8 @@ Rev A is under the git tag `rev-a`; `hardware/` now holds Rev B.
 under the keys and 51.4 × 34 mm at the rear for USB-C and Ethernet, have a spec, schematics and a routed trial layout (S5-09,
 `specs/modules/controller-board.md`, `hardware/controller/`), never to be ordered; the ESP32 is an ordinary 30-pin WROOM devkit.
 The final layout (S5-10) waits for the bench test (S5-04). The owner can print `hardware/controller/print-1op1.pdf`.
-The owner picked its outer form (S5-03): 218 × 128 mm, numbers in `mechanica/controller/panel_geom.py`.
+The owner picked its outer form (S5-03): 218 × 128 mm, numbers in `mechanica/controller/panel_geom.py`. The 3D design holds both boards
+with every module, plug and lead, without an overlap, and USB-C and Ethernet flush in the rear wall (S5-11, `housing_geom.py`).
 
 The research phase goes on beside it: findings in `docs/research/README.md`. R-T1 and R-T2 can still overturn part choices
 (the sensor, the belt ratio).
