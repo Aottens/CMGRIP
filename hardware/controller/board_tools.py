@@ -13,6 +13,7 @@ import math
 import os
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "tools")]
@@ -143,6 +144,62 @@ def ses(board, path):
             t.SetDrill(t.GetWidth(pcbnew.F_Cu) - mm(0.3))
     save(board)
     ground()
+
+
+def paper(path):
+    """The board at true size with a ruler along two sides, and the stick's body beside it. For the owner, so in Dutch."""
+    board = pcbnew.LoadBoard(PCB)
+    out = os.path.join(tempfile.mkdtemp(), "paper.kicad_pcb")
+
+    def at(u, v):
+        return pcbnew.VECTOR2I(mm(g.OX + u), mm(g.OY - v))
+
+    def line(a, b, w=0.15):
+        s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(at(*a))
+        s.SetEnd(at(*b))
+        s.SetWidth(mm(w))
+        s.SetLayer(pcbnew.Dwgs_User)
+        board.Add(s)
+
+    def text(s, u, v, h=2.0):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(s)
+        t.SetPosition(at(u, v))
+        t.SetTextSize(pcbnew.VECTOR2I(mm(h), mm(h)))
+        t.SetTextThickness(mm(h / 8))
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+        t.SetLayer(pcbnew.Dwgs_User)
+        board.Add(t)
+    for fp in board.GetFootprints():
+        fp.Value().SetVisible(False)
+        if fp.GetReference().startswith("J"):           # a plug has its name printed there
+            fp.Reference().SetVisible(False)
+        for item in list(fp.GraphicalItems()):          # the makers' own texts on the fab layer; moved to a layer that is not printed
+            if item.GetClass() == "PCB_TEXT" and item.GetLayer() == pcbnew.F_Fab:
+                item.SetLayer(pcbnew.Cmts_User)
+    u0, v0 = g.U0, g.V0 - 12
+    for i in range(101):
+        long = 5 if i % 10 == 0 else 3.5 if i % 5 == 0 else 2
+        line((u0 + i, v0), (u0 + i, v0 + long))
+        line((g.U0 - 12, g.V0 + i), (g.U0 - 12 + long, g.V0 + i))
+        if i % 10 == 0:
+            text(str(i), u0 + i - 1, v0 - 2.2, 1.5)
+            text(str(i), g.U0 - 17, g.V0 + i, 1.5)
+    line((u0, v0), (u0 + 100, v0))
+    line((g.U0 - 12, g.V0), (g.U0 - 12, g.V0 + 100))
+    text("Printplaat van de bediening, 1:1. Proefversie, niet bestellen.", g.U0, g.V1 + 31, 3.0)
+    text("Print op 100 % (werkelijke grootte). Meet beide linialen na: van 0 tot 100 is precies 100 mm.", g.U0, g.V1 + 25)
+    text("Leg dan de onderdelen erop: elk pootje op zijn gat, elke module binnen zijn hoekjes.", g.U0, g.V1 + 21)
+    h = g.panel.STICK_BODY / 2
+    (u, v) = g.STICK
+    for a, b in (((-h, -h), (h, -h)), ((h, -h), (h, h)), ((h, h), (-h, h)), ((-h, h), (-h, -h))):
+        line((u + a[0], v + a[1]), (u + b[0], v + b[1]), 0.3)
+    text("Joystick, aangenomen", u - h + 3, v + 2)
+    text(f"{2 * h:.1f} x {2 * h:.1f} mm", u - h + 3, v - 2)
+    pcbnew.SaveBoard(out, board, True)
+    subprocess.run([netlist.CLI, "pcb", "export", "pdf", "--mode-single", "--black-and-white", "--drill-shape-opt", "2",
+                    "-l", "F.Fab,F.SilkS,F.Mask,Edge.Cuts,Dwgs.User", "-o", path, out], check=True, capture_output=True)
 
 
 if __name__ == "__main__":
