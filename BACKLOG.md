@@ -154,7 +154,7 @@ is what follows. Only S5-02 may go earlier, when the head's own side of the link
 | S5-02 | A simulated head on the Mac answers `head-link.md`, is driven by Companion, and passes a test per LNK id marked host. | LNK-01..51 | M · sonnet | todo (after the head) |
 | S5-03 | The owner has picked the outer form from at least three block models with joystick, keys and screen at true size. | CBX-01..05, CBX-12 | L · fable | todo (after the head) |
 | S5-04 | The owner's joystick is measured, and on the bench the bought modules, loose on wires, drive the simulated head: stick, one key with its light, STOP, screen, Ethernet and WiFi. | CBX-20..26, CBX-34, CBX-40..46, LNK-05 | L · sonnet | todo (after the head) |
-| S5-05 | The controller board has a spec with nets, pins and parts, and a schematic that passes its own netlist check and ERC. | CBX-24, 25, 34, 40, 42..44, 46, 47; CBB | L · fable | done (2026-12-29, #PR) |
+| S5-05 | The controller board has a spec with nets, pins and parts, and a schematic that passes its own netlist check and ERC. | CBX-24, 25, 34, 40, 42..44, 46, 47; CBB | L · fable | done (2026-12-29, #61) |
 | S5-06 | The housing in the picked form passes its geometry script with board, modules and plugs in place, ready to print. | CBX-01..06, CBX-12, CBX-24 | L · fable | todo (after the head) |
 | S5-07 | The controller firmware passes a host test per CBX id marked host and runs on the bench setup. | CBX-10..38, CBX-50..54 | L · sonnet | todo (after the head) |
 | S5-08 | The owner runs the checklist of S5-07 on the built panel with two heads, with two newcomers. | CBX-11..14, CBX-34, CBX-50..53 | M · owner | todo (after the head) |
