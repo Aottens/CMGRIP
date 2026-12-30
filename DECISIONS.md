@@ -4,6 +4,23 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-30 — Slider: motor straight on the belt, a spring brake, and a Rev B board of its own
+
+**Decision (Claude, in S6-01; holds when the owner merges it):** (1) A NEMA 23 motor of 1.26 N·m drives a 15 mm HTD 3M belt
+without a reduction. (2) A 24 V brake that closes by spring holds the slope without power. (3) Two belt wheels of 20 and
+21 teeth with an AS5600 each give the position without a homing run. (4) The slider uses the second assembled Rev B; no new
+board. The outer form, the link and the panel's fifth control are not decided here.
+
+**Alternatives considered:** the head's 0.45 N·m motor with a reduction (a second belt, and faster and louder); a lead screw
+(holds by itself, but slow and noisy over 1000 mm); GT2 belt of 6 mm (26 N of working pull against 50 N on the slope); a homing
+run (moves the camera at every start).
+
+**Reasoning:** `mechanica/slider/slider_geom.py`: 1.8 to 2.0 times the load at 30° on 11 V, brake at 4.9 times.
+
+**Reversal trigger:** the bench test finds rail or motor too loud (SLD-25), or the brake's click disturbs.
+
+---
+
 ## 2026-12-30 — The system is called CMGRIP, and so is the repository
 
 **Decision (owner):** (1) The camera motion system is called CMGRIP, with one mark: a card with a quarter disc in LEE gel

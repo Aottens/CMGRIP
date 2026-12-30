@@ -1,12 +1,12 @@
 # CMGRIP — State
 
-_Last updated: 2026-12-30 (S0-05)_
+_Last updated: 2026-12-30 (S6-01)_
 
 This file is the handoff: where we are, what is next, what waits. It is not a log.
 
 ## Current focus
 **The head is being printed.** The whole is CMGRIP, the camera motion system of the Colourmotion brand; the devices are
-CMGRIP Head, CMGRIP Panel (`controller` in folders and specs) and CMGRIP Slider, which is an idea. Names: `PROJECT.md`.
+CMGRIP Head, CMGRIP Panel (`controller` in folders and specs) and CMGRIP Slider. Names: `PROJECT.md`.
 
 **Head v2** went straight from its fixed inputs to **a whole head in 3D Builds**, instead of the bare drive per axis
 that `specs/modules/head-v2.md` planned. The 3D design lives there, not in this repository.
@@ -29,6 +29,9 @@ There is no firmware yet.
 218 × 128 mm (`mechanica/controller/panel_geom.py`); schematics and a trial layout in `hardware/controller/`, never to
 be ordered; the 3D design holds both boards (S5-11). The final layout (S5-10) waits for the bench test (S5-04).
 
+**The slider has a spec and three forms** (S6-01): `specs/modules/slider.md`, checked by `mechanica/slider/slider_geom.py`;
+block models in 3D Builds, link in the spec. Claude advises form C. It waits for the owner's pick, then for the head.
+
 The research phase goes on beside it (`docs/research/README.md`): R-T1 and R-T2 can still overturn part choices
 (the sensor, the belt ratio).
 
@@ -41,7 +44,7 @@ model; on a yes that task runs in its own session (`CLAUDE.md`, "The director an
 3. The first firmware: its spec (FW-01), four axes of step pulses on the ESP32-S3, `firmware/include/pins.h` as given.
 4. The drive test (R-T1, R-T2) on the assembled head.
 5. The zoom motor.
-6. The panel, then the slider (IDEA-08).
+6. The panel, then the slider (S6-02).
 
 ## Waiting for a run on hardware (gate 3, owner)
 - Rev B bring-up: `tests/hardware/bringup-rev-b.md`.
@@ -51,7 +54,8 @@ model; on a yes that task runs in its own session (`CLAUDE.md`, "The director an
 - none
 
 ## Owner decisions open
-- Phase of IDEA-08, the slider.
+- The slider's outer form: A, B or C (`specs/modules/slider.md`); its budget; whether Motedis is an accepted shop; what the
+  owner's tripods carry (12 to 15 kg each is needed).
 - Tilt: what carries the camera in position L, if head v2 keeps it; proposed, not designed: an Arca rail of 118 mm or IDEA-06's cradle.
 - Confirm the phase of IDEA-06 (a machined cradle): after a loaded print.
 - The remaining **[OPEN]** lines in `specs/PRD.md`.
