@@ -164,3 +164,12 @@ is what follows. Only S5-02 may go earlier, when the head's own side of the link
 | S5-09 | The controller board and its rear board have a trial layout (steps 1 to 3 of the board method) in the form of `mechanica/controller/panel_geom.py`, with STOP on its own plug, and a price from its real outline. | CBX-40..47, CBB-01..28 | L · opus | done (2026-12-29, #63) |
 | S5-10 | The controller board has its final layout (steps 4 to 6) and passes the order gate up to and including the blind review. | CBX-40..47, CBB-01..28 | L · opus | todo (after S5-04 and S5-09) |
 | S5-11 | The controller's 3D design holds both boards with their modules, plugs and leads without an overlap, USB-C and Ethernet flush in the rear wall, and posts and key supports under the boards. | CBX-05, CBX-70..78, CBB-20 | M · opus | done (2026-12-29, #64) |
+
+## Slice 6 — slider
+
+CMGRIP Slider carries the finished head over 1000 mm (`specs/modules/slider.md`). Nothing is bought or built before the
+head is finished (owner, 2026-12-30).
+
+| Id | Task (one sentence, verifiable) | Spec ids | Size | Status |
+| --- | --- | --- | --- | --- |
+| S6-01 | The slider has a module spec with numbered criteria, a calculation that passes them, and three block models in 3D Builds with the head on them at true size, from which the owner picks the outer form. | SLD | L · opus | doing |
