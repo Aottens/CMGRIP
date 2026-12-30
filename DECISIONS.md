@@ -4,6 +4,25 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-30 — Slider: form C on wheels, printed where possible, wireless, one board that is head or slider
+
+**Decision (owner):** (1) Outer form C, the closed bar. (2) A 40 × 80 aluminium profile, no linear rails. (3) As much as possible is
+printed, and the design matches head and panel. (4) Control may be wireless, so the same board can say whether it is a
+slider or a head. (5) The head's supply cable is part of the design.
+**Decision (Claude, holds when the owner merges it):** (6) A printed saddle on twelve polycarbonate printer wheels, on the flat faces
+of an ordinary slot 8 profile lying flat. (7) Role stored in the board and confirmed by a plug; when they disagree nothing
+moves. (8) The slider is a device of its own on the link, paired with its head; this replaces the proposal of a slider behind the head on a wire.
+
+**Alternatives considered:** forms A "Balk" and B "Spoor" on MGN12 rails (commit 8eed63e); V-slot profile with the wheels in its
+grooves (no Dutch shop found that clearly sells it in 40 × 80, and it loads the wheels sideways); round steel rods; the profile on edge (stiffer, 40 mm higher).
+
+**Reasoning:** `mechanica/slider/slider_geom.py`: every wheel stays pressed on at 2.2 times under its limit, 0.035° of lean, € 419
+against € 458 with rails, and 9.3 kg against 12.9 kg.
+
+**Reversal trigger:** the test carriage (S6-04) is loud, has play or gets flat spots.
+
+---
+
 ## 2026-12-30 — Slider: motor straight on the belt, a spring brake, and a Rev B board of its own
 
 **Decision (Claude, in S6-01; holds when the owner merges it):** (1) A NEMA 23 motor of 1.26 N·m drives a 15 mm HTD 3M belt
