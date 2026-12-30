@@ -1,8 +1,16 @@
-# PTZ driver board
+# CMGRIP
 
-A driver board for PTZ camera heads and its firmware, designed together from scratch. One board that can drive any
-head the owner builds. A new 3D head is being designed at the same time, so each can shape the other. The head, its
-desk controller and a coming slider are the motion system of the Colourmotion brand (colourmotion.nl).
+CMGRIP is the camera motion system of the Colourmotion brand (colourmotion.nl): a motorised pan and tilt head, a desk
+panel that drives it, and later a slider. At its core is a driver board with its firmware, designed together from
+scratch: one board that can drive any head the owner builds. A new 3D head is being designed at the same time, so each
+can shape the other.
+
+## Names
+- **CMGRIP** is the whole system; in text it is "the camera motion system".
+- **CMGRIP Head**, **CMGRIP Panel** and **CMGRIP Slider** are the devices. They have no mark of their own.
+- Folders, files, code and spec ids keep the names they have: `controller` is the panel, "PTZ head" is the head.
+- Name and mark are decided in `Aottens/colourmotion`; the lockups in `docs/images/brand/` are copies of its masters
+  and are never edited here.
 
 ## Owner
 Aernout Ottens: product owner, reviewer, orders the boards and does the bring-up. Claude designs and builds.

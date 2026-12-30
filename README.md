@@ -1,17 +1,24 @@
-# PTZ motion system: camera head, controller and slider
+<h1><picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/lockup-cmgrip-paper.svg">
+<img src="docs/images/brand/lockup-cmgrip.svg" alt="CMGRIP by Colourmotion" width="360">
+</picture></h1>
 
-A motorised pan and tilt head for cameras, a desk controller to drive it, and later a slider. The driver board, the
-firmware and the mechanics are designed together, so that another head needs a configuration change only. This is the
-motion system of [Colourmotion](https://colourmotion.nl): it is part of Colourmotion beside the brand's lighting
-software.
+The camera motion system: a motorised pan and tilt head for your own camera, a desk panel that drives it, and later a
+slider. The driver board, the firmware and the mechanics are designed together, so that another head needs a
+configuration change only. CMGRIP is part of [Colourmotion](https://colourmotion.nl), beside the lighting console
+[CMDMX](https://github.com/Aottens/CMDMX) and the presentation program [CMVERSE](https://github.com/Aottens/CMVERSE).
 
-![Render of the PTZ head with a camera on its tilt disc](docs/images/head.png)
+- **CMGRIP Head:** the pan and tilt head, with the driver board inside.
+- **CMGRIP Panel:** the desk panel with joystick, preset keys and screen. Folders and specs here call it `controller`.
+- **CMGRIP Slider:** to come.
 
-*The head: a render of its 3D design, not a photo.*
+![Render of the CMGRIP Head with a camera on its tilt disc](docs/images/head.png)
 
-![Render of the desk controller with its joystick, preset keys and screen](docs/images/controller.png)
+*CMGRIP Head: a render of its 3D design, not a photo.*
 
-*The controller: a render of its 3D design, not a photo.*
+![Render of the CMGRIP Panel with its joystick, preset keys and screen](docs/images/controller.png)
+
+*CMGRIP Panel: a render of its 3D design, not a photo.*
 
 ![Render of the Rev B driver board](docs/images/board.png)
 
@@ -22,7 +29,7 @@ Under construction: nothing moves yet (2026-12-30).
 - Head: 14 of 25 printed parts are done; pan and tilt are not assembled.
 - Board: Rev B is in; no bring-up result is recorded.
 - Firmware: none yet.
-- Controller: form, schematics, trial board layout and 3D design exist; building it waits for the head.
+- Panel: form, schematics, trial board layout and 3D design exist; building it waits for the head.
 - Slider: an idea, not designed.
 
 ## What works today
@@ -36,12 +43,12 @@ Under construction: nothing moves yet (2026-12-30).
 - `mechanica/standard_parts.py`: the fixed inputs of the head's mechanics (the board with its connectors, the belts
   accepted shops sell, each bought part's size from its maker, standard or datasheet);
   `specs/modules/pitfalls.md` turns earlier review findings into rules.
-- Controller: `mechanica/controller/panel_geom.py` (outer form and place of every control) and `housing_geom.py`
+- Panel: `mechanica/controller/panel_geom.py` (outer form and place of every control) and `housing_geom.py`
   (the housing round both boards), with checks; `hardware/controller/` (KiCad schematics and a trial layout that is
   never ordered); `hardware/calc/controller.py` (speed steps, link timing, pin budget, supply and cost).
 
 The head's 3D design and print files are not in this repository yet. The first head design, never printed, is under
-the git tag [`head-v1`](https://github.com/Aottens/PTZ-DriverBoard/tree/head-v1).
+the git tag [`head-v1`](https://github.com/Aottens/CMGRIP/tree/head-v1).
 
 ## What comes next
 1. Finish printing and assemble pan and tilt; the second base gets a 30 mm fan.
@@ -49,7 +56,7 @@ the git tag [`head-v1`](https://github.com/Aottens/PTZ-DriverBoard/tree/head-v1)
 3. The first firmware.
 4. The drive test: how slow, how quiet, how repeatable.
 5. A zoom motor.
-6. The controller.
+6. The panel.
 7. The slider.
 
 ## How to build

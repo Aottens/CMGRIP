@@ -17,7 +17,7 @@ How an idea moves: **new** → **triaged** → **specced** → **backlog** → *
 | IDEA-06 | Machined, anodised, thicker cradle in place of the bought L-bracket | new | after a loaded print of the tilt stage | mechanics |
 | IDEA-07 | Passive breakout board in the tilt arm's foot | dropped | superseded by IDEA-02 if that comes | hardware |
 | IDEA-05 | Ruthex tripod inserts instead of the two captive nuts | planned | head v2 | mechanics |
-| IDEA-08 | Motorised slider as the third part of the motion system | new | to be confirmed by the owner | mechanics, firmware |
+| IDEA-08 | CMGRIP Slider: a motorised slider as the third device of the camera motion system | new | to be confirmed by the owner | mechanics, firmware |
 
 ### IDEA-01 — Field control box with joystick over ESP-NOW
 From the June work in `PTZ-head` (`controlbox_main.cpp`, `ptz_link_packet.h`), which measured the raw link. The board
@@ -52,6 +52,6 @@ it done well". Passive, six cables in and six out. Spec: `specs/modules/headboar
 (`DECISIONS.md`): a harness for now. The owner also asked whether one cable with supply and control could go up
 later: that is IDEA-02; no room is reserved for it in the head (owner, chat, 2026-12-04).
 
-### IDEA-08 — Motorised slider
-A slider beside the PTZ head and the controller, the third part of the motion system of the Colourmotion brand
+### IDEA-08 — CMGRIP Slider
+A motorised slider beside CMGRIP Head and CMGRIP Panel, the third device of the camera motion system
 (owner, 2026-12-30). No design, criteria or phase yet; the phase waits for the owner.

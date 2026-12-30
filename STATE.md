@@ -1,12 +1,12 @@
-# PTZ driver board — State
+# CMGRIP — State
 
-_Last updated: 2026-12-30 (S0-04)_
+_Last updated: 2026-12-30 (S0-05)_
 
 This file is the handoff: where we are, what is next, what waits. It is not a log.
 
 ## Current focus
-**The head is being printed.** The PTZ head, its controller and a coming slider are the motion system of the
-Colourmotion brand; name and mark are decided in the `colourmotion` repository, so this one uses plain words until then.
+**The head is being printed.** The whole is CMGRIP, the camera motion system of the Colourmotion brand; the devices are
+CMGRIP Head, CMGRIP Panel (`controller` in folders and specs) and CMGRIP Slider, which is an idea. Names: `PROJECT.md`.
 
 **Head v2** went straight from its fixed inputs to **a whole head in 3D Builds**, instead of the bare drive per axis
 that `specs/modules/head-v2.md` planned. The 3D design lives there, not in this repository.
@@ -25,7 +25,7 @@ calculations are kept (`specs/modules/head-v2.md`), its review findings are rule
 `tests/hardware/bringup-rev-b.md` checks the real boards before any power. Rev A is under the git tag `rev-a`.
 There is no firmware yet.
 
-**The controller waits for the head.** Specs `specs/modules/controller.md` and `head-link.md` (PR #60); outer form
+**The panel waits for the head.** Specs `specs/modules/controller.md` and `head-link.md` (PR #60); outer form
 218 × 128 mm (`mechanica/controller/panel_geom.py`); schematics and a trial layout in `hardware/controller/`, never to
 be ordered; the 3D design holds both boards (S5-11). The final layout (S5-10) waits for the bench test (S5-04).
 
@@ -41,7 +41,7 @@ model; on a yes that task runs in its own session (`CLAUDE.md`, "The director an
 3. The first firmware: its spec (FW-01), four axes of step pulses on the ESP32-S3, `firmware/include/pins.h` as given.
 4. The drive test (R-T1, R-T2) on the assembled head.
 5. The zoom motor.
-6. The controller, then the slider (IDEA-08).
+6. The panel, then the slider (IDEA-08).
 
 ## Waiting for a run on hardware (gate 3, owner)
 - Rev B bring-up: `tests/hardware/bringup-rev-b.md`.
