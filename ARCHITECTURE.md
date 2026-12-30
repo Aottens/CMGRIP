@@ -63,7 +63,7 @@ generator and check runner; its pins are in `PINS` in `hardware/calc/controller.
 | `specs/` | PRD and module specs with numbered criteria |
 | `hardware/` | KiCad project, checks (`check_netlist.py`, `check_board.py`, `check_fit.py`), `tools/` that generate schematic and board, `calc/`, `fab/`, `review/`, `sourcing/`, `datasheets/` |
 | `firmware/` | So far only `include/pins.h` |
-| `mechanica/` | Belt calculations, the head's fixed inputs and the controller's form and housing. The head's 3D design lives in 3D Builds, outside the repository; its first design is at git tag `head-v1` |
+| `mechanica/` | Belt calculations, the head's fixed inputs, the controller's form and housing, and the slider's calculation and block model. The head's 3D design lives in 3D Builds, outside the repository; its first design is at git tag `head-v1` |
 | `tests/hardware/` | Bring-up checklists and runs (gate 3) |
 | `docs/history/` | Earlier designs, kept for reference only; never a source of requirements |
 | `docs/images/` | The pictures of the README: renders, not photos |

@@ -4,6 +4,45 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-30 — Slider: form C on wheels, printed where possible, wireless, one board that is head or slider
+
+**Decision (owner):** (1) Outer form C, the closed bar. (2) A 40 × 80 aluminium profile, no linear rails. (3) As much as possible is
+printed, and the design matches head and panel. (4) Control may be wireless, so the same board can say whether it is a
+slider or a head. (5) The head's supply cable is part of the design.
+**Decision (Claude, holds when the owner merges it):** (6) A printed saddle on twelve polycarbonate printer wheels, on the flat faces
+of an ordinary slot 8 profile lying flat. (7) Role stored in the board and confirmed by a plug; when they disagree nothing
+moves. (8) The slider is a device of its own on the link, paired with its head; this replaces the proposal of a slider behind the head on a wire.
+(9) After a safety look: two belts that each hold the slope alone, instead of a catch on the carriage; one STOP loop that closes the brake
+without firmware, by a relay in the coil's own wire; 12 mm steel end plates; steel side plates in 4 mm slits; a latch; cords that stretch, not
+steel ones; and always sand on a tripod.
+
+**Alternatives considered:** forms A "Balk" and B "Spoor" on MGN12 rails (commit 8eed63e); V-slot profile with the wheels in its
+grooves (no Dutch shop found that clearly sells it in 40 × 80, and it loads the wheels sideways); round steel rods; the profile on edge (stiffer, 40 mm higher).
+
+**Reasoning:** `mechanica/slider/slider_geom.py`: every wheel stays pressed on at 2.2 times under its limit, 0.035° of lean, € 488
+against € 458 for the version with rails, which had none of the safety parts of (9), and 10.4 kg against 12.9 kg.
+
+**Reversal trigger:** the test carriage (S6-04) is loud, has play or gets flat spots.
+
+---
+
+## 2026-12-30 — Slider: motor straight on the belt, a spring brake, and a Rev B board of its own
+
+**Decision (Claude, in S6-01; holds when the owner merges it):** (1) A NEMA 23 motor of 1.26 N·m drives a 15 mm HTD 3M belt
+without a reduction. (2) A 24 V brake that closes by spring holds the slope without power. (3) Two belt wheels of 20 and
+21 teeth with an AS5600 each give the position without a homing run. (4) The slider uses the second assembled Rev B; no new
+board. The outer form, the link and the panel's fifth control are not decided here.
+
+**Alternatives considered:** the head's 0.45 N·m motor with a reduction (a second belt, and faster and louder); a lead screw
+(holds by itself, but slow and noisy over 1000 mm); GT2 belt of 6 mm (26 N of working pull against 50 N on the slope); a homing
+run (moves the camera at every start).
+
+**Reasoning:** `mechanica/slider/slider_geom.py`: 1.8 to 2.0 times the load at 30° on 11 V, brake at 4.9 times.
+
+**Reversal trigger:** the bench test finds rail or motor too loud (SLD-25), or the brake's click disturbs.
+
+---
+
 ## 2026-12-30 — The system is called CMGRIP, and so is the repository
 
 **Decision (owner):** (1) The camera motion system is called CMGRIP, with one mark: a card with a quarter disc in LEE gel
