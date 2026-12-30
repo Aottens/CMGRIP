@@ -1,6 +1,23 @@
-# PTZ driver board — Decision Log
+# CMGRIP — Decision Log
 
 Append-only. Newest at top. Each entry: date, decision, alternatives, why, reversal trigger.
+
+---
+
+## 2026-12-30 — The system is called CMGRIP, and so is the repository
+
+**Decision (owner):** (1) The camera motion system is called CMGRIP, with one mark: a card with a quarter disc in LEE gel
+L101. The devices are CMGRIP Head, CMGRIP Panel and CMGRIP Slider, without marks of their own. (2) The GitHub repository
+goes from `PTZ-DriverBoard` to `CMGRIP`. This overturns "the repository keeps its name" in the entry below. (3) Code,
+spec ids, folders and files keep their names, `controller` for the panel included, and so do older entries and briefs.
+
+**Alternatives considered:** in the brand round: CMPTZ with one card, and CMHEAD, CMPANEL and CMRAIL with a card each. The
+full list is in `DECISIONS.md` of `Aottens/colourmotion`, 2026-12-30.
+
+**Reasoning:** grip is the trade that carries and moves the camera, so one name holds for all three devices, the slider
+too. GitHub forwards the old address, and new names inside the repository would break paths for no gain.
+
+**Reversal trigger:** a trademark conflict (no trademark search was done), or people read "grip" as a handle.
 
 ---
 
