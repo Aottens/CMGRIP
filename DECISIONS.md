@@ -4,6 +4,23 @@ Append-only. Newest at top. Each entry: date, decision, alternatives, why, rever
 
 ---
 
+## 2026-12-30 — The motion system is part of Colourmotion; the first head design leaves main
+
+**Decision (owner):** (1) The PTZ head, its controller and a coming slider are the motion system of the Colourmotion
+brand. The repository keeps its name; a product name and mark come from the brand round in the `colourmotion`
+repository. (2) `mechanica/{base,pan,tilt,rig}`, the specs `tilt.md`, `pan.md`, `rig.md`, `headboard.md` and the
+checklists `print-plan.md`, `base-fit-test.md`, `pan-fit-test.md`, `tilt-fit-test.md` leave `main`. The git tag
+`head-v1` holds them; paths to them in the entries below and in closed backlog rows resolve there. (3) Head v2 went
+straight to a whole head in 3D Builds; the bare drive per axis is skipped.
+
+**Alternatives considered:** keeping the first design on `main` marked as reference.
+
+**Reasoning:** it was never printed and nothing is built on it, and it made up most of the repository.
+
+**Reversal trigger:** a part of the first design is needed again: take it from the tag.
+
+---
+
 ## 2026-12-29 — The controller's back: two close openings, no shared recess, and a foot with a straight front
 
 **Decision (S5-11):**

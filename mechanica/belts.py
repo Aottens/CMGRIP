@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GT2 belt geometry for the rig and the head (specs/modules/rig.md). Run: python3 mechanica/belts.py"""
+"""GT2 belt geometry for the rig and the head (specs/modules/head-v2.md; the rig's spec is at git tag head-v1). Run: python3 mechanica/belts.py"""
 import math
 
 # Tooth counts at the 16T. 6 is the usual aim; the base limit of 165 mm leaves less without idlers,

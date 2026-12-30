@@ -1,7 +1,8 @@
 # PTZ driver board
 
 A driver board for PTZ camera heads and its firmware, designed together from scratch. One board that can drive any
-head the owner builds. A new 3D head is being designed at the same time, so each can shape the other.
+head the owner builds. A new 3D head is being designed at the same time, so each can shape the other. The head, its
+desk controller and a coming slider are the motion system of the Colourmotion brand (colourmotion.nl).
 
 ## Owner
 Aernout Ottens: product owner, reviewer, orders the boards and does the bring-up. Claude designs and builds.

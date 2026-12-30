@@ -6,6 +6,7 @@ finding to its rule. A phase's blind review (head-v2, phase 3) checks these rule
 
 Sources: T1..T6 = `mechanica/tilt/review/blind-review.md`, `blind-review-2.md` .. `blind-review-6.md`;
 P = `mechanica/pan/review/base-pan-blind-review.md` (base and pan stage); C = `mechanica/pan/review/cover-blind-review.md`.
+These files are at the git tag `head-v1`.
 
 ## Bought parts are their whole envelope
 

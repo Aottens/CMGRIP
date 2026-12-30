@@ -4,7 +4,7 @@ The first design of base, pan and tilt (S1-03 to S1-38) is **reference**: six or
 0 prints, and eight blind reviews with 84 KRITIEK and BELANGRIJK findings (`DECISIONS.md`, 2026-12-10). Head v2 starts from the
 ground on the loop in `CLAUDE.md`, "Mechanics rules": print, measure, adjust. The board Rev B is the one fixed part;
 every bought part is measured before anything is fitted round it; every belt is a length an accepted shop sells.
-The first design's files stay as they are and are read, not built on.
+The first design's files are under the git tag `head-v1`, not on `main`; they are read, not built on.
 
 Serves (`specs/PRD.md`): TGT-01..05 (the head's targets), MEC-01 (board space), MEC-02, MEC-03 (the magnet on the
 output axis), MEC-04 (wires through the shafts), MEC-06 (heat without a fan), MEC-07 (limited pan range, a service
@@ -17,7 +17,7 @@ The owner chose **F174S** (`DECISIONS.md`, 2026-12-04, "The head's outer form"):
 flange on top; the tilt stage a straight arm standing up flush on a sole of Ø174, its back rim rounded, a concave foot
 at its flanks and a rounded sole edge; the camera on a disc on the tilt axis at the arm's side, clamped in the owner's
 SmallRig clamp on an L-bracket (the clamp on the axis, `DECISIONS.md`, 2026-12-08). Block models:
-`mechanica/tilt/export/form7/`. Form is a requirement beside function and buildability (owner, 2026-12-03); the head
+`mechanica/tilt/export/form7/` at tag `head-v1`. Form is a requirement beside function and buildability (owner, 2026-12-03); the head
 may be larger, never lumpy.
 
 F174S is the silhouette head v2 aims for. Its sizes (Ø174, the tilt axis 130.0 above the flange) are where the first
@@ -27,7 +27,8 @@ owner picks again from block models.
 ## Kept from the first design
 
 These are calculations and choices that do not depend on the first design's layout. They are read, and copied into a
-v2 script only with their inputs.
+v2 script only with their inputs. `mechanica/belts.py` is on `main`; every path under `mechanica/tilt/`,
+`mechanica/pan/` or `mechanica/base/` is at tag `head-v1` (`git show head-v1:<path>`).
 
 | What | Where | Kept as |
 | --- | --- | --- |
@@ -47,7 +48,7 @@ v2 script only with their inputs.
 
 Not kept: every layout, outer size, clearance, fit and build script of `mechanica/base/`, `mechanica/pan/` and
 `mechanica/tilt/`; the checklists `tests/hardware/print-plan.md`, `base-fit-test.md`, `pan-fit-test.md`,
-`tilt-fit-test.md`. What their reviews found is in `specs/modules/pitfalls.md` as rules.
+`tilt-fit-test.md` (all at tag `head-v1`). What their reviews found is in `specs/modules/pitfalls.md` as rules.
 
 ## Fits
 
@@ -58,6 +59,9 @@ into them, and a coupon is printed only when a part does not go in. The owner, 2
 maat geprint en vervolgens erin gedrukt. Het is plastic he... geen staal." No other fit is tighter than that.
 
 ## Phases
+
+**Phase 1 was skipped** (2026-12-30): the head went straight from phase 0 to a whole head in 3D Builds, which the
+owner is printing (`STATE.md`). The drive measurements of phase 1 are made on the assembled head.
 
 | Phase | What | Ends in |
 | --- | --- | --- |
