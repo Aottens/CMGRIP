@@ -12,12 +12,15 @@ slider or a head. (5) The head's supply cable is part of the design.
 **Decision (Claude, holds when the owner merges it):** (6) A printed saddle on twelve polycarbonate printer wheels, on the flat faces
 of an ordinary slot 8 profile lying flat. (7) Role stored in the board and confirmed by a plug; when they disagree nothing
 moves. (8) The slider is a device of its own on the link, paired with its head; this replaces the proposal of a slider behind the head on a wire.
+(9) After a safety look: two belts that each hold the slope alone, instead of a catch on the carriage; one STOP loop that closes the brake
+without firmware, by a relay in the coil's own wire; 12 mm steel end plates; steel side plates in 4 mm slits; a latch; cords that stretch, not
+steel ones; and always sand on a tripod.
 
 **Alternatives considered:** forms A "Balk" and B "Spoor" on MGN12 rails (commit 8eed63e); V-slot profile with the wheels in its
 grooves (no Dutch shop found that clearly sells it in 40 × 80, and it loads the wheels sideways); round steel rods; the profile on edge (stiffer, 40 mm higher).
 
-**Reasoning:** `mechanica/slider/slider_geom.py`: every wheel stays pressed on at 2.2 times under its limit, 0.035° of lean, € 419
-against € 458 with rails, and 9.3 kg against 12.9 kg.
+**Reasoning:** `mechanica/slider/slider_geom.py`: every wheel stays pressed on at 2.2 times under its limit, 0.035° of lean, € 488
+against € 458 for the version with rails, which had none of the safety parts of (9), and 10.4 kg against 12.9 kg.
 
 **Reversal trigger:** the test carriage (S6-04) is loud, has play or gets flat spots.
 

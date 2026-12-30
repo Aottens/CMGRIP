@@ -30,8 +30,7 @@ There is no firmware yet.
 be ordered; the 3D design holds both boards (S5-11). The final layout (S5-10) waits for the bench test (S5-04).
 
 **The slider has a spec and a block model** (S6-01): the owner picked the closed bar, on a 40 × 80 profile with a printed carriage on
-wheels, no linear rails, wireless. `specs/modules/slider.md`, checked by `mechanica/slider/slider_geom.py`. It waits for the head. Six
-safety criteria are not met yet (SLD-17..19, 35, 43, 44): no use on a slope or among people before S6-02 has solved them.
+wheels, no linear rails, wireless. `specs/modules/slider.md`, checked by `mechanica/slider/slider_geom.py`. It waits for the head.
 
 The research phase goes on beside it (`docs/research/README.md`): R-T1 and R-T2 can still overturn part choices
 (the sensor, the belt ratio).
@@ -55,7 +54,7 @@ model; on a yes that task runs in its own session (`CLAUDE.md`, "The director an
 - none
 
 ## Owner decisions open
-- The slider: its budget (€ 419 by estimate); whether aluxprofiel.nl is an accepted shop; whether the owner's tripods each carry
+- The slider: its budget (€ 488 by estimate); whether aluxprofiel.nl is an accepted shop; whether the owner's tripods each carry
   12 kg; the form of its control on the panel (S6-03).
 - Tilt: what carries the camera in position L, if head v2 keeps it; proposed, not designed: an Arca rail of 118 mm or IDEA-06's cradle.
 - Confirm the phase of IDEA-06 (a machined cradle): after a loaded print.
