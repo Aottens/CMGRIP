@@ -21,7 +21,7 @@ Everything after the research phase is a proposal: their `Builds:` lines and ful
 | S0-02 | A GitHub repository exists, with `tracking.yml` green on a first PR. | CORE-01 | S | done (2026-11-04, #1) |
 | S0-03 | The director and its briefs are in `CLAUDE.md`, with a brief template, and `scripts/check-tracking.py` fails on an open row without a model and on a brief without the template's headings. | CORE-01 | S | done (2026-12-05, #21) |
 | S0-04 | The README shows the motion system as part of Colourmotion with pictures, status and what comes next, and the first head design is out of `main`, under the tag `head-v1`. | CORE-01 | M · sonnet | done (2026-12-30, #65) |
-| S0-05 | The repository is called `CMGRIP`, its README opens with the CMGRIP lockup in light and dark, and the current docs use the name for the system and its devices. | CORE-01 | S · opus | doing |
+| S0-05 | The repository is called `CMGRIP`, its README opens with the CMGRIP lockup in light and dark, and the current docs use the name for the system and its devices. | CORE-01 | S · opus | done (2026-12-30, #66) |
 
 ## Research phase — before the hardware is fixed
 
