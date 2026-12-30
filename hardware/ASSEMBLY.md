@@ -7,11 +7,14 @@ tool or plug that cannot reach is a design error: change the base or the board, 
 
 ## Which way the board lies in the base
 
+**The base this file was written for is the first design's** (git tag `head-v1`; BASE-xx are its criteria). The
+board's needs below hold for any base; the base directions and base numbers do not hold for head v2.
+
 Two sets of direction words are used in this file, and each is marked. **Board-north, -south, -east, -west** are
 the board's own, as drawn in KiCad and printed on the silkscreen: the motor plugs `M1` to `M4` and the driver row are
 board-north, the sensor plugs `S1` to `S4` and home plugs `H1` to `H4` board-south, the USB sockets board-west, the
 Ethernet jack and the supply plug board-east. **Base-north, -south, -east, -west** are the base's, as in
-`mechanica/pan/pan_layout.py`: the pan axis is the origin, base-north is away from the pan motor, base-south is
+`head-v1:mechanica/pan/pan_layout.py`: the pan axis is the origin, base-north is away from the pan motor, base-south is
 towards it.
 
 **The board lies in the base turned half a turn** (`BOARD_TURNED`), so every edge swaps sides:
@@ -27,7 +30,7 @@ towards it.
 the outline are the same rectangle at 0° and at 180°. Nothing stops a builder from screwing the board down the wrong
 way round, and the wrong way round puts the motor plugs away from the pan motor and the USB sockets and the jack at each
 other's windows. Tell the two apart by the edges, not by the holes: before the screws go in, the motor plugs are on the side of
-the pan motor and the supply plug `J101` is base-west. `mechanica/base/check_board_turn.py` puts the holes on the posts
+the pan motor and the supply plug `J101` is base-west. `head-v1:mechanica/base/check_board_turn.py` puts the holes on the posts
 of BASE-03, (±46, 43.0) and (±46, -29.0), both ways:
 
 ```

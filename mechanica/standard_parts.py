@@ -12,7 +12,7 @@ PARTS: one slot per bought part's dimension, in mm. CATALOGUE fills every slot a
   Unmeasured on an empty slot.
 
 The check prints every belt as ok or red, every catalogue source and empty slot, and exits 1 when a v2 geometry script
-(mechanica/v2/**/*_geom.py) reads an empty slot, a counted belt is not stocked, an owner's slot is missing from the
+(mechanica/v2/**/*_geom.py) reads an empty slot, a belt in BELTS is not stocked, an owner's slot is missing from the
 sheet or a catalogue slot is still on it.
 """
 import glob
@@ -22,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-sys.path[:0] = [os.path.join(ROOT, "hardware", "tools"), HERE, os.path.join(HERE, "pan"), os.path.join(HERE, "tilt")]
+sys.path.insert(0, os.path.join(ROOT, "hardware", "tools"))
 import sexp  # noqa: E402
 
 SHOPS = ("TinyTronics", "Reichelt", "Kiwi Electronics", "3DJake", "123-3D", "Amazon.nl", "Amazon.de",
@@ -117,9 +117,9 @@ CATALOGUE = {
         "screw_m3_912.head_d": 5.5, "screw_m3_912.head_h": 3.0},
     "DIN 7991 M3 table, boltsparts.github.io, 2026-12-10": {"screw_m3_7991.head_d": 6.0},
     # w, t (over the rib), len = the housing alone
-    "JST eXH.pdf p.4, XHP-4, read 2026-12-04 (specs/modules/headboard.md)": {
+    "JST eXH.pdf p.4, XHP-4, read 2026-12-04 (headboard.md, git tag head-v1)": {
         "plug_xh4.w": 12.3, "plug_xh4.t": 5.95, "plug_xh4.len": 7.5},
-    "JST ePH.pdf p.3, PHR-4, read 2026-12-04 (specs/modules/headboard.md)": {
+    "JST ePH.pdf p.3, PHR-4, read 2026-12-04 (headboard.md, git tag head-v1)": {
         "plug_ph4.w": 9.8, "plug_ph4.t": 4.5, "plug_ph4.len": 6.85},
     # upper bound, not a measured cable: four wires of the thickest insulation the contact takes, (1 + sqrt 2) x OD
     "JST's largest insulation, XH 1.9 and PH 1.5 mm, as a bundle of four": {
@@ -145,23 +145,9 @@ def measured(key):
     return PARTS[key]
 
 
-def board_data_matches(d):
-    """True when mechanica/base/board_data.json (base coordinates, y north) still describes this board."""
-    x0, y0, x1, y1 = d["outline"]
-    holes = sorted((round(x - x0, 1), round(y1 - y, 1)) for x, y in d["holes"])
-    return (round(x1 - x0, 2), round(y1 - y0, 2)) == PCB_SIZE and holes == [(round(x, 1), round(y, 1)) for x, y in PCB_HOLES]
-
-
-def belts():
-    """(name, length, counted): the first head design (head-v2.md) and the dropped rig (DECISIONS.md, 2026-12-10)
-    are reference only. S1-42 and S1-43 add the v2 belts here, counted."""
-    import belts as rig
-    import pan_layout
-    import tilt_geom
-    return ([("ref pan %s (pan_layout.SETUPS)" % n, s[1], False) for n, s in pan_layout.SETUPS.items()]
-            + [("ref pan sensor (pan_layout.SENSOR_BELT)", pan_layout.SENSOR_BELT, False)]
-            + [("ref tilt %s (tilt_geom.SETUPS)" % n, s[1], False) for n, s in tilt_geom.SETUPS.items()]
-            + [("ref rig %s (belts.RIG_BELTS)" % n, b, False) for n, b in rig.RIG_BELTS.items()])
+# The head's drive belts, name -> length in mm; each must be in GT2_6. The head's 3D design lives outside the repo
+# (STATE.md), so a belt is added here by hand. The first design's belts are at git tag head-v1.
+BELTS = {}
 
 
 if __name__ == "__main__":
@@ -175,14 +161,16 @@ if __name__ == "__main__":
     for ref, (fp, x, y, rot) in PCB_CONNECTORS.items():
         print("     %-5s %-45s at (%5.1f, %5.1f) rot %3.0f" % (ref, fp, x, y, rot))
     print("\nbelts (accepted shops: %s)" % ", ".join(SHOPS))
-    for name, length, counted in belts():
+    if not BELTS:
+        print("     none listed")
+    for name, length in BELTS.items():
         if length in GT2_6:
             print("ok   %-42s %4d mm  %s, %s" % (name, length, GT2_6[length][0], GT2_6[length][2]))
         else:
-            red += counted
-            print("red  %-42s %4d mm  not stocked; nearest %s and %s%s" % (
+            red += 1
+            print("red  %-42s %4d mm  not stocked; nearest %s and %s" % (
                 name, length, max((x for x in GT2_6 if x < length), default="-"),
-                min((x for x in GT2_6 if x > length), default="-"), "" if counted else "  (reference, not counted)"))
+                min((x for x in GT2_6 if x > length), default="-")))
     empty = [k for k, v in PARTS.items() if v is None]
     print("\ncatalogue:")
     for source, dims in CATALOGUE.items():

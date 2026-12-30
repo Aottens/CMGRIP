@@ -206,7 +206,7 @@ A ring turning less than once allows an absolute sensor on a matching gear; othe
 
 ## Test rig
 
-Dropped (2026-12-10, `DECISIONS.md`): head v2's bare drives (S1-42, S1-43) answer R-02, R-03, R-05 and R-08 through R-T1 and R-T2. The rig's spec stays as reference in `specs/modules/rig.md`.
+Dropped (2026-12-10, `DECISIONS.md`): head v2's bare drives (S1-42, S1-43) answer R-02, R-03, R-05 and R-08 through R-T1 and R-T2. The rig's spec is at git tag `head-v1` (`specs/modules/rig.md`).
 
 ## Sources
 

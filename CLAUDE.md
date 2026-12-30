@@ -80,7 +80,7 @@ the spec". The check enforces its headings.
 | --- | --- | --- |
 | Where we are, writing a brief, taking in a report | sonnet | director |
 | Finding and reading, in the repo or on the web | haiku | subagent |
-| Fixed numbers in, result out: geometry scripts (`pan_geom.py`), checks (`check_netlist.py`, tracking), renders, a Fusion build from a `build_*.py`, `make_jlc.py`, firmware with host tests, checklists | sonnet | build session |
+| Fixed numbers in, result out: geometry scripts (`*_geom.py`), checks (`check_netlist.py`, tracking), renders, a Fusion build from a `build_*.py`, `make_jlc.py`, firmware with host tests, checklists | sonnet | build session |
 | A module spec with numbered criteria, a datasheet pinout pin by pin, a calculation with its inputs | opus | build session |
 | A layout with open choices: cable route, belt tensioner, camera mount, where parts sit in base or arm; a board with motor power or fast buses | fable | build session, which hands fixed-number work to sonnet subagents |
 | Any other schematic, placement and routing, by "The board method" | opus | build session |

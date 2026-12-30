@@ -16,7 +16,8 @@ How an idea moves: **new** → **triaged** → **specced** → **backlog** → *
 | IDEA-04 | Capstan drive instead of a belt | new | if R-T1 shows a visible wave | mechanics |
 | IDEA-06 | Machined, anodised, thicker cradle in place of the bought L-bracket | new | after a loaded print of the tilt stage | mechanics |
 | IDEA-07 | Passive breakout board in the tilt arm's foot | dropped | superseded by IDEA-02 if that comes | hardware |
-| IDEA-05 | Ruthex tripod inserts instead of the two captive nuts | planned | RB-10 | mechanics |
+| IDEA-05 | Ruthex tripod inserts instead of the two captive nuts | planned | head v2 | mechanics |
+| IDEA-08 | Motorised slider as the third part of the motion system | new | to be confirmed by the owner | mechanics, firmware |
 
 ### IDEA-01 — Field control box with joystick over ESP-NOW
 From the June work in `PTZ-head` (`controlbox_main.cpp`, `ptz_link_packet.h`), which measured the raw link. The board
@@ -37,16 +38,20 @@ in slice 1 shows?
 A thin cable around a small shaft and a large drum: about 18:1 in one stage on a Ø100 mm drum, fitting the base of Ø165 mm, with no teeth to hear and almost no backlash. A limited pan range suits it. Open questions, none researched yet: cable wear and stretch, how to mount and tension it, and whether it stays quiet.
 
 ### IDEA-05 — Ruthex tripod inserts instead of the two captive nuts
-The owner has Ruthex heat-set inserts for 1/4"-20 and 3/8"-16 (chat, 2026-11-30). They would replace the two steel nuts, their pockets and the retainer in the base shell (BASE-11). The owner decided for them the same day (`DECISIONS.md`); the sizes are in `mechanica/base/base-spec.md`, A3. Still open: their pull-out load in PETG.
+The owner has Ruthex heat-set inserts for 1/4"-20 and 3/8"-16 (chat, 2026-11-30). They would replace the two steel nuts, their pockets and the retainer in the base shell (BASE-11). The owner decided for them the same day (`DECISIONS.md`); the sizes are in `mechanica/base/base-spec.md`, A3 (at git tag `head-v1`). Still open: their pull-out load in PETG.
 
 ### IDEA-06 — Machined, anodised, thicker cradle in place of the bought L-bracket
 The owner (chat, 2026-12-02): the L-bracket he has is stiff enough for his Canon R8; if the head has to be truly
 robust, a thicker machined and anodised part could replace it later. No design or criteria until a loaded print shows
-what the bracket does under a heavier camera (`specs/modules/tilt.md`, O3, TLT-26). The phase is Claude's proposal.
+what the bracket does under a heavier camera (`specs/modules/tilt.md` at git tag `head-v1`, O3, TLT-26). The phase is Claude's proposal.
 
 ### IDEA-07 — Passive breakout board in the tilt arm's foot
 The owner (chat, 2026-12-04), choosing JST XH for the head's cables: XH is wire-to-board, so the pair at the arm's
 foot (TLT-04) becomes a small board with headers instead of loose in-line plugs: "we design a board for this, I want
-it done well". Passive, six cables in and six out. Spec: `specs/modules/headboard.md`. Withdrawn by the owner the same day
+it done well". Passive, six cables in and six out. Spec: `specs/modules/headboard.md` at git tag `head-v1`. Withdrawn by the owner the same day
 (`DECISIONS.md`): a harness for now. The owner also asked whether one cable with supply and control could go up
 later: that is IDEA-02; no room is reserved for it in the head (owner, chat, 2026-12-04).
+
+### IDEA-08 — Motorised slider
+A slider beside the PTZ head and the controller, the third part of the motion system of the Colourmotion brand
+(owner, 2026-12-30). No design, criteria or phase yet; the phase waits for the owner.
